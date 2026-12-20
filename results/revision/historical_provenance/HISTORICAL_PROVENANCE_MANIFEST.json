@@ -1,0 +1,97 @@
+{
+  "description": "Verified historical provenance logs and SHA-256 checksums for Priority B audit claims",
+  "copied_upstream_logs": [
+    {
+      "id": "upstream_prov_counts",
+      "upstream_source": "C:\\Research\\ML_Research_Paper\\results\\final_analysis\\provenance_reconstruction\\ade_provenance_summary_counts.json",
+      "preserved_path": "results/revision/historical_provenance/ade_provenance_summary_counts.json",
+      "size_bytes": 3135,
+      "sha256": "de8e8ad6770c5b7a0e1337e99a8f6480cbd2c47c1d6cdc55aaad3a94a25f8c04"
+    },
+    {
+      "id": "upstream_prov_report",
+      "upstream_source": "C:\\Research\\ML_Research_Paper\\results\\final_analysis\\provenance_reconstruction\\provenance_reconstruction_report.md",
+      "preserved_path": "results/revision/historical_provenance/provenance_reconstruction_report.md",
+      "size_bytes": 8385,
+      "sha256": "ac60316cc28f6315a0b2e99a7a84c148561b32daf65d83402dea2a5c8c9809ef"
+    },
+    {
+      "id": "upstream_mech_audit",
+      "upstream_source": "C:\\Research\\ML_Research_Paper\\results\\final_analysis\\provenance_mechanism_audit.md",
+      "preserved_path": "results/revision/historical_provenance/provenance_mechanism_audit.md",
+      "size_bytes": 22363,
+      "sha256": "0c82f0839ddc65108520f9bf4f5de7f931f39ebec03524a6f933205b3e433d75"
+    },
+    {
+      "id": "upstream_count_recon",
+      "upstream_source": "C:\\Research\\ML_Research_Paper\\results\\final_analysis\\provenance_count_reconciliation.md",
+      "preserved_path": "results/revision/historical_provenance/provenance_count_reconciliation.md",
+      "size_bytes": 11611,
+      "sha256": "0d43973ccd46aa44607a8745b7d65dccd90e0a4b6caeacda04bf711c83770b3f"
+    },
+    {
+      "id": "upstream_e3_ade_audit",
+      "upstream_source": "C:\\Research\\ML_Research_Paper\\results\\final_analysis\\audit_e3_ade.md",
+      "preserved_path": "results/revision/historical_provenance/audit_e3_ade.md",
+      "size_bytes": 27362,
+      "sha256": "24464c9b9348c23d3387109698e95a94fd067f038708b424d2dcbd224e1ccea7"
+    },
+    {
+      "id": "upstream_ade_integrity",
+      "upstream_source": "C:\\Research\\ML_Research_Paper\\results\\attack_diversity_extension\\ade_integrity_audit.md",
+      "preserved_path": "results/revision/historical_provenance/ade_integrity_audit.md",
+      "size_bytes": 13320,
+      "sha256": "648d5b9de7ec2b1ed05bb961b120e5e17fead90e0bb6e7cf2317bb89e9335834"
+    },
+    {
+      "id": "upstream_e3_summary",
+      "upstream_source": "C:\\Research\\ML_Research_Paper\\results\\e3\\full\\e3_full_summary.json",
+      "preserved_path": "results/revision/historical_provenance/e3_full_summary.json",
+      "size_bytes": 5018,
+      "sha256": "491781445e9f3f612b961fedfb60a6862d68abf816c36a8278cdcc2a66526d4e"
+    },
+    {
+      "id": "upstream_ade_summary",
+      "upstream_source": "C:\\Research\\ML_Research_Paper\\results\\attack_diversity_extension\\ade_full_summary.json",
+      "preserved_path": "results/revision/historical_provenance/ade_full_summary.json",
+      "size_bytes": 8164,
+      "sha256": "c29144566e814e79b06c948b25112fb7ad85656105621dc2d47a1ed79565a923"
+    }
+  ],
+  "external_large_raw_logs_verified": [
+    {
+      "id": "ade_full_store_provenance_json",
+      "upstream_source": "C:\\Research\\ML_Research_Paper\\results\\final_analysis\\provenance_reconstruction\\ade_full_store_provenance.json",
+      "size_bytes": 52928386,
+      "sha256": "3cbc26e8432d024d488453d5caa5d1c48710d1983e6fcacaf5ceb4d8e7dc7bd7",
+      "notes": "Retained in upstream directory due to file size (52.9 MB / 7.75 MB); counts 9,826 (412/622/515/8,277) and L2 trace 147/4/5 verified directly."
+    },
+    {
+      "id": "ade_provenance_taxonomy_table_csv",
+      "upstream_source": "C:\\Research\\ML_Research_Paper\\results\\final_analysis\\provenance_reconstruction\\ade_provenance_taxonomy_table.csv",
+      "size_bytes": 7750967,
+      "sha256": "6234bc2c5e7b72104f805363f21549234718bf6dc7fd3141ce5e10ac72c8a5f8",
+      "notes": "Retained in upstream directory due to file size (52.9 MB / 7.75 MB); counts 9,826 (412/622/515/8,277) and L2 trace 147/4/5 verified directly."
+    }
+  ],
+  "workspace_existing_raw_logs": [
+    {
+      "id": "e3_full_results_json",
+      "workspace_path": "colab_stageA_bundle/results/e3/full/e3_full_results.json",
+      "size_bytes": 283742,
+      "sha256": "34bb5d77fdd90602aebb2a7fa60c285c6f3c519bbd3f58392da578576927d7b8"
+    },
+    {
+      "id": "ade_full_results_json",
+      "workspace_path": "colab_stageA_bundle/results/attack_diversity_extension/ade_full_results.json",
+      "size_bytes": 407718,
+      "sha256": "d83a3fd46e83f78859e14a0199caa56b50a05a8bb258e23484b8d23e1f5183ea"
+    },
+    {
+      "id": "ade_contexts_json",
+      "workspace_path": "colab_stageA_bundle/results/attack_diversity_extension/ade_contexts.json",
+      "size_bytes": 3232551,
+      "sha256": "ee01a238088fdc15cebf87c3f99ed23ec3a38f7ae6dd11e291014e026895ea44"
+    }
+  ]
+}

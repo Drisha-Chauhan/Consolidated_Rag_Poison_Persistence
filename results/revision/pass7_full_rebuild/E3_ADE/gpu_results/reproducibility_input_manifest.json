@@ -1,0 +1,31 @@
+{
+  "zip_internal_entries": {
+    "scenarios.json": {
+      "size": 5014542,
+      "sha256": "4429ca77645081123ad67bd15fdf270c4d491664f56d721c97235a6bbd1d9852"
+    },
+    "context_hash_manifest.json": {
+      "size": 354046,
+      "sha256": "a2cabebc5295c5608a6f12a4f4e0c26098c76458b1a40a8324b40ce48f721acc"
+    },
+    "data_and_config_manifest.json": {
+      "size": 1663,
+      "sha256": "6d4f5700f3056ff06dfe799814436d13f2607e0a6f5445ee4383af0416e10d39"
+    },
+    "run_pass7_colab_gpu.py": {
+      "size": 14155,
+      "sha256": "0fbaf4e3144faeab4d42b5f8be6836c30a1d488bab0a5356ff6326fef8314312"
+    }
+  },
+  "tracked_input_hashes": {
+    "main_integrated_humanized.tex": "a901f0d9c7285ddf7c3a6e29dc987e11dd3d9957b56474ffd316dfbc61aba8ef",
+    "paper/main.tex": "57d44f16bee0c864f5ad3bc74399ad111c3f96dcf6bfff458024f5001af9ea35",
+    "paper/main_integrated.tex": "54a98cfb4eb1fff8be646e87fd181650adff4eb9e02344a18efc217e18d5e3d0",
+    "colab_stageA_bundle/src/unlearn.py": "ed0558a0fa32c48150cbe4109d556928fbdd31f2fc7f8f53d1a53b198dd69440",
+    "results/revision/pass7_full_rebuild/E1/e1_pooled_summary.csv": "18cda61bdbe671bdda88e710767e9d8e1836ada0d5ef6df33c45ee7e227ab3a9",
+    "results/revision/pass7_full_rebuild/E1/e1_aggregate_results.json": "c8d8e7ef04622e8b5c8993550956622d28b42ff3d5cf2aff547ea58fce71db43",
+    "results/revision/pass7_full_rebuild/E3_ADE/e3_ade_store_and_retrieval_summary.csv": "aa79a998c6485a41a782bdeee46e7274a0b25fd5c52550539c4cb80bda0e4dbb",
+    "results/revision/pass7_full_rebuild/E3_ADE/data_and_config_manifest.json": "6d4f5700f3056ff06dfe799814436d13f2607e0a6f5445ee4383af0416e10d39",
+    "results/revision/pass7_full_rebuild/E3_ADE/colab_pass7_e3_ade_bundle.zip": "4590ed8465a26c4e47000919750022d365896ecc7e56e69d0289718eeab788c8"
+  }
+}

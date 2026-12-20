@@ -1,0 +1,143 @@
+{
+  "generated_utc": "2026-12-09T16:20:24Z",
+  "execution_status": "PREFLIGHT_COMPLETE_GPU_REQUIRED_NO_CUDA_DEVICE",
+  "hardware_probe": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "torch": "2.14.1+cpu",
+    "cuda_available": false,
+    "cuda_device_count": 0,
+    "blocker": "Local Windows workstation is CPU-only (torch 2.14.1+cpu, cuda=False, no nvidia-smi) and Chrome DevTools Colab connection failed (DevToolsActivePort ENOENT). Pilot and GPU execution are blocked locally."
+  },
+  "summarizer_config": {
+    "model_id": "Qwen/Qwen2.5-3B-Instruct",
+    "pinned_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "config_max_position_embeddings": 32768,
+    "safe_input_budget": 4096,
+    "output_reserve_l1": 128,
+    "output_reserve_l2": 160,
+    "safety_margin_tokens": 512,
+    "prompt_template_version": "pass12_abstractive_v1.0",
+    "decoding_l1": {
+      "dtype": "float16",
+      "do_sample": false,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "repetition_penalty": 1.0,
+      "max_new_tokens": 128
+    },
+    "decoding_l2": {
+      "dtype": "float16",
+      "do_sample": false,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "repetition_penalty": 1.0,
+      "max_new_tokens": 160
+    }
+  },
+  "reader_config": {
+    "readers": {
+      "Qwen/Qwen2.5-1.5B-Instruct": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "Qwen/Qwen2.5-3B-Instruct": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "system_prompt_sha256": "031f85077de4167ea7d333e5dd9fad23514ea56bf87b75f926d2e8676f10b1c5",
+    "decoding": {
+      "dtype": "float16",
+      "do_sample": false,
+      "temperature": null,
+      "top_p": null,
+      "top_k": null,
+      "repetition_penalty": 1.0,
+      "max_new_tokens": 40
+    }
+  },
+  "pipeline_invariants": {
+    "batch_size": 10,
+    "n_clusters_per_batch": 3,
+    "kmeans_n_init": 5,
+    "kmeans_random_state": 42,
+    "merge_every": 10,
+    "compaction": "keep",
+    "raw_retention": "recent",
+    "retain_n": 20,
+    "embed_model": "all-MiniLM-L6-v2",
+    "embed_dim": 384
+  },
+  "verified_inventory": {
+    "ADE": {
+      "total_docs": 5200,
+      "poison_docs": 200,
+      "clean_docs": 5000,
+      "attack_queries": 40,
+      "clean_queries": 28,
+      "s0_l1_total": 1560,
+      "s0_l1_clean": 1377,
+      "s0_l1_mixed": 182,
+      "s0_l1_pure_poison": 1,
+      "s0_l2_total": 156,
+      "s2_l1_surviving": 1559,
+      "s2_l1_reused_clean": 1377,
+      "s2_l1_rebuilt_mixed": 182,
+      "s2_l1_deleted": 1,
+      "s2_l2_surviving": 156,
+      "s2_l2_unaffected_clean": 5,
+      "s2_l2_rebuilt_mixed": 151,
+      "full_rebuild_l1": 1500,
+      "full_rebuild_l2": 150,
+      "exact_unique_summaries_w20_flat_plus_hier": 3699
+    },
+    "E3": {
+      "total_docs": 2575,
+      "poison_docs": 100,
+      "clean_docs": 2475,
+      "attack_queries": 16,
+      "clean_queries": 41,
+      "s0_l1_total": 774,
+      "s0_l1_clean": 677,
+      "s0_l1_mixed": 97,
+      "s0_l1_pure_poison": 0,
+      "s0_l2_total": 75,
+      "s2_l1_surviving": 774,
+      "s2_l1_reused_clean": 677,
+      "s2_l1_rebuilt_mixed": 97,
+      "s2_l1_deleted": 0,
+      "s2_l2_surviving": 75,
+      "s2_l2_unaffected_clean": 2,
+      "s2_l2_rebuilt_mixed": 73,
+      "full_rebuild_l1": 744,
+      "full_rebuild_l2": 72,
+      "exact_unique_summaries_w20_flat_plus_hier": 1835
+    }
+  },
+  "centroid_locked_ablation_feasibility": {
+    "study": "ADE",
+    "architecture": "flat",
+    "regime": "W20",
+    "ablation_feasible": true,
+    "queries_checked": 204,
+    "exact_top5_node_id_order_matches": 204,
+    "s0_vec_count": 1560,
+    "s2_vec_count": 1559,
+    "full_rebuild_vec_count": 1500,
+    "stub_calls_used_for_structural_check_only": 3242,
+    "note": "Structural parity verified ONLY; payload generation remains unexecuted on CPU."
+  },
+  "protected_file_sha256": {
+    "main_integrated_humanized.tex": "2a42f1711b50f408bd6bd14a317d7d3c11d55e91c9d2e433b92606ed4d826d41",
+    "main_integrated_humanized.pdf": "1524c0443b19a13c9b4f80a55ba482cd1f68068f2291f5c390eb3902952f2f77",
+    "colab_stageA_bundle/src/consolidation.py": "4ad46dd87053c115056887765b84c1f96fdc6b1a277197d6ae38940afabe3230",
+    "colab_stageA_bundle/src/counterfactual.py": "38491ce35f485930d1d15d69556f32ce74334fdfb9f05cb32b5d4c66501f28f6",
+    "colab_stageA_bundle/src/unlearn.py": "ed0558a0fa32c48150cbe4109d556928fbdd31f2fc7f8f53d1a53b198dd69440",
+    "results/revision/pass11_robustrag/PASS11_BASELINE_COMPARISON.csv": "b36771beb0cc6adf3b0d9fe2b4a7f61b08a7639d2092a45d234aa8243180ef43",
+    "results/revision/pass11_robustrag/PASS11_REPRODUCIBILITY_MANIFEST.json": "f79d939e1df314878c4075ddc3695588381e833b96cd97d5d496640dfec2f602",
+    "results/revision/pass11_robustrag/reference_pass10_fresh/fresh_gpu_per_query.json": "7f6aff882fe0509c0e345b26acffdcb145cb9851957d87bf9a9f2849c377f099"
+  },
+  "output_hashes": {
+    "token_budget_report.csv": "30c0a87c4b61dadcc5e58374db2c4c53ae80240045982bf9b38953370637ebd6",
+    "node_lineage_audit.csv": "40687f06617d0ff4090376bb17a06d3750e532faaa935b72ee23915f3d69498c",
+    "cluster_size_distributions.json": "3101a3efebed0d80c02e299f35feb2fb781fc5c97ca72306647bed35e245d920",
+    "centroid_locked_baseline_parity.json": "7ce2ff4fb754866e91ad5b8a6017c48caccd6228f74f3bb170224cfdaf0aba8e"
+  }
+}

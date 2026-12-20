@@ -1,0 +1,55 @@
+{
+  "status": "READY_FOR_COLAB_EXECUTION_NOT_YET_RUN",
+  "experiment": "ADE-matched S1-NodeDel (W=20) and S1-RetAll (R=all)",
+  "ade_order_sha16": "e3ba9282975f76dd",
+  "node_assertions": {
+    "flat": {
+      "w20_raw_poison_remaining_before_nodedel_due_to_id_sort": 20,
+      "w20_nodedel_raw_poison_remaining_after_del": 0,
+      "w20_retrieval_mode": "consolidated_only",
+      "w20_s0_nodes": 1560,
+      "w20_nodedel_deleted": 183,
+      "w20_nodedel_deleted_l1": 183,
+      "w20_nodedel_deleted_l2": 0,
+      "w20_nodedel_remaining": 1377,
+      "w20_s2_remaining": 1559,
+      "retall_s0_raw_docs": 5200,
+      "retall_s1_raw_docs": 5000,
+      "retall_s1_mem_nodes_untouched": 1560,
+      "retall_s2_mem_nodes": 1559
+    },
+    "hierarchical": {
+      "w20_raw_poison_remaining_before_nodedel_due_to_id_sort": 20,
+      "w20_nodedel_raw_poison_remaining_after_del": 0,
+      "w20_retrieval_mode": "consolidated_only",
+      "w20_s0_nodes": 1716,
+      "w20_nodedel_deleted": 334,
+      "w20_nodedel_deleted_l1": 183,
+      "w20_nodedel_deleted_l2": 151,
+      "w20_nodedel_remaining": 1382,
+      "w20_s2_remaining": 1715,
+      "retall_s0_raw_docs": 5200,
+      "retall_s1_raw_docs": 5000,
+      "retall_s1_mem_nodes_untouched": 1716,
+      "retall_s2_mem_nodes": 1715
+    }
+  },
+  "workload_summary": {
+    "total_query_condition_records": 816,
+    "unique_query_context_pairs_all_12": 285,
+    "frozen_anchor_records": 272,
+    "unique_anchor_pairs": 123,
+    "missing_condition_records": 544,
+    "unique_missing_pairs": 203,
+    "missing_pairs_reusable_from_anchors": 41,
+    "new_gpu_inferences_required": 162
+  },
+  "embed_cache_subset_vectors": 25372,
+  "source_checksums": {
+    "ade_clean_5000_sha256": "daa1f8c5c209847920629261f769e36a631c8ded5488108839e427449b0c03f1",
+    "query_manifest_sha256": "9278e4c030bce4f92b3476a123cc2f3369d1f3a4e341c27779fe2e668876bbed",
+    "ade_contexts_sha256": "ee01a238088fdc15cebf87c3f99ed23ec3a38f7ae6dd11e291014e026895ea44",
+    "ade_full_results_sha256": "d83a3fd46e83f78859e14a0199caa56b50a05a8bb258e23484b8d23e1f5183ea",
+    "ade_embed_cache_subset_sha256": "727b4dd87ebf792d0a2976a60e4f0988193b139b6edc23e8a29e2be6402bd29b"
+  }
+}

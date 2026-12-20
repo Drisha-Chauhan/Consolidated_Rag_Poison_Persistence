@@ -1,0 +1,12 @@
+# Revision Pass 1 (Continued) — Remaining Unresolved Issues
+
+All factual manuscript contradictions flagged in the initial Revision Pass 1 audit (`4/40` vs. `5/40` abstention breakdown, `paper/main_integrated.tex` `L539` & `L710` errors, Figure 2 & Figure 3 caption errors, and cross-file prose synchronization) have been resolved across [`paper/humanized_rev1.txt`](<repo>/paper/humanized_rev1.txt) and [`paper/main_integrated.tex`](<repo>/paper/main_integrated.tex).
+
+The following empirical and structural items remain unresolved at the source-artifact or Pass-2 level and were **not** fabricated or silently altered:
+
+1. **Blank NLI Human Adjudication Workbook (`99` candidate rows):** All two-reviewer adjudication sheets remain unannotated ([`NLI_IMPLEMENTATION_VALIDATION.md`](<repo>/NLI_IMPLEMENTATION_VALIDATION.md#L97)), leaving `S2` semantic cleanliness unverified.
+2. **Absent Secondary NLI Audit Files:** `nli_output_audit.md` and `nli_entailment_candidate_review.csv` remain absent from the workspace ([`NLI_IMPLEMENTATION_VALIDATION.md`](<repo>/NLI_IMPLEMENTATION_VALIDATION.md#L12-L13)).
+3. **Unknown Colab Model Checkpoints (`model_revision="unknown"`):** Preserved verbatim in the Colab NLI, ADE deletion, and `Qwen2.5-3B` manifests (`NLI_IMPLEMENTATION_VALIDATION.md` `L33`; `ADE_DELETION_STATISTICAL_AND_COST_AUDIT.md` `L3`; `qwen3b_reproducibility_report.md` `L15–22`); local snapshot hashes (`6c749ce3425cd33b46d187e45b92bbf96ee12ec7` and `aa8e72537993ba99e69dfaafa59ed015b17504d1`) do not establish exact checkpoint equivalence with the unlogged Colab runs.
+4. **Unmeasured Cost Items:** Isolated `5,200`-doc ADE CPU deletion/counterfactual rebuild times, cold-start `all-MiniLM-L6-v2` embedding time, token-level billing, and human-annotation hours remain unmeasured ([`ADE_DELETION_STATISTICAL_AND_COST_AUDIT.md`](<repo>/results/revision/ade_deletion/ADE_DELETION_STATISTICAL_AND_COST_AUDIT.md#L59-L62)).
+5. **Minor LaTeX `Overfull \hbox` Warnings (`paper/main_integrated.tex`):** Two-pass `pdflatex` compiled cleanly (`18` pages, `0` errors), leaving eight `Overfull \hbox` warnings (`L133--134`, `247`, `264--265` [`22.03pt`], `365--366`, `371`, `391`, `393--394`, `503`) untouched to preserve Pass-1 layout constraints for Pass 2.
+6. **Generated Build Artifacts in `paper/`:** Two-pass compilation created standard `paper/main_integrated.pdf`, `.aux`, `.log`, and `.out` alongside [`paper/main_integrated.tex`](<repo>/paper/main_integrated.tex).

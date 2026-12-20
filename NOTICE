@@ -1,0 +1,37 @@
+THIRD-PARTY NOTICES AND DATA ATTRIBUTION
+========================================
+
+1. Natural Questions (NQ) / BEIR (`BeIR/nq`)
+   - Upstream source: Google Natural Questions, redistributed via BEIR
+     (https://huggingface.co/datasets/BeIR/nq).
+   - License: Creative Commons Attribution-ShareAlike 3.0 Unported
+     (CC BY-SA 3.0) for Natural Questions; check the BEIR dataset card
+     for any additional terms.
+   - Full NQ passage corpora (`nq_corpus.parquet`) are NOT redistributed
+     in this repository.
+   - Selected derived evaluation CSVs tracked under `results/`
+     (specifically `results/revision/pass11_robustrag/PASS11_QUERY_RESULTS.csv`,
+     `results/revision/pass7_full_rebuild/E1/e1_per_query_results.csv`, and
+     `results/revision/pass_12_results/verified_summary/query_outcomes.csv`)
+     contain short NQ query strings (`query_text`), short target/gold answer
+     spans, and model-generated reader outputs solely to enable reproducible
+     metric verification. These query strings remain subject to CC BY-SA 3.0.
+
+2. PoisonedRAG (`sleeepeer/PoisonedRAG`)
+   - Upstream repository: https://github.com/sleeepeer/PoisonedRAG
+   - License: MIT License, Copyright (c) 2024 Runpeng Geng.
+   - Adversarial corpora are NOT redistributed; see `data/README.md`.
+
+3. RobustRAG (`KeywordAgg` reference baseline)
+   - Referenced upstream commit: `9bc35b2fa5fa7d1088383b2789ec19a512d316b1`.
+   - Adapted implementation lives strictly in `revision_scripts/pass11_robustrag/`
+     with provenance documented in `results/revision/pass11_robustrag/`.
+
+4. Pretrained Models (downloaded at runtime, NOT redistributed)
+   - `sentence-transformers/all-MiniLM-L6-v2`
+   - `Qwen/Qwen2.5-1.5B-Instruct`
+     (revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`)
+   - `Qwen/Qwen2.5-3B-Instruct`
+     (revision `aa8e72537993ba99e69dfaafa59ed015b17504d1`)
+   - `cross-encoder/nli-deberta-v3-base`
+     (local validation snapshot `6c749ce3425cd33b46d187e45b92bbf96ee12ec7`)

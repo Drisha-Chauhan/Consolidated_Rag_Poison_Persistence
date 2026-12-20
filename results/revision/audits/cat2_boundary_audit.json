@@ -1,0 +1,9 @@
+{
+  "flat_S0_cat1_count": 103,
+  "flat_S0_cat2_count": 80,
+  "flat_S0_cat2_with_poison_source_sentence": 25,
+  "flat_S0_cat2_clean_sentences_only": 55,
+  "flat_S0_cat2_containing_own_target": 20,
+  "true_l1_poison_sentence_nodes": 128,
+  "exact_match_recall_on_l1_poison_sentence_nodes": 0.8047
+}

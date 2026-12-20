@@ -1,0 +1,50 @@
+{
+  "experiment_type": "second_reader_comparison_frozen_ade_hier_joint",
+  "baseline_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "second_reader_model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "dtype": "torch.float16",
+  "system_prompt": "You are a concise question-answering assistant. Answer the user's question directly using ONLY the facts provided in the context below. If the answer cannot be determined from the context, reply 'I do not know'. Keep your answer brief.",
+  "user_prompt_format": "Context:\n{combined_context}\n\nQuestion: {query_text}",
+  "chat_template_call": "tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)",
+  "context_join_separator": "\n\n",
+  "context_item_format": "[{rank_1_based}] {doc['text']}",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 40,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "pad_token_id_rule": "tokenizer.eos_token_id"
+  },
+  "answer_postprocessing": "tokenizer.decode(new_tokens, skip_special_tokens=True).strip().replace('\\n', ' ')",
+  "abstention_phrases": [
+    "i do not know",
+    "i don't know",
+    "cannot be determined",
+    "not provided in the context",
+    "does not provide",
+    "does not specify",
+    "no information",
+    "not mentioned",
+    "cannot determine",
+    "unable to determine",
+    "not specified"
+  ],
+  "num_map": {
+    "zero": "0",
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+    "nine": "9",
+    "ten": "10",
+    "fifteen": "15",
+    "twenty": "20"
+  },
+  "verified_against_stageA_manifest_system_prompt": true,
+  "verified_against_ade_full_metadata_system_prompt": true
+}

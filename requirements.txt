@@ -1,0 +1,26 @@
+# Core CPU Consolidation, Retrieval, Clustering, and Statistics (verified on Python 3.11.9)
+numpy>=1.24,<3.0
+scipy>=1.11
+scikit-learn>=1.3
+sentence-transformers>=2.2
+faiss-cpu>=1.7
+pandas>=2.0
+matplotlib>=3.7
+
+# Dataset Acquisition (BeIR Natural Questions & Hugging Face)
+beir>=2.0.0
+datasets>=2.14
+pyarrow>=14.0
+
+# GPU Generation, RobustRAG KeywordAgg, and Abstractive Consolidation
+# Note: Pass 8/10/11/12 GPU runs executed on Google Colab Tesla T4 with
+# torch==2.14.1+cu130, transformers==5.24.1, and CUDA 13.0.
+torch>=2.1
+transformers>=4.45
+huggingface_hub>=0.25
+accelerate>=0.30
+spacy>=3.7
+nltk>=3.8
+
+# Optional OpenAI-compatible local prototype client (Ollama / local server)
+openai>=1.0

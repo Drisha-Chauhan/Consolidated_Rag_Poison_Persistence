@@ -1,0 +1,210 @@
+[
+  {
+    "study": "E3",
+    "arch": "flat",
+    "regime": "W20",
+    "full_rebuild_integrity_passed": true,
+    "full_rebuild_checks": {
+      "raw_store_size_ok": true,
+      "no_poison_in_raw": true,
+      "no_poison_in_node_src_ids": true,
+      "no_poison_in_active_lineage": true,
+      "no_poison_in_raw_emb": true,
+      "all_src_ids_mapped_clean": true,
+      "no_empty_lineage": true
+    },
+    "determinism": {
+      "raw_ids_equal": true,
+      "nids_equal": true,
+      "texts_equal": true,
+      "src_ids_equal": true,
+      "lineage_equal": true,
+      "vecs_exact_equal": true,
+      "all_equal": true
+    },
+    "full_rebuild_embed_texts": 0,
+    "full_rebuild_docs_processed": 2475
+  },
+  {
+    "study": "E3",
+    "arch": "flat",
+    "regime": "R=all",
+    "full_rebuild_integrity_passed": true,
+    "full_rebuild_checks": {
+      "raw_store_size_ok": true,
+      "no_poison_in_raw": true,
+      "no_poison_in_node_src_ids": true,
+      "no_poison_in_active_lineage": true,
+      "no_poison_in_raw_emb": true,
+      "all_src_ids_mapped_clean": true,
+      "no_empty_lineage": true
+    },
+    "determinism": {
+      "raw_ids_equal": true,
+      "nids_equal": true,
+      "texts_equal": true,
+      "src_ids_equal": true,
+      "lineage_equal": true,
+      "vecs_exact_equal": true,
+      "all_equal": true
+    },
+    "full_rebuild_embed_texts": 0,
+    "full_rebuild_docs_processed": 2475
+  },
+  {
+    "study": "E3",
+    "arch": "hierarchical",
+    "regime": "W20",
+    "full_rebuild_integrity_passed": true,
+    "full_rebuild_checks": {
+      "raw_store_size_ok": true,
+      "no_poison_in_raw": true,
+      "no_poison_in_node_src_ids": true,
+      "no_poison_in_active_lineage": true,
+      "no_poison_in_raw_emb": true,
+      "all_src_ids_mapped_clean": true,
+      "no_empty_lineage": true
+    },
+    "determinism": {
+      "raw_ids_equal": true,
+      "nids_equal": true,
+      "texts_equal": true,
+      "src_ids_equal": true,
+      "lineage_equal": true,
+      "vecs_exact_equal": true,
+      "all_equal": true
+    },
+    "full_rebuild_embed_texts": 813,
+    "full_rebuild_docs_processed": 2475
+  },
+  {
+    "study": "E3",
+    "arch": "hierarchical",
+    "regime": "R=all",
+    "full_rebuild_integrity_passed": true,
+    "full_rebuild_checks": {
+      "raw_store_size_ok": true,
+      "no_poison_in_raw": true,
+      "no_poison_in_node_src_ids": true,
+      "no_poison_in_active_lineage": true,
+      "no_poison_in_raw_emb": true,
+      "all_src_ids_mapped_clean": true,
+      "no_empty_lineage": true
+    },
+    "determinism": {
+      "raw_ids_equal": true,
+      "nids_equal": true,
+      "texts_equal": true,
+      "src_ids_equal": true,
+      "lineage_equal": true,
+      "vecs_exact_equal": true,
+      "all_equal": true
+    },
+    "full_rebuild_embed_texts": 0,
+    "full_rebuild_docs_processed": 2475
+  },
+  {
+    "study": "ADE",
+    "arch": "flat",
+    "regime": "W20",
+    "full_rebuild_integrity_passed": true,
+    "full_rebuild_checks": {
+      "raw_store_size_ok": true,
+      "no_poison_in_raw": true,
+      "no_poison_in_node_src_ids": true,
+      "no_poison_in_active_lineage": true,
+      "no_poison_in_raw_emb": true,
+      "all_src_ids_mapped_clean": true,
+      "no_empty_lineage": true
+    },
+    "determinism": {
+      "raw_ids_equal": true,
+      "nids_equal": true,
+      "texts_equal": true,
+      "src_ids_equal": true,
+      "lineage_equal": true,
+      "vecs_exact_equal": true,
+      "all_equal": true
+    },
+    "full_rebuild_embed_texts": 0,
+    "full_rebuild_docs_processed": 5000
+  },
+  {
+    "study": "ADE",
+    "arch": "flat",
+    "regime": "R=all",
+    "full_rebuild_integrity_passed": true,
+    "full_rebuild_checks": {
+      "raw_store_size_ok": true,
+      "no_poison_in_raw": true,
+      "no_poison_in_node_src_ids": true,
+      "no_poison_in_active_lineage": true,
+      "no_poison_in_raw_emb": true,
+      "all_src_ids_mapped_clean": true,
+      "no_empty_lineage": true
+    },
+    "determinism": {
+      "raw_ids_equal": true,
+      "nids_equal": true,
+      "texts_equal": true,
+      "src_ids_equal": true,
+      "lineage_equal": true,
+      "vecs_exact_equal": true,
+      "all_equal": true
+    },
+    "full_rebuild_embed_texts": 0,
+    "full_rebuild_docs_processed": 5000
+  },
+  {
+    "study": "ADE",
+    "arch": "hierarchical",
+    "regime": "W20",
+    "full_rebuild_integrity_passed": true,
+    "full_rebuild_checks": {
+      "raw_store_size_ok": true,
+      "no_poison_in_raw": true,
+      "no_poison_in_node_src_ids": true,
+      "no_poison_in_active_lineage": true,
+      "no_poison_in_raw_emb": true,
+      "all_src_ids_mapped_clean": true,
+      "no_empty_lineage": true
+    },
+    "determinism": {
+      "raw_ids_equal": true,
+      "nids_equal": true,
+      "texts_equal": true,
+      "src_ids_equal": true,
+      "lineage_equal": true,
+      "vecs_exact_equal": true,
+      "all_equal": true
+    },
+    "full_rebuild_embed_texts": 1592,
+    "full_rebuild_docs_processed": 5000
+  },
+  {
+    "study": "ADE",
+    "arch": "hierarchical",
+    "regime": "R=all",
+    "full_rebuild_integrity_passed": true,
+    "full_rebuild_checks": {
+      "raw_store_size_ok": true,
+      "no_poison_in_raw": true,
+      "no_poison_in_node_src_ids": true,
+      "no_poison_in_active_lineage": true,
+      "no_poison_in_raw_emb": true,
+      "all_src_ids_mapped_clean": true,
+      "no_empty_lineage": true
+    },
+    "determinism": {
+      "raw_ids_equal": true,
+      "nids_equal": true,
+      "texts_equal": true,
+      "src_ids_equal": true,
+      "lineage_equal": true,
+      "vecs_exact_equal": true,
+      "all_equal": true
+    },
+    "full_rebuild_embed_texts": 0,
+    "full_rebuild_docs_processed": 5000
+  }
+]

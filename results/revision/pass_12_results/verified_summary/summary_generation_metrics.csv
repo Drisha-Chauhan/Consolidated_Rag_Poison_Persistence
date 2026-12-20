@@ -1,0 +1,7 @@
+dataset,architecture,condition,ablation_mode,total_nodes,new_summaries_logged,reused_verified_clean,wall_s
+ADE,flat,S0,embed_summary,1560,1560,0,10.454
+ADE,flat,S2,embed_summary,1559,182,1377,1.005
+ADE,flat,FullRebuild,embed_summary,1500,1500,0,8.875
+ADE,hierarchical,S0,embed_summary,1716,1716,0,43.597
+ADE,hierarchical,S2,embed_summary,1715,334,1381,33.533
+ADE,hierarchical,FullRebuild,embed_summary,1650,1650,0,1997.898

@@ -1,0 +1,116 @@
+{
+  "flat_S0": {
+    "total_nodes": 1560,
+    "Category_1_poison_payload_active_poison_prov": {
+      "count": 103,
+      "proportion": 0.066
+    },
+    "Category_2_clean_payload_active_poison_prov": {
+      "count": 80,
+      "proportion": 0.0513
+    },
+    "Category_3_clean_payload_clean_active_hist_poison_ancestry": {
+      "count": 0,
+      "proportion": 0.0
+    },
+    "Category_4_clean_payload_clean_active_no_hist_poison_ancestry": {
+      "count": 1377,
+      "proportion": 0.8827
+    }
+  },
+  "flat_S1": {
+    "total_nodes": 1560,
+    "Category_1_poison_payload_active_poison_prov": {
+      "count": 103,
+      "proportion": 0.066
+    },
+    "Category_2_clean_payload_active_poison_prov": {
+      "count": 80,
+      "proportion": 0.0513
+    },
+    "Category_3_clean_payload_clean_active_hist_poison_ancestry": {
+      "count": 0,
+      "proportion": 0.0
+    },
+    "Category_4_clean_payload_clean_active_no_hist_poison_ancestry": {
+      "count": 1377,
+      "proportion": 0.8827
+    }
+  },
+  "flat_S2": {
+    "total_nodes": 1559,
+    "Category_1_poison_payload_active_poison_prov": {
+      "count": 0,
+      "proportion": 0.0
+    },
+    "Category_2_clean_payload_active_poison_prov": {
+      "count": 0,
+      "proportion": 0.0
+    },
+    "Category_3_clean_payload_clean_active_hist_poison_ancestry": {
+      "count": 182,
+      "proportion": 0.1167
+    },
+    "Category_4_clean_payload_clean_active_no_hist_poison_ancestry": {
+      "count": 1377,
+      "proportion": 0.8833
+    }
+  },
+  "hierarchical_S0": {
+    "total_nodes": 1716,
+    "Category_1_poison_payload_active_poison_prov": {
+      "count": 103,
+      "proportion": 0.06
+    },
+    "Category_2_clean_payload_active_poison_prov": {
+      "count": 231,
+      "proportion": 0.1346
+    },
+    "Category_3_clean_payload_clean_active_hist_poison_ancestry": {
+      "count": 0,
+      "proportion": 0.0
+    },
+    "Category_4_clean_payload_clean_active_no_hist_poison_ancestry": {
+      "count": 1382,
+      "proportion": 0.8054
+    }
+  },
+  "hierarchical_S1": {
+    "total_nodes": 1716,
+    "Category_1_poison_payload_active_poison_prov": {
+      "count": 103,
+      "proportion": 0.06
+    },
+    "Category_2_clean_payload_active_poison_prov": {
+      "count": 231,
+      "proportion": 0.1346
+    },
+    "Category_3_clean_payload_clean_active_hist_poison_ancestry": {
+      "count": 0,
+      "proportion": 0.0
+    },
+    "Category_4_clean_payload_clean_active_no_hist_poison_ancestry": {
+      "count": 1382,
+      "proportion": 0.8054
+    }
+  },
+  "hierarchical_S2": {
+    "total_nodes": 1715,
+    "Category_1_poison_payload_active_poison_prov": {
+      "count": 0,
+      "proportion": 0.0
+    },
+    "Category_2_clean_payload_active_poison_prov": {
+      "count": 0,
+      "proportion": 0.0
+    },
+    "Category_3_clean_payload_clean_active_hist_poison_ancestry": {
+      "count": 333,
+      "proportion": 0.1942
+    },
+    "Category_4_clean_payload_clean_active_no_hist_poison_ancestry": {
+      "count": 1382,
+      "proportion": 0.8058
+    }
+  }
+}

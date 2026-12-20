@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset artifacts, please cite our paper."
+title: "Persistence and Provenance-Content Divergence in Consolidated Retrieval-Augmented Generation Memory: An Empirical Study of Counterfactual Reconstruction"
+type: software
+authors:
+  - family-names: Chauhan
+    given-names: Drisha
+    email: u24ai027@aid.svnit.ac.in
+    affiliation: "Department of Artificial Intelligence, Sardar Vallabhbhai National Institute of Technology, Surat, Gujarat, India"
+  - family-names: Rawat
+    given-names: Vansh
+    affiliation: "Department of Artificial Intelligence, Sardar Vallabhbhai National Institute of Technology, Surat, Gujarat, India"
+  - family-names: Bheda
+    given-names: Karan
+    affiliation: "Department of Artificial Intelligence, Sardar Vallabhbhai National Institute of Technology, Surat, Gujarat, India"
+  - family-names: Rathva
+    given-names: Harsh
+    affiliation: "Department of Artificial Intelligence, Sardar Vallabhbhai National Institute of Technology, Surat, Gujarat, India"
+  - family-names: Hazra
+    given-names: Tanmoy
+    affiliation: "Department of Artificial Intelligence, Sardar Vallabhbhai National Institute of Technology, Surat, Gujarat, India"
+repository-code: "https://github.com/Drisha-Chauhan/Consolidated_Rag_Poison_Persistence"
+url: "https://github.com/Drisha-Chauhan/Consolidated_Rag_Poison_Persistence"
+license: "Apache-2.0"
+license-url: "https://www.apache.org/licenses/LICENSE-2.0"
+keywords:
+  - retrieval-augmented generation
+  - knowledge poisoning
+  - data provenance
+  - counterfactual reconstruction
+  - machine unlearning
+preferred-citation:
+  type: unpublished
+  title: "Persistence and Provenance-Content Divergence in Consolidated Retrieval-Augmented Generation Memory: An Empirical Study of Counterfactual Reconstruction"
+  year: 2026
+  authors:
+    - family-names: Chauhan
+      given-names: Drisha
+    - family-names: Rawat
+      given-names: Vansh
+    - family-names: Bheda
+      given-names: Karan
+    - family-names: Rathva
+      given-names: Harsh
+    - family-names: Hazra
+      given-names: Tanmoy

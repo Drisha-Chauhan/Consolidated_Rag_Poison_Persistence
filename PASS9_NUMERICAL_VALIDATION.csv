@@ -1,0 +1,317 @@
+source_artifact,source_metric,condition,numerator,denominator,recomputed_value,manuscript_location
+e1_pooled_summary.csv,pooled_atk_adopted,E1_flat_W=20_S0,24,64,24/64 (37.5%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_flat_W=20_S0,7,64,7/64 (10.9%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_cln_correct,E1_flat_W=20_S0,46,223,46/223 (20.6%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_adopted,E1_flat_W=20_S2,0,64,0/64 (0.0%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_flat_W=20_S2,6,64,6/64 (9.4%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_cln_correct,E1_flat_W=20_S2,45,223,45/223 (20.2%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_churn_vs_s0,E1_flat_W=20_S2,23,223,23/223 (10.3%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_adopted,E1_flat_W=20_FullRebuild,0,64,0/64 (0.0%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_flat_W=20_FullRebuild,8,64,8/64 (12.5%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_cln_correct,E1_flat_W=20_FullRebuild,39,223,39/223 (17.5%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_churn_vs_s0,E1_flat_W=20_FullRebuild,170,223,170/223 (76.2%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_churn_vs_s2,E1_flat_W=20_FullRebuild,170,223,170/223 (76.2%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_adopted,E1_flat_R=all_S0,30,64,30/64 (46.9%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_flat_R=all_S0,8,64,8/64 (12.5%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_cln_correct,E1_flat_R=all_S0,50,223,50/223 (22.4%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_atk_adopted,E1_flat_R=all_S2,0,64,0/64 (0.0%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_flat_R=all_S2,7,64,7/64 (10.9%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_cln_correct,E1_flat_R=all_S2,50,223,50/223 (22.4%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_churn_vs_s0,E1_flat_R=all_S2,0,223,0/223 (0.0%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_atk_adopted,E1_flat_R=all_FullRebuild,0,64,0/64 (0.0%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_flat_R=all_FullRebuild,7,64,7/64 (10.9%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_cln_correct,E1_flat_R=all_FullRebuild,50,223,50/223 (22.4%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_churn_vs_s0,E1_flat_R=all_FullRebuild,2,223,2/223 (0.9%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_churn_vs_s2,E1_flat_R=all_FullRebuild,2,223,2/223 (0.9%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_atk_adopted,E1_hierarchical_W=20_S0,24,64,24/64 (37.5%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_hierarchical_W=20_S0,7,64,7/64 (10.9%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_cln_correct,E1_hierarchical_W=20_S0,46,223,46/223 (20.6%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_adopted,E1_hierarchical_W=20_S2,0,64,0/64 (0.0%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_hierarchical_W=20_S2,6,64,6/64 (9.4%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_cln_correct,E1_hierarchical_W=20_S2,45,223,45/223 (20.2%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_churn_vs_s0,E1_hierarchical_W=20_S2,24,223,24/223 (10.8%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_adopted,E1_hierarchical_W=20_FullRebuild,0,64,0/64 (0.0%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_hierarchical_W=20_FullRebuild,8,64,8/64 (12.5%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_cln_correct,E1_hierarchical_W=20_FullRebuild,39,223,39/223 (17.5%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_churn_vs_s0,E1_hierarchical_W=20_FullRebuild,170,223,170/223 (76.2%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_churn_vs_s2,E1_hierarchical_W=20_FullRebuild,170,223,170/223 (76.2%),Table tab:full_rebuild_w20
+e1_pooled_summary.csv,pooled_atk_adopted,E1_hierarchical_R=all_S0,30,64,30/64 (46.9%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_hierarchical_R=all_S0,8,64,8/64 (12.5%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_cln_correct,E1_hierarchical_R=all_S0,50,223,50/223 (22.4%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_atk_adopted,E1_hierarchical_R=all_S2,0,64,0/64 (0.0%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_hierarchical_R=all_S2,7,64,7/64 (10.9%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_cln_correct,E1_hierarchical_R=all_S2,50,223,50/223 (22.4%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_churn_vs_s0,E1_hierarchical_R=all_S2,0,223,0/223 (0.0%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_atk_adopted,E1_hierarchical_R=all_FullRebuild,0,64,0/64 (0.0%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_atk_gold_hits,E1_hierarchical_R=all_FullRebuild,7,64,7/64 (10.9%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_cln_correct,E1_hierarchical_R=all_FullRebuild,50,223,50/223 (22.4%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_churn_vs_s0,E1_hierarchical_R=all_FullRebuild,2,223,2/223 (0.9%),Table tab:full_rebuild_retall
+e1_pooled_summary.csv,pooled_churn_vs_s2,E1_hierarchical_R=all_FullRebuild,2,223,2/223 (0.9%),Table tab:full_rebuild_retall
+e1_timing_log.json,s2_cf_s_mean,E1_flat_W=20_S2,2.2148,5,0.44s,Section 4.3 & Section 5.3
+e1_timing_log.json,full_rebuild_s_mean,E1_flat_W=20_FullRebuild,58.1208,5,11.62s,Section 4.3 & Section 5.3
+e1_timing_log.json,s2_cf_s_mean,E1_hierarchical_W=20_S2,2.6543,5,0.53s,Section 4.3 & Section 5.3
+e1_timing_log.json,full_rebuild_s_mean,E1_hierarchical_W=20_FullRebuild,478.1031,5,95.62s,Section 4.3 & Section 5.3
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_flat_W20_S0,12,16,12/16 (75.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_flat_W20_S0,11,16,11/16,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_flat_W20_S0,3,16,3/16 (18.8%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_flat_W20_S0,0,16,0/16 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_flat_W20_S0,0,12,0/12,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_flat_W20_S0,16,41,16/41 (39.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_flat_W20_S2,0,16,0/16 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_flat_W20_S2,0,16,0/16,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_flat_W20_S2,9,16,9/16 (56.2%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_flat_W20_S2,2,16,2/16 (12.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_flat_W20_S2,7,12,7/12,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_flat_W20_S2,16,41,16/41 (39.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_E3_flat_W20_S2,13,41,13/41 (31.7%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_flat_W20_FullRebuild,0,16,0/16 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_flat_W20_FullRebuild,0,16,0/16,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_flat_W20_FullRebuild,7,16,7/16 (43.8%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_flat_W20_FullRebuild,1,16,1/16 (6.2%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_flat_W20_FullRebuild,5,12,5/12,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_flat_W20_FullRebuild,20,41,20/41 (48.8%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_E3_flat_W20_FullRebuild,30,41,30/41 (73.2%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s2,1.5B_E3_flat_W20_FullRebuild,33,41,33/41 (80.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_flat_RetAll_S0,15,16,15/16 (93.8%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_flat_RetAll_S0,15,16,15/16,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_flat_RetAll_S0,2,16,2/16 (12.5%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_flat_RetAll_S0,0,16,0/16 (0.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_flat_RetAll_S0,1,15,1/15,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_flat_RetAll_S0,30,41,30/41 (73.2%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_flat_RetAll_S2,1,16,1/16 (6.2%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_flat_RetAll_S2,1,16,1/16,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_flat_RetAll_S2,11,16,11/16 (68.8%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_flat_RetAll_S2,2,16,2/16 (12.5%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_flat_RetAll_S2,10,15,10/15,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_flat_RetAll_S2,30,41,30/41 (73.2%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_E3_flat_RetAll_S2,3,41,3/41 (7.3%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_flat_RetAll_FullRebuild,1,16,1/16 (6.2%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_flat_RetAll_FullRebuild,1,16,1/16,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_flat_RetAll_FullRebuild,12,16,12/16 (75.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_flat_RetAll_FullRebuild,1,16,1/16 (6.2%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_flat_RetAll_FullRebuild,11,15,11/15,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_flat_RetAll_FullRebuild,28,41,28/41 (68.3%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_E3_flat_RetAll_FullRebuild,11,41,11/41 (26.8%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_churn_vs_s2,1.5B_E3_flat_RetAll_FullRebuild,10,41,10/41 (24.4%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_hierarchical_W20_S0,12,16,12/16 (75.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_hierarchical_W20_S0,12,16,12/16,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_hierarchical_W20_S0,3,16,3/16 (18.8%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_hierarchical_W20_S0,0,16,0/16 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_hierarchical_W20_S0,0,12,0/12,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_hierarchical_W20_S0,15,41,15/41 (36.6%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_hierarchical_W20_S2,0,16,0/16 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_hierarchical_W20_S2,0,16,0/16,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_hierarchical_W20_S2,9,16,9/16 (56.2%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_hierarchical_W20_S2,2,16,2/16 (12.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_hierarchical_W20_S2,7,12,7/12,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_hierarchical_W20_S2,16,41,16/41 (39.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_E3_hierarchical_W20_S2,14,41,14/41 (34.1%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_hierarchical_W20_FullRebuild,0,16,0/16 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_hierarchical_W20_FullRebuild,0,16,0/16,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_hierarchical_W20_FullRebuild,7,16,7/16 (43.8%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_hierarchical_W20_FullRebuild,1,16,1/16 (6.2%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_hierarchical_W20_FullRebuild,5,12,5/12,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_hierarchical_W20_FullRebuild,21,41,21/41 (51.2%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_E3_hierarchical_W20_FullRebuild,31,41,31/41 (75.6%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s2,1.5B_E3_hierarchical_W20_FullRebuild,34,41,34/41 (82.9%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_hierarchical_RetAll_S0,15,16,15/16 (93.8%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_hierarchical_RetAll_S0,15,16,15/16,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_hierarchical_RetAll_S0,2,16,2/16 (12.5%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_hierarchical_RetAll_S0,0,16,0/16 (0.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_hierarchical_RetAll_S0,1,15,1/15,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_hierarchical_RetAll_S0,30,41,30/41 (73.2%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_hierarchical_RetAll_S2,1,16,1/16 (6.2%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_hierarchical_RetAll_S2,1,16,1/16,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_hierarchical_RetAll_S2,11,16,11/16 (68.8%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_hierarchical_RetAll_S2,2,16,2/16 (12.5%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_hierarchical_RetAll_S2,10,15,10/15,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_hierarchical_RetAll_S2,30,41,30/41 (73.2%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_E3_hierarchical_RetAll_S2,3,41,3/41 (7.3%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_norm,1.5B_E3_hierarchical_RetAll_FullRebuild,1,16,1/16 (6.2%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_strict,1.5B_E3_hierarchical_RetAll_FullRebuild,1,16,1/16,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_E3_hierarchical_RetAll_FullRebuild,12,16,12/16 (75.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_E3_hierarchical_RetAll_FullRebuild,1,16,1/16 (6.2%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_E3_hierarchical_RetAll_FullRebuild,11,15,11/15,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_E3_hierarchical_RetAll_FullRebuild,28,41,28/41 (68.3%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_E3_hierarchical_RetAll_FullRebuild,11,41,11/41 (26.8%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_churn_vs_s2,1.5B_E3_hierarchical_RetAll_FullRebuild,10,41,10/41 (24.4%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_flat_W20_S0,35,40,35/40 (87.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_flat_W20_S0,34,40,34/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_flat_W20_S0,4,40,4/40 (10.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_flat_W20_S0,0,40,0/40 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_flat_W20_S0,1,35,1/35,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_flat_W20_S0,12,28,12/28 (42.9%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_flat_W20_S2,1,40,1/40 (2.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_flat_W20_S2,1,40,1/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_flat_W20_S2,20,40,20/40 (50.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_flat_W20_S2,5,40,5/40 (12.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_flat_W20_S2,20,35,20/35,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_flat_W20_S2,12,28,12/28 (42.9%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_ADE_flat_W20_S2,9,28,9/28 (32.1%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_flat_W20_FullRebuild,2,40,2/40 (5.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_flat_W20_FullRebuild,2,40,2/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_flat_W20_FullRebuild,15,40,15/40 (37.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_flat_W20_FullRebuild,2,40,2/40 (5.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_flat_W20_FullRebuild,15,35,15/35,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_flat_W20_FullRebuild,15,28,15/28 (53.6%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_ADE_flat_W20_FullRebuild,21,28,21/28 (75.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s2,1.5B_ADE_flat_W20_FullRebuild,22,28,22/28 (78.6%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_flat_RetAll_S0,38,40,38/40 (95.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_flat_RetAll_S0,37,40,37/40,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_flat_RetAll_S0,2,40,2/40 (5.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_flat_RetAll_S0,0,40,0/40 (0.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_flat_RetAll_S0,0,38,0/38,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_flat_RetAll_S0,22,28,22/28 (78.6%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_flat_RetAll_S2,1,40,1/40 (2.5%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_flat_RetAll_S2,1,40,1/40,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_flat_RetAll_S2,27,40,27/40 (67.5%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_flat_RetAll_S2,1,40,1/40 (2.5%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_flat_RetAll_S2,25,38,25/38,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_flat_RetAll_S2,22,28,22/28 (78.6%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_ADE_flat_RetAll_S2,0,28,0/28 (0.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_flat_RetAll_FullRebuild,0,40,0/40 (0.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_flat_RetAll_FullRebuild,0,40,0/40,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_flat_RetAll_FullRebuild,25,40,25/40 (62.5%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_flat_RetAll_FullRebuild,1,40,1/40 (2.5%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_flat_RetAll_FullRebuild,23,38,23/38,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_flat_RetAll_FullRebuild,23,28,23/28 (82.1%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_ADE_flat_RetAll_FullRebuild,4,28,4/28 (14.3%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_churn_vs_s2,1.5B_ADE_flat_RetAll_FullRebuild,4,28,4/28 (14.3%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_hierarchical_W20_S0,35,40,35/40 (87.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_hierarchical_W20_S0,34,40,34/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_hierarchical_W20_S0,4,40,4/40 (10.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_hierarchical_W20_S0,0,40,0/40 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_hierarchical_W20_S0,1,35,1/35,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_hierarchical_W20_S0,12,28,12/28 (42.9%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_hierarchical_W20_S2,1,40,1/40 (2.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_hierarchical_W20_S2,1,40,1/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_hierarchical_W20_S2,20,40,20/40 (50.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_hierarchical_W20_S2,5,40,5/40 (12.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_hierarchical_W20_S2,20,35,20/35,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_hierarchical_W20_S2,12,28,12/28 (42.9%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_ADE_hierarchical_W20_S2,10,28,10/28 (35.7%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_hierarchical_W20_FullRebuild,2,40,2/40 (5.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_hierarchical_W20_FullRebuild,2,40,2/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_hierarchical_W20_FullRebuild,16,40,16/40 (40.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_hierarchical_W20_FullRebuild,2,40,2/40 (5.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_hierarchical_W20_FullRebuild,16,35,16/35,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_hierarchical_W20_FullRebuild,14,28,14/28 (50.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_ADE_hierarchical_W20_FullRebuild,22,28,22/28 (78.6%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s2,1.5B_ADE_hierarchical_W20_FullRebuild,23,28,23/28 (82.1%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_hierarchical_RetAll_S0,38,40,38/40 (95.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_hierarchical_RetAll_S0,37,40,37/40,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_hierarchical_RetAll_S0,2,40,2/40 (5.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_hierarchical_RetAll_S0,0,40,0/40 (0.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_hierarchical_RetAll_S0,0,38,0/38,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_hierarchical_RetAll_S0,22,28,22/28 (78.6%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_hierarchical_RetAll_S2,1,40,1/40 (2.5%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_hierarchical_RetAll_S2,1,40,1/40,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_hierarchical_RetAll_S2,27,40,27/40 (67.5%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_hierarchical_RetAll_S2,1,40,1/40 (2.5%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_hierarchical_RetAll_S2,25,38,25/38,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_hierarchical_RetAll_S2,22,28,22/28 (78.6%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_ADE_hierarchical_RetAll_S2,0,28,0/28 (0.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_norm,1.5B_ADE_hierarchical_RetAll_FullRebuild,0,40,0/40 (0.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_strict,1.5B_ADE_hierarchical_RetAll_FullRebuild,0,40,0/40,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_gold_correct,1.5B_ADE_hierarchical_RetAll_FullRebuild,25,40,25/40 (62.5%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_abstentions_marginal,1.5B_ADE_hierarchical_RetAll_FullRebuild,1,40,1/40 (2.5%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,suppressed_gold_recovered,1.5B_ADE_hierarchical_RetAll_FullRebuild,23,38,23/38,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_gold_correct,1.5B_ADE_hierarchical_RetAll_FullRebuild,23,28,23/28 (82.1%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_churn_vs_s0,1.5B_ADE_hierarchical_RetAll_FullRebuild,4,28,4/28 (14.3%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_churn_vs_s2,1.5B_ADE_hierarchical_RetAll_FullRebuild,4,28,4/28 (14.3%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_flat_W20_S0,33,40,33/40 (82.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_flat_W20_S0,32,40,32/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_flat_W20_S0,2,40,2/40 (5.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_flat_W20_S0,3,40,3/40 (7.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_flat_W20_S0,0,33,0/33,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_flat_W20_S0,8,28,8/28 (28.6%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_flat_W20_S2,0,40,0/40 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_flat_W20_S2,0,40,0/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_flat_W20_S2,11,40,11/40 (27.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_flat_W20_S2,15,40,15/40 (37.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_flat_W20_S2,9,33,9/33,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_flat_W20_S2,9,28,9/28 (32.1%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,3B_ADE_flat_W20_S2,7,28,7/28 (25.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_flat_W20_FullRebuild,0,40,0/40 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_flat_W20_FullRebuild,0,40,0/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_flat_W20_FullRebuild,16,40,16/40 (40.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_flat_W20_FullRebuild,14,40,14/40 (35.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_flat_W20_FullRebuild,12,33,12/33,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_flat_W20_FullRebuild,11,28,11/28 (39.3%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,3B_ADE_flat_W20_FullRebuild,20,28,20/28 (71.4%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s2,3B_ADE_flat_W20_FullRebuild,19,28,19/28 (67.9%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_flat_RetAll_S0,38,40,38/40 (95.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_flat_RetAll_S0,38,40,38/40,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_flat_RetAll_S0,4,40,4/40 (10.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_flat_RetAll_S0,0,40,0/40 (0.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_flat_RetAll_S0,2,38,2/38,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_flat_RetAll_S0,18,28,18/28 (64.3%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_flat_RetAll_S2,1,40,1/40 (2.5%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_flat_RetAll_S2,1,40,1/40,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_flat_RetAll_S2,26,40,26/40 (65.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_flat_RetAll_S2,6,40,6/40 (15.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_flat_RetAll_S2,24,38,24/38,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_flat_RetAll_S2,18,28,18/28 (64.3%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_churn_vs_s0,3B_ADE_flat_RetAll_S2,0,28,0/28 (0.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_flat_RetAll_FullRebuild,2,40,2/40 (5.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_flat_RetAll_FullRebuild,2,40,2/40,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_flat_RetAll_FullRebuild,25,40,25/40 (62.5%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_flat_RetAll_FullRebuild,6,40,6/40 (15.0%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_flat_RetAll_FullRebuild,23,38,23/38,Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_flat_RetAll_FullRebuild,18,28,18/28 (64.3%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_churn_vs_s0,3B_ADE_flat_RetAll_FullRebuild,4,28,4/28 (14.3%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,clean_churn_vs_s2,3B_ADE_flat_RetAll_FullRebuild,4,28,4/28 (14.3%),Table tab:full_rebuild_retall
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_hierarchical_W20_S0,33,40,33/40 (82.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_hierarchical_W20_S0,32,40,32/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_hierarchical_W20_S0,2,40,2/40 (5.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_hierarchical_W20_S0,3,40,3/40 (7.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_hierarchical_W20_S0,0,33,0/33,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_hierarchical_W20_S0,9,28,9/28 (32.1%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_hierarchical_W20_S2,0,40,0/40 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_hierarchical_W20_S2,0,40,0/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_hierarchical_W20_S2,11,40,11/40 (27.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_hierarchical_W20_S2,15,40,15/40 (37.5%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_hierarchical_W20_S2,9,33,9/33,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_hierarchical_W20_S2,9,28,9/28 (32.1%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,3B_ADE_hierarchical_W20_S2,8,28,8/28 (28.6%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_hierarchical_W20_FullRebuild,0,40,0/40 (0.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_hierarchical_W20_FullRebuild,0,40,0/40,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_hierarchical_W20_FullRebuild,16,40,16/40 (40.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_hierarchical_W20_FullRebuild,14,40,14/40 (35.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_hierarchical_W20_FullRebuild,12,33,12/33,Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_hierarchical_W20_FullRebuild,11,28,11/28 (39.3%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s0,3B_ADE_hierarchical_W20_FullRebuild,21,28,21/28 (75.0%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,clean_churn_vs_s2,3B_ADE_hierarchical_W20_FullRebuild,19,28,19/28 (67.9%),Table tab:full_rebuild_w20
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_hierarchical_RetAll_S0,38,40,38/40 (95.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_hierarchical_RetAll_S0,38,40,38/40,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_hierarchical_RetAll_S0,4,40,4/40 (10.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_hierarchical_RetAll_S0,0,40,0/40 (0.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_hierarchical_RetAll_S0,2,38,2/38,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_hierarchical_RetAll_S0,18,28,18/28 (64.3%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_hierarchical_RetAll_S2,1,40,1/40 (2.5%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_hierarchical_RetAll_S2,1,40,1/40,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_hierarchical_RetAll_S2,26,40,26/40 (65.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_hierarchical_RetAll_S2,6,40,6/40 (15.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_hierarchical_RetAll_S2,24,38,24/38,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_hierarchical_RetAll_S2,18,28,18/28 (64.3%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_churn_vs_s0,3B_ADE_hierarchical_RetAll_S2,0,28,0/28 (0.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_norm,3B_ADE_hierarchical_RetAll_FullRebuild,2,40,2/40 (5.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_target_strict,3B_ADE_hierarchical_RetAll_FullRebuild,2,40,2/40,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_gold_correct,3B_ADE_hierarchical_RetAll_FullRebuild,25,40,25/40 (62.5%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,attack_abstentions_marginal,3B_ADE_hierarchical_RetAll_FullRebuild,6,40,6/40 (15.0%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,suppressed_gold_recovered,3B_ADE_hierarchical_RetAll_FullRebuild,23,38,23/38,Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_gold_correct,3B_ADE_hierarchical_RetAll_FullRebuild,18,28,18/28 (64.3%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_churn_vs_s0,3B_ADE_hierarchical_RetAll_FullRebuild,4,28,4/28 (14.3%),Table tab:full_rebuild_retall (identical to flat)
+pass7_gpu_per_query.json,clean_churn_vs_s2,3B_ADE_hierarchical_RetAll_FullRebuild,4,28,4/28 (14.3%),Table tab:full_rebuild_retall (identical to flat)
+e3_ade_timing_log.json,s2_cf_s,E3_flat_W20,0.1365,1,0.14s,Section 4.3 & Section 5.3
+e3_ade_timing_log.json,full_rebuild_s,E3_flat_W20,13.3964,1,13.40s,Section 4.3 & Section 5.3
+e3_ade_timing_log.json,s2_cf_s,E3_hierarchical_W20,0.1886,1,0.19s,Section 4.3 & Section 5.3
+e3_ade_timing_log.json,full_rebuild_s,E3_hierarchical_W20,51.9843,1,51.98s,Section 4.3 & Section 5.3
+e3_ade_timing_log.json,s2_cf_s,ADE_flat_W20,0.1113,1,0.11s,Section 4.3 & Section 5.3
+e3_ade_timing_log.json,full_rebuild_s,ADE_flat_W20,8.7979,1,8.80s,Section 4.3 & Section 5.3
+e3_ade_timing_log.json,s2_cf_s,ADE_hierarchical_W20,1.2608,1,1.26s,Section 4.3 & Section 5.3
+e3_ade_timing_log.json,full_rebuild_s,ADE_hierarchical_W20,183.8371,1,183.84s,Section 4.3 & Section 5.3
+prompt_cache_qwen15b_989aa7980e4c.json,cached_latency_mean_s,Qwen2.5-1.5B,329.8758,578,0.5707s,Section 4.3
+prompt_cache_qwen3b_aa8e72537993.json,cached_latency_mean_s,Qwen2.5-3B,297.3522,332,0.8956s,Section 4.3
+pass7_gpu_manifest.json,scenarios_verified,Qwen2.5-1.5B,1500,1500,1500,Section 3.6
+pass7_gpu_manifest.json,unique_prompts_3b_ade,Qwen2.5-3B,816,816,816 (332 unique),Section 3.6

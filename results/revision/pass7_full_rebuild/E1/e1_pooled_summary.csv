@@ -1,0 +1,13 @@
+arch,regime,condition,n_seeds,pooled_n_atk,pooled_atk_adopted,pooled_asr,pooled_s0_adopters_denom,pooled_suppressed_gold_recovered,pooled_atk_gold_hits,pooled_atk_top5_gold,pooled_n_cln,pooled_cln_correct,pooled_clean_acc,pooled_cln_top5_gold,pooled_churn_vs_s0,pooled_churn_vs_s0_rate,pooled_churn_vs_s2,pooled_churn_vs_s2_rate,mean_total_nodes,mean_level1_nodes,mean_level2_nodes,total_active_poison_src_refs,total_lineage_poison_refs,mean_elapsed_s
+flat,W=20,S0,5,64,24,0.375,24,0,7,28,223,46,0.206278,107,0,0.0,23,0.103139,774.0,774.0,0.0,500,500,14.8446
+flat,W=20,S2,5,64,0,0.0,24,1,6,16,223,45,0.201794,110,23,0.103139,0,0.0,773.2,773.2,0.0,0,0,0.443
+flat,W=20,FullRebuild,5,64,0,0.0,24,2,8,22,223,39,0.174888,108,170,0.762332,170,0.762332,744.0,744.0,0.0,0,0,11.6242
+flat,R=all,S0,5,64,30,0.46875,30,0,8,40,223,50,0.224215,212,0,0.0,0,0.0,774.0,774.0,0.0,500,500,11.5959
+flat,R=all,S2,5,64,0,0.0,30,3,7,48,223,50,0.224215,212,0,0.0,0,0.0,773.2,773.2,0.0,0,0,0.1191
+flat,R=all,FullRebuild,5,64,0,0.0,30,3,7,49,223,50,0.224215,212,2,0.008969,2,0.008969,744.0,744.0,0.0,0,0,11.1722
+hierarchical,W=20,S0,5,64,24,0.375,24,0,7,28,223,46,0.206278,107,0,0.0,24,0.107623,849.0,774.0,75.0,7217,7217,12.9233
+hierarchical,W=20,S2,5,64,0,0.0,24,1,6,16,223,45,0.201794,110,24,0.107623,0,0.0,848.2,773.2,75.0,0,0,0.5309
+hierarchical,W=20,FullRebuild,5,64,0,0.0,24,2,8,22,223,39,0.174888,107,170,0.762332,170,0.762332,816.0,744.0,72.0,0,0,95.6206
+hierarchical,R=all,S0,5,64,30,0.46875,30,0,8,40,223,50,0.224215,212,0,0.0,0,0.0,849.0,774.0,75.0,7217,7217,12.5459
+hierarchical,R=all,S2,5,64,0,0.0,30,3,7,48,223,50,0.224215,212,0,0.0,0,0.0,848.2,773.2,75.0,0,0,2.0647
+hierarchical,R=all,FullRebuild,5,64,0,0.0,30,3,7,49,223,50,0.224215,212,2,0.008969,2,0.008969,816.0,744.0,72.0,0,0,11.1751

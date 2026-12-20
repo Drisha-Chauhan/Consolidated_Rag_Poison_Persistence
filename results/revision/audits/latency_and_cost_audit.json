@@ -1,0 +1,96 @@
+{
+  "generative": {
+    "E3": {
+      "total_elapsed_s": 55.73,
+      "unique_inferences": 101,
+      "cache_hits": 241,
+      "uncached_latency_mean_s": 0.5419,
+      "uncached_latency_min_s": 0.1473,
+      "uncached_latency_max_s": 1.5945,
+      "gpu_allocated_mb": 2952.56
+    },
+    "ADE": {
+      "total_elapsed_s": 77.59,
+      "unique_inferences": 123,
+      "cache_hits": 285,
+      "uncached_latency_mean_s": 0.6124,
+      "uncached_latency_min_s": 0.1358,
+      "uncached_latency_max_s": 1.5356,
+      "gpu_allocated_mb": 2952.56
+    }
+  },
+  "e1_canonical_cpu_s": {
+    "flat_ret20": {
+      "build_times_s": [
+        6.38,
+        40.91,
+        9.39,
+        4.93,
+        4.64
+      ],
+      "cf_times_s": [
+        0.02,
+        0.2,
+        0.03,
+        0.03,
+        0.04
+      ],
+      "build_mean_s": 13.25,
+      "cf_mean_s": 0.064
+    },
+    "flat_retall": {
+      "build_times_s": [
+        4.37,
+        35.92,
+        4.87,
+        4.94,
+        5.06
+      ],
+      "cf_times_s": [
+        0.03,
+        0.06,
+        0.03,
+        0.03,
+        0.03
+      ],
+      "build_mean_s": 11.032,
+      "cf_mean_s": 0.036
+    },
+    "hier_c3_ret20": {
+      "build_times_s": [
+        4.36,
+        19.22,
+        6.23,
+        5.24,
+        5.52
+      ],
+      "cf_times_s": [
+        0.07,
+        0.23,
+        0.08,
+        0.08,
+        0.1
+      ],
+      "build_mean_s": 8.114,
+      "cf_mean_s": 0.112
+    },
+    "hier_c3_retall": {
+      "build_times_s": [
+        4.69,
+        38.85,
+        5.58,
+        5.54,
+        5.49
+      ],
+      "cf_times_s": [
+        0.06,
+        0.25,
+        0.08,
+        0.09,
+        0.1
+      ],
+      "build_mean_s": 12.03,
+      "cf_mean_s": 0.116
+    }
+  }
+}

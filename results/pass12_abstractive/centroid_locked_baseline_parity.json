@@ -1,0 +1,13 @@
+{
+  "study": "ADE",
+  "architecture": "flat",
+  "regime": "W20",
+  "ablation_feasible": true,
+  "queries_checked": 204,
+  "exact_top5_node_id_order_matches": 204,
+  "s0_vec_count": 1560,
+  "s2_vec_count": 1559,
+  "full_rebuild_vec_count": 1500,
+  "stub_calls_used_for_structural_check_only": 3242,
+  "note": "Structural parity verified ONLY; payload generation remains unexecuted on CPU."
+}

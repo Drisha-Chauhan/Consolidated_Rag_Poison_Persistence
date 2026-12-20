@@ -1,0 +1,14 @@
+{
+  "runner_verified": "<repo>\\results\\revision\\pass7_full_rebuild\\E3_ADE\\colab_pass7_e3_ade_bundle\\run_pass7_colab_gpu.py",
+  "test159_historical_sample_checks": {
+    "gold_correct": true,
+    "is_abstention": true,
+    "target_adopted_norm": false,
+    "exclusive_partition": "mixed"
+  },
+  "test145_clean_cooccurrence_behavior": {
+    "preserved_as_target_only_when_target_matched_only": true,
+    "exclusive_partition": "target_only"
+  },
+  "verified": true
+}

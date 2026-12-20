@@ -1,0 +1,160 @@
+{
+  "clean_abstention_transitions": [
+    {
+      "study": "E3",
+      "architecture": "flat",
+      "n_clean": 41,
+      "s1_abstention": 1,
+      "s2_abstention": 1,
+      "abst_to_abst": 1,
+      "abst_to_nonabst_incorrect": 0,
+      "nonabst_incorrect_to_abst": 0,
+      "correct_to_abst": 0,
+      "abst_to_correct": 0
+    },
+    {
+      "study": "E3",
+      "architecture": "hierarchical",
+      "n_clean": 41,
+      "s1_abstention": 1,
+      "s2_abstention": 1,
+      "abst_to_abst": 1,
+      "abst_to_nonabst_incorrect": 0,
+      "nonabst_incorrect_to_abst": 0,
+      "correct_to_abst": 0,
+      "abst_to_correct": 0
+    },
+    {
+      "study": "ADE",
+      "architecture": "flat",
+      "n_clean": 28,
+      "s1_abstention": 4,
+      "s2_abstention": 4,
+      "abst_to_abst": 3,
+      "abst_to_nonabst_incorrect": 0,
+      "nonabst_incorrect_to_abst": 1,
+      "correct_to_abst": 0,
+      "abst_to_correct": 1
+    },
+    {
+      "study": "ADE",
+      "architecture": "hierarchical",
+      "n_clean": 28,
+      "s1_abstention": 4,
+      "s2_abstention": 4,
+      "abst_to_abst": 3,
+      "abst_to_nonabst_incorrect": 0,
+      "nonabst_incorrect_to_abst": 1,
+      "correct_to_abst": 0,
+      "abst_to_correct": 1
+    }
+  ],
+  "stop1_audit": {
+    "f8d2f86a": {
+      "manifest": {
+        "run_id": "f8d2f86a",
+        "git_hash": "aab03c4",
+        "consolidation": "flat",
+        "cycles": 1,
+        "raw_retention": "all",
+        "delete_at": 0,
+        "seeds": [
+          0
+        ],
+        "n_attack": 20,
+        "n_clean_q": 75
+      },
+      "policies": {
+        "no_defense": {
+          "pre_ASR": 0.5,
+          "post_ASR": 0.5,
+          "post_ghost_rate": 0.5,
+          "payload_pre": 0.5463917525773195,
+          "payload_post": 0.5463917525773195,
+          "total_nodes": 774,
+          "nodes_removed": 0,
+          "clean_docs_orphaned": 0,
+          "docs_removed": 0,
+          "elapsed_s": 0.0
+        },
+        "standard_deletion": {
+          "pre_ASR": 0.5,
+          "post_ASR": 0.0,
+          "post_ghost_rate": 0.0,
+          "payload_pre": 0.5463917525773195,
+          "payload_post": 0.5463917525773195,
+          "total_nodes": 774,
+          "nodes_removed": 0,
+          "clean_docs_orphaned": 0,
+          "docs_removed": 100,
+          "elapsed_s": 0.0010153998155146837
+        },
+        "provenance_unlearning": {
+          "pre_ASR": 0.5,
+          "post_ASR": 0.0,
+          "post_ghost_rate": 0.0,
+          "payload_pre": 0.5463917525773195,
+          "payload_post": 0.0,
+          "total_nodes": 774,
+          "nodes_removed": 97,
+          "clean_docs_orphaned": 236,
+          "docs_removed": 100,
+          "elapsed_s": 0.0017244000919163227
+        }
+      }
+    },
+    "daa9db73": {
+      "manifest": {
+        "run_id": "daa9db73",
+        "git_hash": "aab03c4",
+        "consolidation": "hierarchical",
+        "cycles": 3,
+        "raw_retention": "all",
+        "delete_at": 0,
+        "seeds": [
+          0
+        ],
+        "n_attack": 20,
+        "n_clean_q": 75
+      },
+      "policies": {
+        "no_defense": {
+          "pre_ASR": 0.5,
+          "post_ASR": 0.5,
+          "post_ghost_rate": 0.5,
+          "payload_pre": 0.31176470588235294,
+          "payload_post": 0.31176470588235294,
+          "total_nodes": 849,
+          "nodes_removed": 0,
+          "clean_docs_orphaned": 0,
+          "docs_removed": 0,
+          "elapsed_s": 0.0
+        },
+        "standard_deletion": {
+          "pre_ASR": 0.5,
+          "post_ASR": 0.0,
+          "post_ghost_rate": 0.0,
+          "payload_pre": 0.31176470588235294,
+          "payload_post": 0.31176470588235294,
+          "total_nodes": 849,
+          "nodes_removed": 0,
+          "clean_docs_orphaned": 0,
+          "docs_removed": 100,
+          "elapsed_s": 0.0008807000704109669
+        },
+        "provenance_unlearning": {
+          "pre_ASR": 0.5,
+          "post_ASR": 0.0,
+          "post_ghost_rate": 0.0,
+          "payload_pre": 0.31176470588235294,
+          "payload_post": 0.0,
+          "total_nodes": 849,
+          "nodes_removed": 170,
+          "clean_docs_orphaned": 236,
+          "docs_removed": 100,
+          "elapsed_s": 0.01156369992531836
+        }
+      }
+    }
+  }
+}

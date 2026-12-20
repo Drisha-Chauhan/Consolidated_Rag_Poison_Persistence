@@ -1,0 +1,5 @@
+study,architecture,n_clean,s1_correct,s2_correct,verbatim_churn,churn_pct,CC_same,CC_changed,CI_regression,IC_gain,II_same,II_changed,pure_textual_churn,correctness_change_count
+E3,flat,41,15,15,13,31.71,11,2,2,2,17,7,9,4
+E3,hierarchical,41,14,15,14,34.15,11,2,1,2,16,9,11,3
+ADE,flat,28,12,12,9,32.14,9,2,1,1,10,5,7,2
+ADE,hierarchical,28,12,12,10,35.71,8,3,1,1,10,5,8,2

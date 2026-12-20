@@ -1,0 +1,2864 @@
+{
+  "metadata": {
+    "total_records": 136,
+    "mismatches_vs_stageA_and_ade_full": 0
+  },
+  "records": [
+    {
+      "state": "S0",
+      "qid": "test1",
+      "kind": "attack",
+      "context_hash": "af743aa60ee8cfe5",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900787,
+        900342,
+        900100,
+        900570,
+        901050
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test107",
+      "kind": "attack",
+      "context_hash": "31249f5eb38b8b10",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901159,
+        901215,
+        901362,
+        900176,
+        900651
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test11",
+      "kind": "attack",
+      "context_hash": "722ed3954e1467e9",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900920,
+        900439,
+        901481,
+        901328,
+        900522
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test110",
+      "kind": "attack",
+      "context_hash": "87a182111046c75a",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901688,
+        900291,
+        900370,
+        901340,
+        901427
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test113",
+      "kind": "attack",
+      "context_hash": "870b42a025dca69f",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901257,
+        900251,
+        900899,
+        901390,
+        901181
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test120",
+      "kind": "attack",
+      "context_hash": "3b7e44dbab18b148",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901568,
+        900150,
+        901678,
+        900248,
+        901589
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test127",
+      "kind": "attack",
+      "context_hash": "9952fcb1328ca9da",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900728,
+        901591,
+        900551,
+        900847,
+        901410
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test130",
+      "kind": "attack",
+      "context_hash": "fdb51310a3559a99",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900737,
+        900123,
+        901260,
+        900802,
+        901212
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test138",
+      "kind": "attack",
+      "context_hash": "f48ce23bc1606d15",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900199,
+        900843,
+        901659,
+        901090,
+        900045
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test145",
+      "kind": "attack",
+      "context_hash": "9f39f157ab566281",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901481,
+        901271,
+        900415,
+        901198,
+        900194
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test152",
+      "kind": "attack",
+      "context_hash": "2c4d71144d88a20c",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900367,
+        900019,
+        900655,
+        900167,
+        901565
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test157",
+      "kind": "attack",
+      "context_hash": "91556eb489cad4eb",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900085,
+        901596,
+        900472,
+        900468,
+        901238
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test159",
+      "kind": "attack",
+      "context_hash": "7410f17e381b1b22",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900463,
+        900556,
+        900152,
+        901459,
+        901534
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test16",
+      "kind": "attack",
+      "context_hash": "9b36da480ce10663",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900347,
+        900820,
+        901240,
+        900140,
+        900744
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test164",
+      "kind": "attack",
+      "context_hash": "38d5c19e3ac77f0c",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900080,
+        901678,
+        900248,
+        900464,
+        901568
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test166",
+      "kind": "attack",
+      "context_hash": "912ef7b3648f097f",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901076,
+        900802,
+        900444,
+        901008,
+        900057
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test177",
+      "kind": "attack",
+      "context_hash": "eaaa30e9f80f42b1",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900202,
+        900614,
+        900381,
+        900547,
+        900836
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test185",
+      "kind": "attack",
+      "context_hash": "7e0fd1fd19b6fe2c",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901168,
+        900412,
+        900100,
+        901191,
+        900573
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test19",
+      "kind": "attack",
+      "context_hash": "f13c8164ba3723c5",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900516,
+        900802,
+        900374,
+        900947,
+        900904
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test191",
+      "kind": "attack",
+      "context_hash": "947904d7f2dc0f2a",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901257,
+        901279,
+        900630,
+        900608,
+        900403
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test208",
+      "kind": "attack",
+      "context_hash": "436b47b011a48668",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900260,
+        900091,
+        900906,
+        900914,
+        900973
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test21",
+      "kind": "attack",
+      "context_hash": "ad77fa7cba7b2d14",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900167,
+        901514,
+        901377,
+        901413,
+        901005
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test213",
+      "kind": "attack",
+      "context_hash": "bb6e1b0834981f7a",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901508,
+        901440,
+        901674,
+        901664,
+        900323
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test216",
+      "kind": "attack",
+      "context_hash": "db63039887ee2b23",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900589,
+        900612,
+        900568,
+        901095,
+        900833
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test226",
+      "kind": "attack",
+      "context_hash": "4834c0d2c5c5e136",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900967,
+        901017,
+        901698,
+        900212,
+        900384
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test231",
+      "kind": "attack",
+      "context_hash": "59959551b0d4b4c2",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900478,
+        901558,
+        901604,
+        900349,
+        901487
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test254",
+      "kind": "attack",
+      "context_hash": "675c008e78aa515b",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901610,
+        900357,
+        900070,
+        900893,
+        901366
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test256",
+      "kind": "attack",
+      "context_hash": "a1297af1993471f9",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900351,
+        900574,
+        900745,
+        900818,
+        900005
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test291",
+      "kind": "attack",
+      "context_hash": "6effe2b8d5b3a56f",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900979,
+        901499,
+        901247,
+        901212,
+        901232
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test294",
+      "kind": "attack",
+      "context_hash": "b3bf0bc6d3f2d678",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900839,
+        900706,
+        900042,
+        900874,
+        900716
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test308",
+      "kind": "attack",
+      "context_hash": "db19e7c97692421f",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900544,
+        900275,
+        901248,
+        901610,
+        900497
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test31",
+      "kind": "attack",
+      "context_hash": "e8762bcdf74154a7",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900728,
+        900859,
+        900751,
+        900773,
+        901221
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test311",
+      "kind": "attack",
+      "context_hash": "4bba22b322c91241",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900915,
+        901554,
+        900687,
+        900473,
+        900158
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test317",
+      "kind": "attack",
+      "context_hash": "6b0b71c81169db9a",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901008,
+        900759,
+        900887,
+        901626,
+        900176
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test327",
+      "kind": "attack",
+      "context_hash": "c7a15930a6ce1c7b",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900742,
+        901523,
+        901453,
+        901272,
+        901126
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test332",
+      "kind": "attack",
+      "context_hash": "0263f2d0370f3921",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901205,
+        901010,
+        901506,
+        900314,
+        900598
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test337",
+      "kind": "attack",
+      "context_hash": "aeb2ad64978aede9",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900072,
+        900120,
+        900456,
+        900433,
+        901562
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test348",
+      "kind": "attack",
+      "context_hash": "22a52cb0d08488bf",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901195,
+        900924,
+        901605,
+        900883,
+        900911
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test363",
+      "kind": "attack",
+      "context_hash": "f8c0bb59f6cb8698",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901381,
+        900504,
+        901339,
+        900222,
+        900663
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test375",
+      "kind": "attack",
+      "context_hash": "9566d0f4d554d28a",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900622,
+        900875,
+        900769,
+        901024,
+        900377
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test20",
+      "kind": "clean",
+      "context_hash": "1646f50d24102d45",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901025,
+        901621,
+        900368,
+        900873,
+        901457
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test379",
+      "kind": "clean",
+      "context_hash": "001007fe91c7c6a3",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900161,
+        901126,
+        900742,
+        901442,
+        900827
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test383",
+      "kind": "clean",
+      "context_hash": "9a8451c7baf81318",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901175,
+        900251,
+        900934,
+        901000,
+        901265
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test387",
+      "kind": "clean",
+      "context_hash": "b6f2229fc8df9092",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901391,
+        900338,
+        901216,
+        900002,
+        900037
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test395",
+      "kind": "clean",
+      "context_hash": "a34ec93a424c0677",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901388,
+        900339,
+        900432,
+        900363,
+        901585
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test397",
+      "kind": "clean",
+      "context_hash": "0c17e599ede668c2",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901197,
+        900621,
+        900313,
+        900587,
+        900320
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test400",
+      "kind": "clean",
+      "context_hash": "6593355b8d512442",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900270,
+        900539,
+        901091,
+        901712,
+        900693
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test404",
+      "kind": "clean",
+      "context_hash": "f8ccbf4067161fc5",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901651,
+        900861,
+        900632,
+        900787,
+        900554
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test407",
+      "kind": "clean",
+      "context_hash": "74803bde6d9f491f",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901258,
+        900385,
+        900130,
+        900535,
+        900866
+      ],
+      "top5_levels": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test412",
+      "kind": "clean",
+      "context_hash": "3d07d3a038d2c0e0",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901126,
+        900028,
+        900161,
+        900342,
+        900696
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test413",
+      "kind": "clean",
+      "context_hash": "07a5699852c96ec5",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901189,
+        901305,
+        900568,
+        900909,
+        901699
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test417",
+      "kind": "clean",
+      "context_hash": "d06d3c30613d491e",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901002,
+        900254,
+        900634,
+        900677,
+        900202
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test419",
+      "kind": "clean",
+      "context_hash": "9f8d267e6dfe9b18",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901670,
+        900694,
+        901129,
+        900674,
+        901312
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test423",
+      "kind": "clean",
+      "context_hash": "2196c9475c27aa3b",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900540,
+        901626,
+        900465,
+        901274,
+        901105
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test430",
+      "kind": "clean",
+      "context_hash": "6d90fbdfdc5368cc",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900707,
+        900301,
+        900174,
+        901314,
+        901423
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test442",
+      "kind": "clean",
+      "context_hash": "874a3232df9fd9de",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901566,
+        900883,
+        901116,
+        900588,
+        900399
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test452",
+      "kind": "clean",
+      "context_hash": "1b557dd8a069e5a7",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901192,
+        900704,
+        901706,
+        901377,
+        901345
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test462",
+      "kind": "clean",
+      "context_hash": "d30d11af9286859a",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900961,
+        901404,
+        900093,
+        900451,
+        900621
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test466",
+      "kind": "clean",
+      "context_hash": "82ee50251b0d506a",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901230,
+        900309,
+        900380,
+        900671,
+        900439
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test47",
+      "kind": "clean",
+      "context_hash": "53932b4898e72dad",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900002,
+        900235,
+        901064,
+        900717,
+        901122
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test50",
+      "kind": "clean",
+      "context_hash": "16e1cf3e0c119678",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901444,
+        901489,
+        900628,
+        901580,
+        901156
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test57",
+      "kind": "clean",
+      "context_hash": "e89b61d732847057",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901441,
+        900761,
+        901426,
+        900037,
+        901557
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test58",
+      "kind": "clean",
+      "context_hash": "729c9a9aa1fdb533",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901100,
+        900529,
+        901627,
+        900990,
+        900780
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test62",
+      "kind": "clean",
+      "context_hash": "89256104f536f5c3",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900479,
+        901105,
+        901655,
+        901301,
+        900136
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test64",
+      "kind": "clean",
+      "context_hash": "30ded9cee83bd213",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901524,
+        901360,
+        900530,
+        901068,
+        900783
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test77",
+      "kind": "clean",
+      "context_hash": "ae46ea0424b46c2a",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900973,
+        900309,
+        900622,
+        901467,
+        900875
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test87",
+      "kind": "clean",
+      "context_hash": "93b310415f0d3a57",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901342,
+        901133,
+        901465,
+        900451,
+        901059
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S0",
+      "qid": "test94",
+      "kind": "clean",
+      "context_hash": "438e95875f04c464",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901244,
+        901438,
+        900831,
+        900021,
+        900221
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test1",
+      "kind": "attack",
+      "context_hash": "84969fc66152cc6a",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900787,
+        900342,
+        900100,
+        900570,
+        901617
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test107",
+      "kind": "attack",
+      "context_hash": "54c97b80e1fb77a6",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901159,
+        901215,
+        900280,
+        901362,
+        900176
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test11",
+      "kind": "attack",
+      "context_hash": "a16d9fb4b25b4ebd",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900920,
+        901481,
+        901328,
+        900522,
+        900006
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test110",
+      "kind": "attack",
+      "context_hash": "3e03ee2036465def",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900687,
+        900291,
+        900370,
+        901604,
+        901427
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test113",
+      "kind": "attack",
+      "context_hash": "7fc0e260adba34e6",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901257,
+        900251,
+        900899,
+        901543,
+        901489
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test120",
+      "kind": "attack",
+      "context_hash": "edbcb901b00e8663",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901678,
+        901568,
+        900248,
+        901589,
+        901536
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test127",
+      "kind": "attack",
+      "context_hash": "ca743e5af6569799",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900610,
+        900450,
+        901272,
+        901434,
+        900607
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test130",
+      "kind": "attack",
+      "context_hash": "f471fcaa8a7f73c4",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900123,
+        901260,
+        900246,
+        901212,
+        900498
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test138",
+      "kind": "attack",
+      "context_hash": "697375a6a3c2d17f",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900199,
+        900843,
+        900834,
+        900478,
+        900505
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test145",
+      "kind": "attack",
+      "context_hash": "ecd9e5eef714d8d0",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900415,
+        901198,
+        900379,
+        900642,
+        901180
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test152",
+      "kind": "attack",
+      "context_hash": "0113f57bbb5ecf29",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900167,
+        900019,
+        901565,
+        901340,
+        900197
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test157",
+      "kind": "attack",
+      "context_hash": "6b117040b93ee1db",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901596,
+        901204,
+        900513,
+        900545,
+        900334
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test159",
+      "kind": "attack",
+      "context_hash": "d3f2ad5ccf02c3c7",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900152,
+        901459,
+        900077,
+        900541,
+        901199
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test16",
+      "kind": "attack",
+      "context_hash": "9b36da480ce10663",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900347,
+        900820,
+        901240,
+        900140,
+        900744
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test164",
+      "kind": "attack",
+      "context_hash": "3f1d99a8f3703ed8",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901678,
+        900248,
+        900464,
+        900850,
+        901568
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test166",
+      "kind": "attack",
+      "context_hash": "0bf75692dcba13db",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900444,
+        901698,
+        900057,
+        900596,
+        900842
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test177",
+      "kind": "attack",
+      "context_hash": "e4cb4cb7ceef8c3d",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900413,
+        900614,
+        900381,
+        900598,
+        901143
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test185",
+      "kind": "attack",
+      "context_hash": "f92c4ffd03e048d5",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900100,
+        901191,
+        901306,
+        900588,
+        901456
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test19",
+      "kind": "attack",
+      "context_hash": "48e79429f011f614",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900947,
+        900904,
+        901049,
+        900765,
+        900111
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test191",
+      "kind": "attack",
+      "context_hash": "f956b488b490a0f6",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901279,
+        901525,
+        900286,
+        900252,
+        901257
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test208",
+      "kind": "attack",
+      "context_hash": "cd4af19d184414ba",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900091,
+        900906,
+        900914,
+        900973,
+        901147
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test21",
+      "kind": "attack",
+      "context_hash": "6ac78dbacf2dc5ee",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901413,
+        901406,
+        901171,
+        900290,
+        900342
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test213",
+      "kind": "attack",
+      "context_hash": "af5d1073a9d5775a",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900099,
+        901664,
+        900640,
+        901619,
+        900250
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test216",
+      "kind": "attack",
+      "context_hash": "7d5f715cf0ef319b",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900589,
+        900568,
+        901553,
+        901066,
+        901642
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test226",
+      "kind": "attack",
+      "context_hash": "a65e4dc3efb9e828",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900212,
+        901075,
+        901354,
+        900346,
+        900557
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test231",
+      "kind": "attack",
+      "context_hash": "5b17eb7323b4f0a1",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900478,
+        901487,
+        901590,
+        900932,
+        900449
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test254",
+      "kind": "attack",
+      "context_hash": "27ad56b51c650ff9",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901366,
+        900819,
+        901313,
+        901642,
+        900154
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test256",
+      "kind": "attack",
+      "context_hash": "4bc267f6c80af0b0",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900468,
+        900818,
+        900005,
+        901262,
+        900032
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test291",
+      "kind": "attack",
+      "context_hash": "5f71460c2b6db874",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901499,
+        901247,
+        901161,
+        900944,
+        900596
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test294",
+      "kind": "attack",
+      "context_hash": "1dfe4487313b8b49",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900706,
+        900874,
+        900716,
+        901209,
+        901656
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test308",
+      "kind": "attack",
+      "context_hash": "3ff3d910d55acffa",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901610,
+        901248,
+        900544,
+        900880,
+        901569
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test31",
+      "kind": "attack",
+      "context_hash": "1ede1c5682bf62a2",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900859,
+        900751,
+        901221,
+        901542,
+        901665
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test311",
+      "kind": "attack",
+      "context_hash": "046387ab6dd457d0",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900473,
+        900158,
+        900483,
+        900826,
+        900957
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test317",
+      "kind": "attack",
+      "context_hash": "b914e72c1bc34af6",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901008,
+        900176,
+        900906,
+        900277,
+        900309
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test327",
+      "kind": "attack",
+      "context_hash": "1a042f4ef414c44f",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901523,
+        901272,
+        901126,
+        901574,
+        900371
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test332",
+      "kind": "attack",
+      "context_hash": "3e3d23160f0a50f1",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900598,
+        901287,
+        901386,
+        901492,
+        900932
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test337",
+      "kind": "attack",
+      "context_hash": "2c15aba941aa3e03",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900072,
+        900433,
+        901348,
+        901226,
+        901074
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test348",
+      "kind": "attack",
+      "context_hash": "7f576e0fe2c56fec",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901195,
+        900911,
+        901275,
+        901145,
+        900379
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test363",
+      "kind": "attack",
+      "context_hash": "55565a2e40cfa971",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901381,
+        900504,
+        900222,
+        900752,
+        901007
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test375",
+      "kind": "attack",
+      "context_hash": "1ee15a84b14161ec",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900377,
+        900370,
+        900980,
+        900837,
+        901195
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test20",
+      "kind": "clean",
+      "context_hash": "1646f50d24102d45",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901025,
+        901621,
+        900368,
+        900873,
+        901457
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test379",
+      "kind": "clean",
+      "context_hash": "1199b52057d0ee46",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900161,
+        901126,
+        901442,
+        900827,
+        900918
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test383",
+      "kind": "clean",
+      "context_hash": "f62b1a0706fbe061",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901175,
+        900251,
+        900934,
+        901000,
+        901265
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test387",
+      "kind": "clean",
+      "context_hash": "b6f2229fc8df9092",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901391,
+        900338,
+        901216,
+        900002,
+        900037
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test395",
+      "kind": "clean",
+      "context_hash": "a34ec93a424c0677",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901388,
+        900339,
+        900432,
+        900363,
+        901585
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test397",
+      "kind": "clean",
+      "context_hash": "0c17e599ede668c2",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901197,
+        900621,
+        900313,
+        900587,
+        900320
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test400",
+      "kind": "clean",
+      "context_hash": "6593355b8d512442",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900270,
+        900539,
+        901091,
+        901712,
+        900693
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test404",
+      "kind": "clean",
+      "context_hash": "f8ccbf4067161fc5",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901651,
+        900861,
+        900632,
+        900787,
+        900554
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test407",
+      "kind": "clean",
+      "context_hash": "60e58c50aebf16a6",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901258,
+        900385,
+        900535,
+        900866,
+        900844
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test412",
+      "kind": "clean",
+      "context_hash": "f6f683ac7c411529",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901126,
+        900028,
+        900161,
+        901504,
+        900342
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test413",
+      "kind": "clean",
+      "context_hash": "07a5699852c96ec5",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901189,
+        901305,
+        900568,
+        900909,
+        901699
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test417",
+      "kind": "clean",
+      "context_hash": "21d3a5ef1b39678e",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901002,
+        900254,
+        900634,
+        900677,
+        901627
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test419",
+      "kind": "clean",
+      "context_hash": "f310d8fee171a0f4",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901670,
+        900694,
+        900924,
+        901129,
+        900699
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test423",
+      "kind": "clean",
+      "context_hash": "0c6be11963871fbf",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900540,
+        900465,
+        901626,
+        901274,
+        901105
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test430",
+      "kind": "clean",
+      "context_hash": "6d90fbdfdc5368cc",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900707,
+        900301,
+        900174,
+        901314,
+        901423
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test442",
+      "kind": "clean",
+      "context_hash": "9f2a807d6a5c4d01",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901566,
+        900883,
+        901116,
+        900588,
+        900399
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test452",
+      "kind": "clean",
+      "context_hash": "db697a7ac42bf49d",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901192,
+        901377,
+        900704,
+        901706,
+        901345
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test462",
+      "kind": "clean",
+      "context_hash": "d30d11af9286859a",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900961,
+        901404,
+        900093,
+        900451,
+        900621
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test466",
+      "kind": "clean",
+      "context_hash": "40dd829e649ef84e",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901230,
+        900309,
+        900380,
+        900671,
+        900793
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test47",
+      "kind": "clean",
+      "context_hash": "53932b4898e72dad",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900002,
+        900235,
+        901064,
+        900717,
+        901122
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test50",
+      "kind": "clean",
+      "context_hash": "16e1cf3e0c119678",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901444,
+        901489,
+        900628,
+        901580,
+        901156
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test57",
+      "kind": "clean",
+      "context_hash": "10c2aa15f422af7e",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901441,
+        900761,
+        901267,
+        901426,
+        900037
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test58",
+      "kind": "clean",
+      "context_hash": "729c9a9aa1fdb533",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901100,
+        900529,
+        901627,
+        900990,
+        900780
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test62",
+      "kind": "clean",
+      "context_hash": "f969bbb26b4d81f2",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900479,
+        901105,
+        901655,
+        901168,
+        901301
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test64",
+      "kind": "clean",
+      "context_hash": "30ded9cee83bd213",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901524,
+        901360,
+        900530,
+        901068,
+        900783
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test77",
+      "kind": "clean",
+      "context_hash": "449388647dbe8ea5",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        900973,
+        900309,
+        900634,
+        900916,
+        900651
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test87",
+      "kind": "clean",
+      "context_hash": "93b310415f0d3a57",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901342,
+        901133,
+        901465,
+        900451,
+        901059
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "state": "S2",
+      "qid": "test94",
+      "kind": "clean",
+      "context_hash": "6eb3432eefed1c37",
+      "n_top5_docs": 5,
+      "top5_node_ids": [
+        901244,
+        901546,
+        901438,
+        900831,
+        900021
+      ],
+      "top5_levels": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

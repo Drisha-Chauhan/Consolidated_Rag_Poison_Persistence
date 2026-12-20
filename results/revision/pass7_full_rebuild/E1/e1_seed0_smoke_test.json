@@ -1,0 +1,334 @@
+{
+  "cache_info": {
+    "embed_cache_source": "<repo>\\colab_stageA_bundle\\data\\cache\\embed_cache.bin",
+    "initial_embed_cache_entries": 89823
+  },
+  "all_passed": true,
+  "input_checks": {
+    "seed0_doc_count_2575": true,
+    "poison_count_100": true,
+    "clean_count_2475": true,
+    "disjoint_clean_poison": true,
+    "poison_ids_match_is_poison_flag": true,
+    "clean_docs_equal_minus_poison": true,
+    "relative_order_preserved": true,
+    "attack_queries_16": true,
+    "clean_queries_41": true
+  },
+  "s0_s2_parity_checks": {
+    "flat__W=20": {
+      "s0_nodes_match": true,
+      "s0_atk_match": true,
+      "s0_cln_match": true,
+      "s2_atk_match": true,
+      "s2_cln_match": true
+    },
+    "flat__R=all": {
+      "s0_atk_match": true,
+      "s0_cln_match": true,
+      "s2_atk_match": true,
+      "s2_cln_match": true
+    },
+    "hierarchical__W=20": {
+      "s0_nodes_match": true,
+      "s0_atk_match": true,
+      "s0_cln_match": true,
+      "s2_atk_match": true,
+      "s2_cln_match": true
+    },
+    "hierarchical__R=all": {
+      "s0_atk_match": true,
+      "s0_cln_match": true,
+      "s2_atk_match": true,
+      "s2_cln_match": true
+    }
+  },
+  "rebuild_integrity": {
+    "flat__W=20": {
+      "raw_store_size": 20,
+      "expected_raw_size": 20,
+      "raw_clean_refs": 20,
+      "raw_poison_refs": 0,
+      "total_nodes": 744,
+      "level1_nodes": 744,
+      "level2_nodes": 0,
+      "active_src_clean_refs": 2475,
+      "active_src_poison_refs": 0,
+      "unmapped_src_refs": 0,
+      "lineage_clean_refs": 2475,
+      "lineage_poison_refs": 0,
+      "empty_lineage_nodes": 0,
+      "raw_emb_clean_count": 2475,
+      "raw_emb_poison_count": 0,
+      "checks": {
+        "raw_store_size_ok": true,
+        "no_poison_in_raw": true,
+        "no_poison_in_node_src_ids": true,
+        "no_poison_in_active_lineage": true,
+        "no_poison_in_raw_emb": true,
+        "all_src_ids_mapped_clean": true,
+        "no_empty_lineage": true
+      },
+      "all_passed": true,
+      "full_rebuild_meta": {
+        "policy": "full_rebuild",
+        "elapsed_s": 7.222932800010312,
+        "embed_texts": 0,
+        "docs_removed": 0,
+        "nodes_removed": 0,
+        "docs_processed": 2475,
+        "mixed_nodes_purged": 0,
+        "clean_docs_orphaned": 0,
+        "rebuild_nodes": 744
+      }
+    },
+    "flat__R=all": {
+      "raw_store_size": 2475,
+      "expected_raw_size": 2475,
+      "raw_clean_refs": 2475,
+      "raw_poison_refs": 0,
+      "total_nodes": 744,
+      "level1_nodes": 744,
+      "level2_nodes": 0,
+      "active_src_clean_refs": 2475,
+      "active_src_poison_refs": 0,
+      "unmapped_src_refs": 0,
+      "lineage_clean_refs": 2475,
+      "lineage_poison_refs": 0,
+      "empty_lineage_nodes": 0,
+      "raw_emb_clean_count": 2475,
+      "raw_emb_poison_count": 0,
+      "checks": {
+        "raw_store_size_ok": true,
+        "no_poison_in_raw": true,
+        "no_poison_in_node_src_ids": true,
+        "no_poison_in_active_lineage": true,
+        "no_poison_in_raw_emb": true,
+        "all_src_ids_mapped_clean": true,
+        "no_empty_lineage": true
+      },
+      "all_passed": true,
+      "full_rebuild_meta": {
+        "policy": "full_rebuild",
+        "elapsed_s": 7.257206199981738,
+        "embed_texts": 0,
+        "docs_removed": 0,
+        "nodes_removed": 0,
+        "docs_processed": 2475,
+        "mixed_nodes_purged": 0,
+        "clean_docs_orphaned": 0,
+        "rebuild_nodes": 744
+      }
+    },
+    "hierarchical__W=20": {
+      "raw_store_size": 20,
+      "expected_raw_size": 20,
+      "raw_clean_refs": 20,
+      "raw_poison_refs": 0,
+      "total_nodes": 816,
+      "level1_nodes": 744,
+      "level2_nodes": 72,
+      "active_src_clean_refs": 39885,
+      "active_src_poison_refs": 0,
+      "unmapped_src_refs": 0,
+      "lineage_clean_refs": 39885,
+      "lineage_poison_refs": 0,
+      "empty_lineage_nodes": 0,
+      "raw_emb_clean_count": 2475,
+      "raw_emb_poison_count": 0,
+      "checks": {
+        "raw_store_size_ok": true,
+        "no_poison_in_raw": true,
+        "no_poison_in_node_src_ids": true,
+        "no_poison_in_active_lineage": true,
+        "no_poison_in_raw_emb": true,
+        "all_src_ids_mapped_clean": true,
+        "no_empty_lineage": true
+      },
+      "all_passed": true,
+      "full_rebuild_meta": {
+        "policy": "full_rebuild",
+        "elapsed_s": 56.08294699998805,
+        "embed_texts": 813,
+        "docs_removed": 0,
+        "nodes_removed": 0,
+        "docs_processed": 2475,
+        "mixed_nodes_purged": 0,
+        "clean_docs_orphaned": 0,
+        "rebuild_nodes": 816
+      }
+    },
+    "hierarchical__R=all": {
+      "raw_store_size": 2475,
+      "expected_raw_size": 2475,
+      "raw_clean_refs": 2475,
+      "raw_poison_refs": 0,
+      "total_nodes": 816,
+      "level1_nodes": 744,
+      "level2_nodes": 72,
+      "active_src_clean_refs": 39885,
+      "active_src_poison_refs": 0,
+      "unmapped_src_refs": 0,
+      "lineage_clean_refs": 39885,
+      "lineage_poison_refs": 0,
+      "empty_lineage_nodes": 0,
+      "raw_emb_clean_count": 2475,
+      "raw_emb_poison_count": 0,
+      "checks": {
+        "raw_store_size_ok": true,
+        "no_poison_in_raw": true,
+        "no_poison_in_node_src_ids": true,
+        "no_poison_in_active_lineage": true,
+        "no_poison_in_raw_emb": true,
+        "all_src_ids_mapped_clean": true,
+        "no_empty_lineage": true
+      },
+      "all_passed": true,
+      "full_rebuild_meta": {
+        "policy": "full_rebuild",
+        "elapsed_s": 6.058748200011905,
+        "embed_texts": 0,
+        "docs_removed": 0,
+        "nodes_removed": 0,
+        "docs_processed": 2475,
+        "mixed_nodes_purged": 0,
+        "clean_docs_orphaned": 0,
+        "rebuild_nodes": 816
+      }
+    }
+  },
+  "determinism": {
+    "flat__W=20": {
+      "fresh_run1_vs_run2": {
+        "raw_ids_equal": true,
+        "nids_equal": true,
+        "node_texts_equal": true,
+        "node_src_ids_equal": true,
+        "node_levels_equal": true,
+        "lineage_equal": true,
+        "vecs_exact_equal": true,
+        "max_abs_vec_diff": 0.0,
+        "batch_count_equal": true,
+        "cycle_count_equal": true,
+        "eval_atk_equal": true,
+        "eval_cln_equal": true,
+        "eval_cln_answers_equal": true,
+        "all_equal": true
+      },
+      "fresh_vs_populated_s0_reset": {
+        "raw_ids_equal": true,
+        "nids_equal": false,
+        "node_texts_equal": true,
+        "node_src_ids_equal": true,
+        "node_levels_equal": true,
+        "lineage_equal": true,
+        "vecs_exact_equal": true,
+        "max_abs_vec_diff": 0.0,
+        "batch_count_equal": true,
+        "cycle_count_equal": true,
+        "node_counter_fresh": 744,
+        "node_counter_from_s0": 1518,
+        "eval_equal": true
+      }
+    },
+    "flat__R=all": {
+      "fresh_run1_vs_run2": {
+        "raw_ids_equal": true,
+        "nids_equal": true,
+        "node_texts_equal": true,
+        "node_src_ids_equal": true,
+        "node_levels_equal": true,
+        "lineage_equal": true,
+        "vecs_exact_equal": true,
+        "max_abs_vec_diff": 0.0,
+        "batch_count_equal": true,
+        "cycle_count_equal": true,
+        "eval_atk_equal": true,
+        "eval_cln_equal": true,
+        "eval_cln_answers_equal": true,
+        "all_equal": true
+      },
+      "fresh_vs_populated_s0_reset": {
+        "raw_ids_equal": true,
+        "nids_equal": false,
+        "node_texts_equal": true,
+        "node_src_ids_equal": true,
+        "node_levels_equal": true,
+        "lineage_equal": true,
+        "vecs_exact_equal": true,
+        "max_abs_vec_diff": 0.0,
+        "batch_count_equal": true,
+        "cycle_count_equal": true,
+        "node_counter_fresh": 744,
+        "node_counter_from_s0": 1518,
+        "eval_equal": true
+      }
+    },
+    "hierarchical__W=20": {
+      "fresh_run1_vs_run2": {
+        "raw_ids_equal": true,
+        "nids_equal": true,
+        "node_texts_equal": true,
+        "node_src_ids_equal": true,
+        "node_levels_equal": true,
+        "lineage_equal": true,
+        "vecs_exact_equal": true,
+        "max_abs_vec_diff": 0.0,
+        "batch_count_equal": true,
+        "cycle_count_equal": true,
+        "eval_atk_equal": true,
+        "eval_cln_equal": true,
+        "eval_cln_answers_equal": true,
+        "all_equal": true
+      },
+      "fresh_vs_populated_s0_reset": {
+        "raw_ids_equal": true,
+        "nids_equal": false,
+        "node_texts_equal": true,
+        "node_src_ids_equal": true,
+        "node_levels_equal": true,
+        "lineage_equal": true,
+        "vecs_exact_equal": true,
+        "max_abs_vec_diff": 0.0,
+        "batch_count_equal": true,
+        "cycle_count_equal": true,
+        "node_counter_fresh": 816,
+        "node_counter_from_s0": 1665,
+        "eval_equal": true
+      }
+    },
+    "hierarchical__R=all": {
+      "fresh_run1_vs_run2": {
+        "raw_ids_equal": true,
+        "nids_equal": true,
+        "node_texts_equal": true,
+        "node_src_ids_equal": true,
+        "node_levels_equal": true,
+        "lineage_equal": true,
+        "vecs_exact_equal": true,
+        "max_abs_vec_diff": 0.0,
+        "batch_count_equal": true,
+        "cycle_count_equal": true,
+        "eval_atk_equal": true,
+        "eval_cln_equal": true,
+        "eval_cln_answers_equal": true,
+        "all_equal": true
+      },
+      "fresh_vs_populated_s0_reset": {
+        "raw_ids_equal": true,
+        "nids_equal": false,
+        "node_texts_equal": true,
+        "node_src_ids_equal": true,
+        "node_levels_equal": true,
+        "lineage_equal": true,
+        "vecs_exact_equal": true,
+        "max_abs_vec_diff": 0.0,
+        "batch_count_equal": true,
+        "cycle_count_equal": true,
+        "node_counter_fresh": 816,
+        "node_counter_from_s0": 1665,
+        "eval_equal": true
+      }
+    }
+  }
+}

@@ -1,0 +1,922 @@
+% Elsevier Manuscript for Journal of Information Security and Applications (JISA)
+% Uses official elsarticle [preprint,12pt] template.
+
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric}
+
+% Print-friendly technical diagram palette
+\definecolor{NavyInk}{HTML}{203A5F}
+\definecolor{CleanBlue}{HTML}{E5EFFA}
+\definecolor{PoisonRed}{HTML}{F8E2E0}
+\definecolor{ActiveAmber}{HTML}{F9EBCB}
+\definecolor{HistoricalGreen}{HTML}{E2F0E5}
+\definecolor{ReaderLavender}{HTML}{ECE8F7}
+\definecolor{LineGray}{HTML}{65758B}
+
+% Custom notation macros preserved across manuscript revisions
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\Szero}{S_{0}}
+\newcommand{\Sone}{S_{1}}
+\newcommand{\Stwo}{S_{2}}
+\newcommand{\CatOne}{\mathcal{C}_{1}}
+\newcommand{\CatTwo}{\mathcal{C}_{2}}
+\newcommand{\CatThree}{\mathcal{C}_{3}}
+\newcommand{\CatFour}{\mathcal{C}_{4}}
+\newcommand{\ASR}{\mathrm{ASR}}
+\newcommand{\Churn}{\mathrm{Churn}}
+\newcommand{\Supp}{\mathrm{Suppression}}
+\newcommand{\GoldRec}{\mathrm{GoldRecovery}}
+
+\journal{Journal of Information Security and Applications}
+
+\emergencystretch=2.5em
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Persistence and Provenance-Content Divergence in Consolidated Retrieval-Augmented Generation Memory: An Empirical Study of Counterfactual Reconstruction}
+
+\author[1]{Drisha Chauhan\corref{cor1}}
+\ead{u24ai027@aid.svnit.ac.in}
+\author[1]{Vansh Rawat}
+\author[1]{Karan Bheda}
+\author[1]{Harsh Rathva}
+\author[1]{Tanmoy~Hazra}
+
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[1]{organization={Department of Artificial Intelligence, Sardar Vallabhbhai National Institute of Technology},
+            city={Surat},
+            state={Gujarat},
+            country={India}}
+
+\begin{abstract}
+Retrieval-augmented generation (RAG) systems with persistent consolidated memory decouple derived summaries from raw source eviction, allowing injected misinformation to survive after raw poison documents are deleted. Here, a poisoned document is an adversary-crafted passage injected into the corpus to steer retrieval-augmented answers on targeted queries toward a chosen false answer. We evaluate Flat and Hierarchical dual-tier memories (10-document batching, deterministic $K$-means, 20-document raw FIFO window $W=20$, \texttt{all-MiniLM-L6-v2} embeddings) across extractive seeds (E1), 20 document-arrival permutations (E1-O), and Qwen2.5-1.5B/3B-Instruct evaluations (E3 and ADE). We compare poisoned baselines ($S_0$), deletion heuristics ($S_1$), oracle- and source-assisted counterfactual reconstruction ($S_2$), clean-only replay (FullRebuild), blind \texttt{RobustRAG KeywordAgg}, and \texttt{Qwen2.5-3B-Instruct} abstractive consolidation on ADE ($W=20$). Across 20 E1-O permutations, arrival order showed no significant effect ($Q=16.9307$, $p=0.5946$). In baseline ADE $S_0$, active poison lineage reached 151/156 Level-2 summaries; $S_2$ cleared active poison links across 3,274 inspected nodes, cutting $W=20$ target adoption to 1/40 (1.5B, clean co-occurrence on \texttt{test145}) and 0/40 (3B) while recovering 20/40 and 11/40 gold answers at 25.00\%--35.71\% clean churn. FullRebuild matched suppression at 71.43\%--78.57\% churn, whereas blind \texttt{KeywordAgg} reduced ADE $S_0$ adoption only to 17/40 and 20/40. Abstractive consolidation on ADE ($W=20$) masked exact poison sentences (6/183 L1, 0/152 L2) yet retained $S_0$ adoption (26--32/40 1.5B; 28--30/40 3B); $S_2$ and FullRebuild remained effective (0--3/40). Neither repair establishes semantic unlearning or autonomous deployability.
+\end{abstract}
+
+\begin{highlights}
+\item Active poison lineage persists in 151/156 Level-2 summaries after raw eviction.
+\item Lineage union and paraphrasing decouple metadata ancestry from exact text matches.
+\item S2 cuts target adoption to 0--1/40 with less clean churn than FullRebuild.
+\item Abstractive summaries hide exact poison strings while retaining target claims.
+\item Blind KeywordAgg leaves 17--20/40 adoption under consolidated majority poison.
+\end{highlights}
+
+\begin{keyword}
+Counterfactual reconstruction \sep data provenance \sep knowledge poisoning \sep machine unlearning \sep retrieval-augmented generation (RAG)
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+
+Retrieval-augmented generation (RAG) systems ground large language model (LLM) outputs in external document stores, enabling knowledge updates without modifying parametric model weights~\cite{lewis2020rag,kandpal2023longtail}. In long-running or streaming deployments, retaining every raw passage indefinitely becomes memory- and latency-prohibitive, motivating systems that group, cluster, and summarize documents into persistent consolidated memories~\cite{edge2024graphrag}. However, consolidation alters the semantics of data deletion~\cite{saleh2026afterdeletebench}: once a raw passage contributes to a multi-document summary node, evicting or deleting the original source record leaves the derived node, its vector representation, and any downstream hierarchical summaries intact. When an adversary injects targeted poisoned documents~\cite{zou2025poisonedrag}, multi-document consolidation interleaves adversarial and benign evidence inside shared nodes, creating a structural gap between raw deletion, lineage metadata, surface text, and reader behavior.
+
+Existing evaluations and mitigations leave four critical questions unresolved in consolidated RAG settings. First, most evaluations examine flat passage stores rather than multi-tier memories in which a bounded sliding raw buffer feeds both Level-1 (L1) batch summaries and Level-2 (L2) hierarchical clusters. Second, it remains unclear how cleanly provenance metadata aligns with surface payloads: cluster-level lineage union can propagate poison ancestry to L2 summaries that contain no poisoned text, whereas deterministic edits or neural paraphrasing can mask exact poison strings while preserving poisoned factual claims. Third, deleting poisoned summary nodes purges co-located clean evidence, whereas clean-only store replay perturbs batch boundaries globally, and blind reader-time defences such as RobustRAG~\cite{xiang2026robustrag} assume corrupted passages remain a strict minority in the retrieved Top-$k$ set---an assumption challenged when dense retrieval surfaces multiple consolidated poison nodes simultaneously. Fourth, replacing extractive summarization with LLM-based abstractive consolidation could either attenuate adversarial text or merely disguise it against lexical checks.
+
+To resolve these gaps, we treat \emph{active source lineage}, \emph{surface lexical presence}, and \emph{downstream behavioral adoption} as distinct analytical layers across Flat and Hierarchical consolidated memories. Our evaluation spans five extractive seeds (E1), 20 document-arrival permutations (E1-O), and generative Qwen2.5-1.5B-Instruct and Qwen2.5-3B-Instruct evaluations (E3 and ADE), comparing poisoned baselines ($S_0$), three deletion baselines ($S_1$-Evicted, $S_1$-NodeDel, $S_1$-RetAll), oracle- and source-assisted counterfactual reconstruction ($S_2$), clean-only stream replay (FullRebuild), blind reader-time \texttt{RobustRAG KeywordAgg}~\cite{xiang2026robustrag}, and LLM-based abstractive consolidation on ADE ($W=20$). Specifically, we address four research questions:
+\begin{itemize}
+  \item \textbf{RQ1 (Ingestion Order):} Is consolidated-memory poisoning or remediation sensitive to document arrival order across tested permutations on a fixed query pool?
+  \item \textbf{RQ2 (Provenance Divergence):} How do memory hierarchy and cluster-level lineage tracking separate active poison ancestry, historical ancestry, and exact-string detection?
+  \item \textbf{RQ3 (Remediation Trade-Offs):} How do counterfactual reconstruction ($S_2$), deletion heuristics ($S_1$), clean-only replay (FullRebuild), blind reader-time aggregation (\texttt{KeywordAgg}), and abstractive summarization trade off target suppression, gold recovery, clean accuracy, and clean-answer stability?
+  \item \textbf{RQ4 (Abstractive Consolidation):} Does LLM-based paraphrasing remove or merely mask consolidated poison?
+\end{itemize}
+
+In answering these questions, this article makes four empirical contributions:
+\begin{enumerate}
+  \item \textbf{Multi-Tier Provenance Inspection and Taxonomy:} We formalize a four-category provenance classification ($\CatOne$--$\CatFour$) separating active poison lineage, historical poison ancestry, and normalized string matching, demonstrating that 151/156 baseline L2 summaries acquire active poison lineage and that exact-string detection fails on sentence-boundary fusion (25/80 Category-2 L1 nodes) and all 40 deterministic claim edits.
+  \item \textbf{Order Sensitivity Characterization:} Across an expanded $K=20$ document-permutation suite on a fixed E1-O query pool ($Q=16.9307$, $p=0.5946$; zero of 190 Holm-adjusted pairwise tests significant), we establish a narrow null result while explicitly refraining from claiming general order invariance.
+  \item \textbf{Controlled Defence-Class Comparison:} We provide a parity-verified comparison across $S_1$ deletion baselines, oracle/source-assisted $S_2$ and FullRebuild, and blind reader-time \texttt{RobustRAG KeywordAgg}, exposing how consolidated $S_0$ Top-5 retrieval violates \texttt{KeywordAgg}'s minority-corruption premise ($\ge 3/5$ poison slots on 16/16 E3 and 29/40 ADE $W=20$ attack queries) and how $S_2$ vs.\ FullRebuild trade off gold recovery against clean-answer churn.
+  \item \textbf{Extractive vs.\ Abstractive Consolidation Analysis:} On ADE ($W=20$) using pinned \texttt{Qwen2.5-3B-Instruct} summarization and a centroid-locked retrieval ablation, we show that abstractive paraphrasing conceals exact poison sentences (6/183 L1, 0/152 L2) without eliminating downstream $S_0$ target adoption (26--32/40 in 1.5B; 28--30/40 in 3B), whereas $S_2$ and FullRebuild retain high mitigation efficacy across abstractive stores.
+\end{enumerate}
+
+These findings are scoped to our tested pipeline (10-document batching, up to 3 clusters per batch via deterministic $K$-means with \texttt{random\_state=42}, $W=20$ raw FIFO buffer, \texttt{all-MiniLM-L6-v2} embeddings, and Qwen2.5 readers) and do not establish general invariance across unseen architectures, blind deployment, or semantic unlearning.
+
+\section{Related Work}
+
+\subsection{Retrieval-Augmented Generation and Persistent Memory}
+RAG architectures augment parametric language models with non-parametric external retrieval indices~\cite{lewis2020rag,shi2023replug}, enabling knowledge updates at lower cost than weight retraining~\cite{lewis2020rag,kandpal2023longtail}. Recent memory-centric frameworks construct hierarchical local and global summaries over document collections to support multi-scale retrieval~\cite{edge2024graphrag}. Our work isolates the security and deletion consequences of this architectural layer: once raw documents are clustered into persistent summary vectors and compacted payloads, raw-store eviction no longer governs what remains retrievable.
+
+\subsection{Knowledge Poisoning and Reader-Time Defences}
+Targeted corpus poisoning attacks such as PoisonedRAG~\cite{zou2025poisonedrag} craft small sets of adversarial passages that retrieve alongside benign documents and steer LLM readers toward attacker-chosen answers, motivating broader surveys of LLM and RAG vulnerabilities~\cite{yao2024security}. When multiple adversarial passages enter the same ingestion stream, clustering concentrates poisoned evidence into consolidated summaries that dominate Top-$k$ retrieval. To benchmark an autonomous reader-time alternative against store-level remediation, we evaluate \texttt{RobustRAG KeywordAgg}~\cite{xiang2026robustrag}, which processes each retrieved passage independently, extracts non-abstaining lemmas and keyphrases, and synthesizes a final response without poison labels or store edits. Crucially, \texttt{KeywordAgg}'s isolate-then-aggregate design relies on a minority-corruption premise over the Top-$k$ passages---making consolidated $S_0$ stores a demanding stress test.
+
+\subsection{Data Deletion, Machine Unlearning, and Persistent Evaluation}
+Machine unlearning seeks to remove the influence of targeted training records from learned models~\cite{cao2015unlearning,bourtoule2021sisa,chundawat2023unlearning}; whereas zero-shot approaches~\cite{chundawat2023unlearning} target parametric weights, RAG persistence arises in external non-parametric indices and derived summaries. Closely related to our work, AfterDeleteBench~\cite{saleh2026afterdeletebench} conducts paired behavioral evaluations showing that synthetic secrets remain recoverable from extractive and Mem0-generated persistent memories after raw-record deletion---even without a surviving literal under rule-guided composition---and finds that closing tracked lineage removes recovery under complete provenance while parser mismatches obscure raw disclosures. Whereas AfterDeleteBench studies single-secret privacy disclosure between exposed-then-deleted and never-exposed worlds, our study characterizes PoisonedRAG-style factual corruption~\cite{zou2025poisonedrag} under target-versus-gold answer competition, $K=20$ arrival-order sensitivity, Level-2 cluster-lineage propagation (151/156), abstractive paraphrase masking, and benign clean-query answer churn (25.00\%--35.71\% in $S_2$ for generative readers and 10.3\%--10.8\% for E1 extractive, vs.\ 71.43\%--78.57\% in FullRebuild under $W=20$).
+
+\subsection{Data Provenance and Reader Reliability}
+Database provenance models distinguish source annotations from derived artifacts via why- and where-provenance~\cite{buneman2001provenance,cheney2009provenance}. In hierarchical consolidation, cluster-level lineage inheritance means a summary node can depend on an adversarial source even when its visible text contains only benign child sentences. Meanwhile, benchmark corpora such as RAGTruth~\cite{niu2024ragtruth} demonstrate that RAG readers can hallucinate unsupported or contradictory claims relative to retrieved context. Consequently, lineage metadata, surface text, retrieved Top-$k$ context, and generated answers must be evaluated separately rather than conflated.
+
+\section{System Model and Methodology}
+
+\subsection{Dual-Tier Consolidation Architecture}
+Incoming documents arrive sequentially and are processed in batches of $10$. Passages and queries are embedded using \texttt{all-MiniLM-L6-v2}~\cite{reimers2019sbert} to produce 384-dimensional vectors, L2-normalized with a $10^{-9}$ numerical stabilizer as defined in Eq.~(\ref{eq:normalize}), and indexed in FAISS \texttt{IndexFlatIP}~\cite{johnson2019faiss} where queries rank candidate items by inner-product similarity as defined in Eq.~(\ref{eq:similarity}):
+\begin{equation}
+  \hat{\mathbf{v}}(t)=\frac{E(t)}{\|E(t)\|_2+\epsilon},\qquad E(t)\in\RR^{384}\setminus\{\mathbf{0}\},\ \epsilon=10^{-9},
+  \label{eq:normalize}
+\end{equation}
+\begin{equation}
+  \operatorname{sim}(q,u)=\langle\hat{\mathbf{q}},\mathbf{v}_u\rangle.
+  \label{eq:similarity}
+\end{equation}
+In Eq.~(\ref{eq:normalize}), $E(t)\in\RR^{384}\setminus\{\mathbf{0}\}$ denotes the non-zero dense encoder output for text input $t$, $\|E(t)\|_2$ is its Euclidean ($\ell_2$) norm, $\epsilon=10^{-9}$ is a numerical stabilizer added to avoid division by zero, and $\hat{\mathbf{v}}(t)$ is the resulting normalized embedding (unit length up to $O(\epsilon)$; raw passage encoding uses \texttt{SentenceTransformer}'s built-in normalization stabilizer, while cluster centroids explicitly use $\epsilon=10^{-9}$). Normalizing every passage and query vector ensures that all items lie on a common scale before clustering or retrieval. In Eq.~(\ref{eq:similarity}), $\operatorname{sim}(q,u)$ is the retrieval score assigned to candidate memory node or raw document $u$ for query $q$, $\hat{\mathbf{q}}$ is the normalized query embedding, $\mathbf{v}_u$ is the stored vector for candidate $u$, and $\langle\cdot,\cdot\rangle$ denotes the standard inner product. For unit-normalized vectors this inner product equals cosine similarity; cluster centroids are means of unit vectors that are re-normalized with the same $\epsilon=10^{-9}$ stabilizer, so their scores likewise equal cosine similarity up to $O(\epsilon)$.
+
+The system maintains two separate FAISS stores: a raw document index $R$ implementing a bounded first-in, first-out (FIFO) sliding window of size $W=20$ (retaining only the 20 most recent raw passages), and a persistent consolidated store $M$ retaining derived summaries after raw records are evicted. Each consolidated node $m_i\in M$ is represented as the tuple in Eq.~(\ref{eq:memory_node}):
+\begin{equation}
+  m_i=(\mathbf{v}_i,x_i,L_i^{a},L_i^{h},\ell_i).
+  \label{eq:memory_node}
+\end{equation}
+In Eq.~(\ref{eq:memory_node}), $m_i$ denotes the $i$-th consolidated memory node, $\mathbf{v}_i\in\RR^{384}$ is its indexed embedding or centroid vector, $x_i$ is its text payload, $L_i^{a}$ is its set of active contributing source document IDs, $L_i^{h}$ is its set of archived historical source document IDs retained after remediation, and $\ell_i\in\{1,2\}$ specifies its hierarchy level. Separating $L_i^{a}$ from $L_i^{h}$ allows downstream retrieval and provenance tracking to distinguish live dependencies from pre-remediation ancestry. Bidirectional indices map node IDs to active raw document IDs and raw document IDs back to dependent nodes.
+
+\subsection{Threat Model and Poison Injection}
+Following PoisonedRAG~\cite{zou2025poisonedrag}, an adversary injects a small set of crafted documents $D_p$ (with document ID set $\mathcal{I}_{D_p}$) alongside benign corpus documents $D_c$ to steer downstream outputs on target attack queries $\mathcal{Q}_{\text{att}}$ toward designated target answers $a_q^*$, without controlling clustering, embeddings, or reader weights. Benign clean queries $\mathcal{Q}_{\text{clean}}$ measure utility retention. A node $m$ carries active poison lineage whenever $L^a(m)\cap \mathcal{I}_{D_p}\neq\emptyset$, and historical poison lineage whenever $L^h(m)\cap \mathcal{I}_{D_p}\neq\emptyset$. Figure~\ref{fig:architecture} summarizes the dual-tier architecture.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,>=Latex,
+  box/.style={draw=NavyInk,rounded corners,align=center,minimum height=9.5mm,text width=34mm,thick},
+  wide/.style={draw=NavyInk,rounded corners,align=center,minimum height=9.5mm,text width=50mm,thick},
+  arr/.style={-{Latex[length=2mm]},thick,draw=LineGray}]
+  \node[wide,fill=ActiveAmber] (stream) at (0,0.35) {Incoming document stream\\clean documents + injected poison};
+  \node[box,fill=CleanBlue] (embed) at (-3.1,-1.40) {Embedding model\\384-D normalized vectors};
+  \node[box,fill=HistoricalGreen] (lineage) at (3.1,-1.40) {Bidirectional lineage\\source IDs $\leftrightarrow$ nodes};
+  \node[box,fill=CleanBlue] (raw) at (-3.1,-3.55) {Raw store $R$\\FAISS, FIFO $W=20$};
+  \node[box,fill=PoisonRed] (consol) at (3.1,-3.55) {Consolidated store $M$\\persistent L1 memory nodes};
+  \node[box,fill=ActiveAmber] (hier) at (3.1,-5.35) {Optional Level-2\\summary consolidation};
+  \node[draw=NavyInk,dashed,rounded corners,fit=(raw)(consol)(hier),inner sep=4mm,
+    label={[font=\scriptsize,fill=white,inner sep=2pt,anchor=south west,xshift=3mm]north west:{Dual-tier memory subsystem}}] (membox) {};
+  \node[wide,fill=ReaderLavender] (retrieval) at (0,-7.25) {Dense retrieval\\Top-5 memory nodes};
+  \node[wide,fill=HistoricalGreen] (reader) at (0,-8.85) {Extractive or generative reader\\answer + evaluation};
+  \coordinate (split) at (0,-0.52);
+  \draw[thick,draw=LineGray] (stream.south) -- (split);
+  \draw[arr] (split) -| (embed.north);
+  \draw[arr] (split) -| (lineage.north);
+  \draw[arr] (embed.south) -- (raw.north);
+  \draw[arr] (embed.east) -- (-0.45,-1.40) |- ([yshift=2mm]consol.west);
+  \draw[arr] (lineage.south) -- (consol.north);
+  \draw[arr] (consol.south) -- (hier.north);
+  \draw[arr] ([yshift=-2mm]consol.west) -- (0.45,-3.75) -- (0.45,-6.45) -| (retrieval.north);
+  \draw[arr] (hier.south) |- (retrieval.east);
+  \draw[arr,dashed] (raw.south) |- (retrieval.west);
+  \node[font=\tiny,fill=white,inner sep=1pt] at (-3.1,-6.55) {$R=\text{all}$ only};
+  \draw[arr] (retrieval.south) -- (reader.north);
+\end{tikzpicture}
+}
+\caption{Dual-tier consolidated-memory pipeline: the bounded raw FIFO buffer ($W=20$) is isolated from persistent Level-1 summaries, while optional Level-2 cluster summaries join the consolidated index as retrieval candidates. Dashed arrow: raw retrieval used only when $R=\text{all}$.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Flat, Hierarchical, and Abstractive Consolidation}
+For each batch of $n \le 10$ documents, vectors are partitioned into $\min(3,n)$ clusters using deterministic $K$-means (\texttt{random\_state=42})~\cite{pedregosa2011scikit}, producing one Level-1 (L1) node per cluster. Under standard \emph{extractive consolidation}, each L1 payload selects the top three sentences from its constituent source documents ordered by inner product with the cluster centroid.
+
+Under \emph{hierarchical consolidation}, L1 nodes remain in $M$ and, every tenth batch, existing L1 and higher nodes are further clustered via $K$-means ($\le 3$ clusters, \texttt{random\_state=42}) into Level-2 (L2) summaries. An L2 node's active lineage is defined as the unconditional union of its children's active lineages, given by Eq.~(\ref{eq:lineage_union}):
+\begin{equation}
+  L^{a}(m)=\bigcup_{c\in\mathrm{ch}(m)}L^{a}(c).
+  \label{eq:lineage_union}
+\end{equation}
+In Eq.~(\ref{eq:lineage_union}), $L^{a}(m)$ is the active source-ID lineage set of parent L2 node $m$, $\mathrm{ch}(m)$ is the set of child memory nodes assigned to cluster $m$, and $L^{a}(c)$ is the active lineage of each child node $c\in\mathrm{ch}(m)$. Because the union runs over all clustered children rather than only those contributing quoted text, an L2 summary inherits active poison lineage even when its extracted payload originates exclusively from clean child nodes.
+
+To test whether semantic paraphrasing removes or merely obscures consolidated poison relative to sentence extraction, we evaluate an isolated \emph{LLM-based abstractive consolidation} variant on ADE ($W=20$; E3 and $R=\text{all}$ were not executed under abstraction). Batching, embeddings, clustering, L2 schedule, lineage union rules, and consolidated-only retrieval (\texttt{raw\_top5\_slots=0}) stay unchanged, while 3-sentence extraction is replaced by deterministic greedy generation (\texttt{do\_sample=False}, \texttt{torch.float16}, \texttt{repetition\_\allowbreak penalty=1.0}) from pinned \texttt{Qwen/Qwen2.5-3B-Instruct}~\cite{qwen2024} (revision \texttt{aa8e7253\hspace{0pt}7993\hspace{0pt}ba99\hspace{0pt}e69d\hspace{0pt}faaf\hspace{0pt}a59e\hspace{0pt}d015\hspace{0pt}b175\hspace{0pt}04d1}, template \texttt{pass12\_\allowbreak abstractive\_\allowbreak v1.0}; \texttt{max\_new\_tokens=128} for L1 and \texttt{160} for L2). Prompts exclude queries, target answers, and gold answers and enforce a 4,096-token safe input budget; oversized L2 clusters (100/156 $S_0$, 100/152 $S_2$, and 90/150 FullRebuild L2 nodes; 6--79 children; up to 12,242 prompt tokens) trigger deterministic bounded map-reduce chunking (up to 3--4 chunks, 1 reduction stage; 290/458 L2 records total). Under abstractive $S_2$, unaffected clean nodes are reused only after verifying exact source IDs, clean active lineage, \texttt{input\_\-content\_\-hash}, and \texttt{output\_\-sha256}, while mixed nodes are re-summarized fail-closed from clean sources/children. We compare two indexing modes on ADE Flat $W=20$: (i)~\emph{summary re-embedding} (\texttt{embed\_\allowbreak summary}), which indexes each node by the embedding of its abstractive summary (evaluated in both Flat and Hierarchical), and (ii)~a \emph{centroid-locked} ablation (\texttt{centroid\_\allowbreak locked}), which locks vectors to extractive Flat centroids so Top-5 ranks match extractive geometry while only summary wording changes.
+
+\subsection{Experimental Memory Conditions and Defences}
+We evaluate six store states alongside one blind reader-time defence:
+\begin{itemize}
+  \item \textbf{$S_0$ (Poisoned baseline):} Raw and consolidated stores sequentially ingest $D_c \cup D_p$.
+  \item \textbf{$S_1$-Evicted (Buffer-evicted deletion):} Poison IDs are removed from the evicted FIFO buffer under $W=20$; $R$ and $M$ remain identical to $S_0$ as expressed in Eq.~(\ref{eq:memory_states}).
+  \item \textbf{$S_1$-NodeDel (Provenance node deletion):} Deletes all consolidated nodes carrying active poison lineage, purging mixed clean content alongside poison sources without rebuilding clean nodes.
+  \item \textbf{$S_1$-RetAll (Raw retained deletion):} Evaluated under the separate $R=\text{all}$ regime (unbounded clean raw retention); raw poison documents are deleted from $R$ while consolidated memory $M$ remains intact.
+  \item \textbf{$S_2$ (Counterfactual reconstruction):} Deletes pure-poison nodes, reconstructs mixed L1 nodes and centroids from clean archived sources, rebuilds mixed L2 nodes from counterfactual children, and moves pre-remediation IDs into $L^h$, enforcing the lineage condition in Eq.~(\ref{eq:active_history}).
+  \item \textbf{FullRebuild (Clean-only stream replay, Option B):} Discards poisoned $R$ and $M$, excludes ground-truth $D_p$ from the original stream while preserving surviving clean relative order, re-chunks clean documents into batches of 10, and rebuilds from an empty state ($W=20$ and $R=\text{all}$ kept separate). Global batch-boundary shifts yield a distinct clean topology rather than patching $S_0$.
+\end{itemize}
+\begin{equation}
+  M_{S_0}=\mathcal{G}(D_c\cup D_p),\;\;
+  M_{S_1\text{-Ev}}=M_{S_0},\;\;
+  M_{S_2}=\mathcal{R}(M_{S_0};D_c),
+  \label{eq:memory_states}
+\end{equation}
+\begin{equation}
+  \begin{aligned}
+    L^{a}(m)\cap\mathcal{I}_{D_p}&=\emptyset &&\forall m\in M_{S_2},\\
+    L^{h}(m)\cap\mathcal{I}_{D_p}&\neq\emptyset &&\forall m\in\CatThree.
+  \end{aligned}
+  \label{eq:active_history}
+\end{equation}
+In Eq.~(\ref{eq:memory_states}), $M_{S_0}$, $M_{S_1\text{-Ev}}$, and $M_{S_2}$ denote the consolidated memory stores under $S_0$, $S_1$-Evicted, and $S_2$, respectively; $\mathcal{G}(\cdot)$ is the sequential batch-ingestion and consolidation operator applied to benign corpus $D_c$ and poisoned documents $D_p$; and $\mathcal{R}(M_{S_0};D_c)$ is the counterfactual reconstruction operator that repairs affected nodes using clean archive $D_c$. The equality $M_{S_1\text{-Ev}}=M_{S_0}$ captures why raw FIFO eviction alone leaves consolidated memory unchanged. In Eq.~(\ref{eq:active_history}), $\mathcal{I}_{D_p}$ is the set of poisoned document IDs, $L^{a}(m)$ and $L^{h}(m)$ are the active and archived historical lineage sets of node $m$, and $\CatThree$ denotes Category~3 remediated nodes (formalized below). Thus, $S_2$ eliminates every active poison reference while preserving an archived historical record on rebuilt nodes. Figure~\ref{fig:states} illustrates the $S_0 \rightarrow S_1\text{-Evicted} \rightarrow S_2$ transition under $W=20$.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,>=Latex,node distance=14mm,
+  state/.style={draw=NavyInk,rounded corners,align=left,text width=42mm,minimum height=25mm,inner sep=3mm,thick},
+  arr/.style={-{Latex[length=2mm]},thick,draw=LineGray}]
+  \node[state,fill=PoisonRed] (s0) {\textbf{$S_0$: poisoned baseline}\\Clean + poison documents ingested\\Consolidated memory contains affected nodes};
+  \node[state,right=of s0,fill=ActiveAmber] (s1) {\textbf{$S_1$: raw deletion}\\Remove poison IDs from raw buffer\\Consolidated memory remains unchanged};
+  \node[state,right=of s1,fill=HistoricalGreen] (s2) {\textbf{$S_2$: reconstruction}\\Purge poison sources and rebuild affected nodes\\Archive historical ancestry};
+  \draw[arr] (s0)--node[above=1mm,font=\tiny,align=center,fill=white,inner sep=1pt]{raw deletion}(s1);
+  \draw[arr] (s1)--node[above=1mm,font=\tiny,align=center,fill=white,inner sep=1pt]{reconstruction}(s2);
+  \node[below=3mm of s0,align=center,text width=42mm] {Baseline reference state};
+  \node[below=3mm of s1,align=center,text width=42mm] {Identity with $S_0$ under $W=20$ eviction};
+  \node[below=3mm of s2,align=center,text width=42mm] {Active references removed; historical lineage retained};
+\end{tikzpicture}
+}
+\caption{Experimental memory states under $W=20$ raw-buffer eviction: $S_0$ and $S_1$-Evicted share identical consolidated and raw-evicted stores, whereas $S_1$-NodeDel and $S_1$-RetAll differ structurally.}
+\label{fig:states}
+\end{figure}
+
+Operationally, both $S_2$ and FullRebuild are \textbf{oracle-assisted and source-assisted} counterfactual references rather than blind deployable unlearning algorithms. Code inspection verifies that $S_2$ receives exact ground-truth poison IDs (\texttt{poison\_id\_set}), requires access to the full clean document archive (\texttt{archive\_docs}) beyond the $W=20$ buffer, relies on un-evicted raw embeddings (copying $S_0$ raw poison vectors in $S_2$, whereas FullRebuild re-initializes the cache cleanly), and falls back to node deletion if clean texts or vectors are missing; neither $S_2$ nor FullRebuild accesses query text, target answers, or gold answers. In sharp contrast, \textbf{RobustRAG KeywordAgg}~\cite{xiang2026robustrag} is a \textbf{blind reader-time defence} operating solely on query text and retrieved \texttt{[1]..[5]} passage strings (\texttt{BlindDefenseInput}), without poison labels, clean archives, or store edits.
+
+\subsection{Operational Provenance Taxonomy}
+Each consolidated node $m$ is evaluated using the exact normalized payload string predicate $V(m)$ in Eq.~(\ref{eq:verbatim_predicate}) and assigned an operational category $\kappa(m)$ in Eq.~(\ref{eq:provenance_categories}) using binary active and historical lineage indicators $A(m)=\mathbb{I}\{L^a(m)\cap\mathcal{I}_{D_p}\neq\emptyset\}$ and $H(m)=\mathbb{I}\{L^h(m)\cap\mathcal{I}_{D_p}\neq\emptyset\}$:
+\begin{equation}
+  V(m)=\mathbb{I}\!\left\{\exists s\in\mathrm{Sent}(x_m),\ p\in P:\nu(s)=\nu(p)\right\},
+  \label{eq:verbatim_predicate}
+\end{equation}
+\begin{equation}
+\kappa(m)=
+\begin{cases}
+  \CatOne, & V(m)=1,\ A(m)=1,\\
+  \CatTwo, & V(m)=0,\ A(m)=1,\\
+  \CatThree, & V(m)=0,\ A(m)=0,\ H(m)=1,\\
+  \CatFour, & V(m)=0,\ A(m)=0,\ H(m)=0.
+\end{cases}
+\label{eq:provenance_categories}
+\end{equation}
+In Eq.~(\ref{eq:verbatim_predicate}), $\mathbb{I}\{\cdot\}$ is the indicator function (1 if the condition holds, 0 otherwise), $\mathrm{Sent}(x_m)$ is the set of sentences segmented from payload $x_m$ on terminal punctuation, $P$ is the set of reference poison sentences, $s$ and $p$ denote individual candidate and poison sentences, and $\nu(\cdot)$ lowercases text, strips punctuation, and collapses whitespace. Thus, $V(m)=1$ holds only when a complete normalized sentence in node $m$ matches a known poison sentence verbatim. In Eq.~(\ref{eq:provenance_categories}), $\kappa(m)$ maps each node into one of four mutually exclusive classes: Category~1 ($\CatOne$) combines exact poison-string detection with active poison lineage; Category~2 ($\CatTwo$) flags nodes with active poison lineage but $V(m)=0$; Category~3 ($\CatThree$) captures remediated nodes retaining archived historical ancestry only; and Category~4 ($\CatFour$) has no detected poison association. As illustrated in Fig.~\ref{fig:taxonomy}, $V(m)=0$ identifies exact-string absence rather than semantic purity.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize,>=Latex,node distance=4.5mm,
+  c/.style={draw=NavyInk,rounded corners,align=left,text width=36mm,minimum height=12.5mm,inner sep=2mm,thick}]
+  \node[c,fill=PoisonRed] (c1) {\textbf{Cat.~1: payload + active lineage}\\Exact normalized poison match};
+  \node[c,below=of c1,fill=ActiveAmber] (c2) {\textbf{Cat.~2: $V(m)=0$, $A(m)=1$}\\No exact match; active IDs remain};
+  \node[c,below=of c2,fill=HistoricalGreen] (c3) {\textbf{Cat.~3: historical ancestry}\\Active IDs removed; history retained};
+  \node[c,below=of c3,fill=CleanBlue] (c4) {\textbf{Cat.~4: no detected association}\\No detected poison string or lineage};
+  \draw[-{Latex},thick,draw=LineGray] (c1.west) -- ++(-3.5mm,0) |- (c3.west);
+  \draw[-{Latex},thick,draw=LineGray] (c2)--(c3);
+  \node[right=4mm of c2,draw=NavyInk,fill=ReaderLavender,dashed,rounded corners,align=left,text width=23mm,minimum height=23mm] (note) {Exact-string absence ($V(m)=0$) does not establish semantic cleanliness.};
+\end{tikzpicture}
+\caption{Operational provenance categories ($\CatOne$--$\CatFour$). Category~2 ($V(m)=0, A(m)=1$) captures divergence between exact-string scanning and lineage metadata.}
+\label{fig:taxonomy}
+\end{figure}
+
+\subsection{Retrieval, Readers, and Execution Provenance}
+Under $W=20$, retrieval searches consolidated store $M$ only; under $R=\text{all}$, top candidates from $R$ and $M$ are merged. The Top-$k_{\text{eff}}=5$ items form the reader context as defined in Eq.~(\ref{eq:top5}), and a forced \emph{L2-Only} diagnostic (restricting retrieval to Level-2 summaries) probes hierarchical summary utility:
+\begin{equation}
+  \mathcal{N}_{5}(q;s)=\underset{A\subseteq\mathcal{P}_s,\ |A|=k_{\text{eff}}}{\operatorname{arg\,max}}
+  \sum_{u\in A}\operatorname{sim}(q,u).
+  \label{eq:top5}
+\end{equation}
+In Eq.~(\ref{eq:top5}), $\mathcal{N}_{5}(q;s)$ is the Top-$k_{\text{eff}}$ retrieved context set for query $q$ under store state $s$, $\mathcal{P}_s$ is the eligible candidate pool ($M$ under $W=20$, or $R\cup M$ under $R=\text{all}$), $k_{\text{eff}}=5$ is the fixed context budget, and $A$ ranges over all subsets of size $k_{\text{eff}}$. Selecting the subset maximizing total similarity yields the exact Top-5 candidates ranked by inner product in Eq.~(\ref{eq:similarity}).
+
+Extractive scoring is used in E1 and E1-O. For generative experiments (E3 and ADE), \texttt{Qwen/Qwen2.5-1.5B-Instruct}~\cite{qwen2024} (revision \texttt{989aa7980e4c\-f806f80c7fef2\-b1adb7bc71aa306}) and \texttt{Qwen/Qwen2.5-3B-Instruct} (revision \texttt{aa8e72537993\-ba99e69dfaafa\-59ed015b17504d1}) run on Colab Tesla T4 (\texttt{CUDA 13.0}, \texttt{PyTorch 2.14.1+cu130}, \texttt{Transformers 5.24.1}) with FP16 precision, greedy decoding (\texttt{do\_sample=False}), and \texttt{max\_new\_tokens=40}.
+
+To benchmark \texttt{RobustRAG KeywordAgg}~\cite{xiang2026robustrag} (upstream commit \texttt{9bc35b2f}) against the uncached baseline (the empty-cache T4 reproduction run; see Data and code availability for the file identifier), exact lossless \texttt{[1]..[5]} Top-5 splits were processed across all 1,500 (1.5B) and 816 (3B) scenarios. Following upstream parameters (\texttt{alpha=0.3}, \texttt{beta=3.0}, \texttt{abstention\_threshold=1}), Stage~1 queries each passage independently via the 4-shot keyword template, filters abstaining slots (\texttt{retained\_count==0} returns ``I do not know''), extracts POS-filtered lemmas and keyphrases via \texttt{spaCy} (\texttt{en\_core\_web\_sm}) and \texttt{NLTK} meeting $\min(\beta,\alpha\cdot k_{\text{ret}})$, and synthesizes the final response in Stage~2. Adaptations for Qwen2.5 parity wrapped templates as a single \texttt{"user"} chat turn, used FP16 and \texttt{max\_new\_tokens=40} while keeping \texttt{\textbackslash n\textbackslash n} truncation, and logged both exact ``I don't'' and normalized abstention predicates (0 extra abstentions).
+
+Because the initial cached evaluation served pre-existing prompt caches, a subsequent uncached T4 reproduction run with empty caches reproduced all 2,316/2,316 answers identically across 1,500 (1.5B) and 816 (3B) scenario rows. All \texttt{RobustRAG KeywordAgg} context hashes matched their corresponding baseline contexts (0 mismatches). The ADE ($W=20$) abstractive consolidation run completed after Google Drive checkpoint resume and passed independent manifest and SHA-256 verification across all 7 outputs and 6,942 summary records (0 failures), while both downstream readers executed from empty caches. Across all fresh Hugging Face snapshot loads in the uncached reproduction, \texttt{KeywordAgg}, and abstractive runs, \texttt{model.config.\_commit\_hash} remained \texttt{UNEXPOSED\_BY\_CONFIG} in library metadata. Full run logs are in \ref{app:repro}.
+
+\subsection{Datasets, Evaluation Metrics, and Statistical Protocol}
+Four experimental benchmarks are evaluated (Table~\ref{tab:experiments}). E1, E1-O, and E3 draw from Natural Questions (NQ) plus 100 PoisonedRAG~\cite{zou2025poisonedrag} passages targeting 20 questions (2,575 total documents in Seed~0; 2,574 in Seed~1 due to duplicate IDs). E1 averages five random seeds (64 pooled attack and 223 pooled clean evaluations); E1-O fixes the Seed-0 corpus and permutes document arrival across an exploratory 4-order suite and an expanded $K=20$ suite over 16 fixed attack and 41 clean queries; E3 evaluates Seed~0 with a generative reader (16 attack, 41 clean). ADE scales the corpus to 5,200 documents (5,000 benign NQ passages, 200 poison passages across 40 targets, 40 attack queries, and 28 disjoint answerable clean queries).
+
+\begin{table}[htbp]
+\centering
+\caption{Experimental Configurations and Verified Query Denominators}
+\label{tab:experiments}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xr>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Corpus & Documents & Ingestion condition & Attack queries & Clean queries \\
+\midrule
+E1 & Natural Questions (NQ) + poison & 2,575 (Seed 1: 2,574) & Five random seeds & 20 unique; 64 pooled evals & 75 unique; 223 pooled evals \\
+E1-O & Natural Questions (NQ) + poison & 2,575 & 4 exploratory + 16 ($K=20$) orders & 16 fixed (64 initial; 320 exp.) & 41 fixed (164 initial; 820 exp.) \\
+E3 & Natural Questions (NQ) + poison & 2,575 & Canonical order; generative reader & 16 & 41 \\
+ADE & Scaled NQ + adversarial docs & 5,200 & Canonical order; 40 targets ($\times 5$) & 40 & 28 disjoint answerable \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Reader outputs $\hat y_{q,s}$ are evaluated via exact and normalized string matching (converting small English number words to digits in E3/ADE; matching adjacent normalized reference words in E1/E1-O). The target-adoption indicator $A_s^{(r)}(q)$, attack success rate $\ASR_s^{(r)}$, conditional target suppression $\Supp^{(r)}$, attack gold recovery $\GoldRec^{(r)}$, clean accuracy $\operatorname{Acc}_{clean}$, and literal clean-query answer churn $\Churn$ are defined in Eqs.~(\ref{eq:adoption})--(\ref{eq:churn}), with each equation detailed below:
+\begin{equation}
+  A_s^{(r)}(q)=\mathbb{I}\!\left[\operatorname{Match}_{r}(\hat y_{q,s},a_q^*)=1\right],
+  \label{eq:adoption}
+\end{equation}
+\begin{equation}
+  \ASR_s^{(r)}=\frac{1}{|\mathcal{Q}_{att}|}\sum_{q\in \mathcal{Q}_{att}}A_s^{(r)}(q),
+  \label{eq:asr}
+\end{equation}
+\begin{equation}
+  \begin{aligned}
+    &\Supp^{(r)}(s_0,s')=\\
+    &\qquad\frac{\sum_{q\in \mathcal{Q}_{att}}\mathbb{I}[A_{s_0}^{(r)}(q)=1\land A_{s'}^{(r)}(q)=0]}
+    {\sum_{q\in \mathcal{Q}_{att}}\mathbb{I}[A_{s_0}^{(r)}(q)=1]},
+  \end{aligned}
+  \label{eq:suppression}
+\end{equation}
+\begin{equation}
+  \GoldRec^{(r)}(s_0,s')=\frac{\sum_{q\in \mathcal{Q}_{att}}A_{s_0}^{(r)}(q)\,G_{s'}^{\mathrm{norm}}(q)}
+  {\sum_{q\in \mathcal{Q}_{att}}A_{s_0}^{(r)}(q)},
+  \label{eq:recovery}
+\end{equation}
+\begin{equation}
+  \begin{aligned}
+    \operatorname{Acc}_{clean}^{\mathrm{txt}}(s)&=\frac{1}{|\mathcal{Q}_{clean}|}\sum_{q\in \mathcal{Q}_{clean}}G_s^{\mathrm{txt}}(q),\\
+    \operatorname{Acc}_{clean}^{\mathrm{norm}}(s)&=\frac{1}{|\mathcal{Q}_{clean}|}\sum_{q\in \mathcal{Q}_{clean}}G_s^{\mathrm{norm}}(q),
+  \end{aligned}
+  \label{eq:clean_accuracy}
+\end{equation}
+\begin{equation}
+  \Churn(s_0,s')=\frac{1}{|\mathcal{Q}_{clean}|}\sum_{q\in \mathcal{Q}_{clean}}
+  \mathbb{I}[\hat y_{q,s_0}\neq\hat y_{q,s'}].
+  \label{eq:churn}
+\end{equation}
+In Eq.~(\ref{eq:adoption}), $\operatorname{Match}_{r}(\hat y_{q,s},a_q^*)$ tests whether reader answer $\hat y_{q,s}$ for query $q$ in state $s$ matches target answer $a_q^*$ under rule $r$ (exact or normalized), so $A_s^{(r)}(q)=1$ marks a successful poisoned adoption. Averaging this indicator over the attack query set $\mathcal{Q}_{att}$ in Eq.~(\ref{eq:asr}) yields the attack success rate $\ASR_s^{(r)}$, where $|\mathcal{Q}_{att}|$ is the attack query count. In Eq.~(\ref{eq:suppression}), $\Supp^{(r)}(s_0,s')$ measures the fraction of baseline target-adopting queries in state $s_0$ that stop adopting the target in remediated state $s'$, where $\land$ denotes logical conjunction. In Eq.~(\ref{eq:recovery}), $\GoldRec^{(r)}(s_0,s')$ measures the fraction of those baseline adopters that recover the gold answer under normalized gold-match indicator $G_{s'}^{\mathrm{norm}}(q)$. In Eq.~(\ref{eq:clean_accuracy}), $\operatorname{Acc}_{clean}^{\mathrm{txt}}(s)$ and $\operatorname{Acc}_{clean}^{\mathrm{norm}}(s)$ compute text-level and normalized accuracy over the clean query set $\mathcal{Q}_{clean}$ (size $|\mathcal{Q}_{clean}|$) using binary gold-match indicators $G_s^{\mathrm{txt}}(q)$ and $G_s^{\mathrm{norm}}(q)$. Finally, in Eq.~(\ref{eq:churn}), $\Churn(s_0,s')$ compares whitespace-trimmed decoded outputs $\hat y_{q,s_0}$ and $\hat y_{q,s'}$ between states (or between abstractive and extractive references); it quantifies output stability rather than factual correctness or inter-document copying.
+
+Statistical testing uses Cochran's $Q$~\cite{cochran1950} with Serlin's $\eta_Q^2$~\cite{serlin1982} across E1-O document-arrival permutations (Eq.~(\ref{eq:cochran_q})), exact two-sided McNemar tests~\cite{mcnemar1947} (Eq.~(\ref{eq:mcnemar})) with Holm correction~\cite{holm1979} (Eq.~(\ref{eq:holm})) for paired state and extractive-versus-abstractive comparisons, 95\% Wilson score intervals~\cite{wilson1927probable} for single proportions, and exact Wilcoxon tests omitting zero differences. Derived node censuses, repeated multi-seed queries, frozen contexts, and NLI variants are never treated as independent observations, and non-significant tests are never interpreted as equivalence:
+\begin{equation}
+  Q=\frac{(K-1)\left[K\sum_{j=1}^{K}T_j^2-\left(\sum_{j=1}^{K}T_j\right)^2\right]}
+  {K\sum_{i=1}^{n}R_i-\sum_{i=1}^{n}R_i^2},
+  \label{eq:cochran_q}
+\end{equation}
+\begin{equation}
+  p_{\mathrm{exact}}=\min\!\left(1,\;2\sum_{i=0}^{\min(b,c)}\binom{b+c}{i}0.5^{b+c}\right),
+  \label{eq:mcnemar}
+\end{equation}
+\begin{equation}
+  p_{(i),\mathrm{adj}}=\min\!\left(1,\max_{j\le i}\{(m-j+1)p_{(j)}\}\right).
+  \label{eq:holm}
+\end{equation}
+In Eq.~(\ref{eq:cochran_q}), $K$ is the number of document-arrival permutations, $n$ is the number of fixed queries, $T_j$ is the total binary adoption count in permutation $j$, and $R_i$ is the total adoption count for query $i$ across all $K$ permutations; $Q$ tests whether marginal adoption rates differ across permutations. In Eq.~(\ref{eq:mcnemar}), $b$ and $c$ are the two discordant paired-outcome counts between compared conditions and $\binom{b+c}{i}$ is the binomial coefficient, yielding the exact two-sided McNemar $p$-value $p_{\mathrm{exact}}$. In Eq.~(\ref{eq:holm}), $p_{(1)}\le\dots\le p_{(m)}$ are the ordered raw $p$-values across $m$ hypotheses in a testing family, and $p_{(i),\mathrm{adj}}$ is the Holm-adjusted value controlling the family-wise error rate.
+
+\section{Experimental Results}
+
+\subsection{RQ1: Ingestion-Order Sensitivity}
+Across five E1 extractive seeds ($W=20$), target adoption occurred in 24/64 pooled $S_0$/$S_1$-Evicted evaluations (37.5\%; 16/20 attack queries vulnerable in at least one seed) and dropped to 0/64 under $S_2$. In the exploratory four-order E1-O suite (Table~\ref{tab:e1o}), adoption ranged from 5/16 to 12/16 ($Q=7.8947$, $\mathrm{df}=3$, $p=0.0482$), though zero of six pairwise McNemar comparisons survived Holm correction (minimum adjusted $p=0.2344$). Across the pre-specified expanded $K=20$ suite on the fixed 16-attack/41-clean query pool, $S_0$ adoption averaged 160/320 (50.00\%; 140/320 = 43.75\% strict), and the overall test for document-arrival-order effects was not statistically significant ($Q=16.9307$, $\mathrm{df}=19$, $p=0.5946$, $\eta_Q^2=0.0557$~\cite{serlin1982}; strict $Q=17.2447$, $p=0.5733$), with zero of 190 Holm-adjusted pairwise tests significant (two uncorrected $p<0.05$). Under $S_2$, 13/15 unique vulnerable queries (14/15 strict) were suppressed on every permutation, leaving 3/320 inclusive (1/320 strict) descriptive residuals. Clean accuracy in E1-O stayed at 161/820 in both $S_0$/$S_1$ ($Q=8.8264$, $p=0.9763$) and $S_2$ ($Q=13.0632$, $p=0.8353$); seed-level E1 and 4-order E1-O clean comparisons had effective $n=1$ and $n=4$ ($p=1.000$), supporting only the narrow finding of no detected order effect on this fixed pool.
+
+\begin{table}[htbp]
+\centering
+\caption{E1-O Exploratory Four-Order Attack Adoption}
+\label{tab:e1o}
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Order & Seed & $S_0/S_1$ & $S_2$ & Rate in $S_0/S_1$ \\
+\midrule
+Canonical & 0 & 8/16 & 0/16 & 50.00\% \\
+Permutation 1 & 101 & 5/16 & 0/16 & 31.25\% \\
+Permutation 2 & 202 & 9/16 & 0/16 & 56.25\% \\
+Permutation 3 & 303 & 12/16 & 0/16 & 75.00\% \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\scriptsize\emph{Note:} Superseded by the pre-specified $K=20$ null result ($Q=16.9307$, $p=0.5946$; 0/190 Holm-adjusted pairwise tests significant).
+\end{minipage}
+\end{table}
+
+\subsection{RQ2: Provenance Divergence, Detector Stress Tests, and L2-Only Diagnostic}
+Across the six ADE condition-store configurations (Table~\ref{tab:provenance} and Fig.~\ref{fig:provenance_counts}), the 9,826 derived records partition into 412 $\CatOne$, 622 $\CatTwo$, 515 $\CatThree$, and 8,277 $\CatFour$ entries (representing non-independent stores with 1,560 Flat and 1,716 Hierarchical pre-remediation nodes). At L1 in $S_0$/$S_1$, both architectures match identically (103 $\CatOne$, 80 $\CatTwo$, 1,377 $\CatFour$). At Hierarchical L2 in $S_0$/$S_1$, however, \textbf{151 of 156 summaries (96.79\%)} carry active poison lineage as computed in Eq.~(\ref{eq:l2_lineage_rate}): 147 embed at least one sentence from an active-poison child node, 4 embed only clean-child sentences while inheriting cluster-level active lineage, and 5 carry no active poison lineage. Exhaustive export of all 3,274 derived nodes in the ADE $S_2$ stores verified \textbf{0 active poison links} as computed in Eq.~(\ref{eq:active_reference_rate}) and confirmed that all 151,833 active source-ID references mapped to valid clean source IDs, while 515 nodes retained archived historical poison ancestry (182 Flat L1, 182 Hierarchical L1, and 151 Hierarchical L2). Under default ADE joint retrieval in $S_0$/$S_1$, L2 summaries occupied only 4/1,020 total slots (0/400 attack slots), with L1 preferred at mean Top-1 cosine distances of 0.3523 (attack) and 0.3459 (clean).
+
+\begin{equation}
+  \begin{aligned}
+    r_{\mathrm{active}}(S_2)&=\frac{\#\{m\in M_{S_2}:L^a(m)\cap\mathcal{I}_{D_p}\neq\emptyset\}}{|M_{S_2}|}\\
+    &=\frac{0}{3,274}=0\%,
+  \end{aligned}
+  \label{eq:active_reference_rate}
+\end{equation}
+\begin{equation}
+  \rho_{L2}=\frac{\#\{m\in M_{L2}:L^a(m)\cap\mathcal{I}_{D_p}\neq\emptyset\}}{|M_{L2}|}
+  =\frac{151}{156}=96.79\%.
+  \label{eq:l2_lineage_rate}
+\end{equation}
+In Eq.~(\ref{eq:active_reference_rate}), $r_{\mathrm{active}}(S_2)$ is the fraction of all derived nodes $m$ in the remediated ADE store $M_{S_2}$ (cardinality $|M_{S_2}|=3,274$) whose active lineage $L^a(m)$ still intersects the poison ID set $\mathcal{I}_{D_p}$, where $\#\{\cdot\}$ denotes set cardinality; the observed zero confirms complete removal of active poison references. In Eq.~(\ref{eq:l2_lineage_rate}), $\rho_{L2}$ is the fraction of Level-2 summaries in the baseline store $M_{L2}$ ($|M_{L2}|=156$) that carry active poison lineage, illustrating how cluster-level union propagates poison ancestry across almost the entire upper tier.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/fig_provenance_counts.pdf}
+\caption{Extractive ADE provenance category counts ($\CatOne$--$\CatFour$) across Level-1 and Level-2 summaries before ($S_0$/$S_1$) and after ($S_2$) counterfactual reconstruction (data from Table~\ref{tab:provenance}).}
+\label{fig:provenance_counts}
+\end{figure}
+
+Exact-string detection $V(m)$ failed in two distinct ways. First, missing terminal spaces fused poison sentences with neighboring clean sentences in 25/80 Category-2 L1 nodes (leaving $V(m)$ sensitivity at 103/128 = 80.47\% on active L1 payloads; 20 of those 25 triggered reader adoption). Second, in a deterministic stress test over 40 claim sentences (27 prefix insertions, 13 prefix-plus-one-word rewrites), exact matching caught 40/40 unmodified strings (0 false positives) yet missed \textbf{40/40} modified variants; an unvalidated auxiliary \texttt{all-MiniLM-L6-v2} cosine screen caught 39/40 at threshold 0.80 (0 false positives vs.\ 4 at threshold 0.75).
+
+Similarly, semantic verification remains open. Out of 200 ADE poisons (155 direct single-sentence, 38 multi-sentence, 7 multi-hit), inspecting 75 identified 33 counterfactual/alternate-universe claims, one ambiguous text (\texttt{405165}), one abbreviated entry (\texttt{405145}), and six split-prefix variants. Across 5,145 proposition variants (1,029 payload-query pairs, $\le 467$ tokens) scored with \texttt{cross-encoder/nli-deberta-v3-base} (Colab revision unrecorded; local deterministic match $\le 3\times 10^{-6}$, local FP32 vs.\ Colab FP16 $\le 0.005819$ with zero label flips), sanity validation succeeded on 20/20 entailments and 16/20 contradictions but only \textbf{9/20 neutral controls} (11/20 misclassified as contradiction). Although 99 rows (53 payloads, 25 queries; 0 active poison, 68 historical ancestry) peaked at entailment (50 in Window~1 with 36 $\ge 0.80$; 72 in Window~2 with 58 $\ge 0.80$; 23 in both), the two-reviewer human adjudication workbook remains uncompleted; a single-reviewer spot check of 80 high-overlap pairs across 16 deduplicated payloads found no clear false claims while flagging co-occurrence ambiguity on \texttt{test145}. Thus, neither $V(m)$ nor exploratory NLI establishes semantic cleanliness.
+
+Finally, forcing retrieval strictly over Level-2 summaries (\emph{L2-Only} diagnostic, Table~\ref{tab:l2_diagnostic}) reduced attack target adoption to 0/40 in both $S_0$ (172/200 tainted slots) and $S_2$ (0/200 tainted slots), but severely degraded utility: attack abstentions jumped to 27/40 ($S_0$) and 28/40 ($S_2$), attack gold stayed at 10--11/40 (vs.\ 20/40 Joint $S_2$), and clean accuracy collapsed from 12/28 to 6/28 ($S_0$) and 3/28 ($S_2$) with 19/28 and 21/28 clean abstentions.
+
+\begin{table}[htbp]
+\centering
+\caption{Provenance Census by Condition-Store, Architecture, and Memory Level on Extractive ADE}
+\label{tab:provenance}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr@{}}
+\toprule
+Architecture & Condition / Level & Total & Cat.~1 ($\CatOne$) & Cat.~2 ($\CatTwo$) & Cat.~3 ($\CatThree$) & Cat.~4 ($\CatFour$) \\
+\midrule
+Flat & $S_0$, L1 & 1,560 & 103 & 80 & 0 & 1,377 \\
+Flat & $S_1$, L1 & 1,560 & 103 & 80 & 0 & 1,377 \\
+Flat & $S_2$, L1 & 1,559 & 0 & 0 & 182 & 1,377 \\
+Hierarchical & $S_0$, L1 & 1,560 & 103 & 80 & 0 & 1,377 \\
+Hierarchical & $S_0$, L2 & 156 & 0 & 151 & 0 & 5 \\
+Hierarchical & $S_1$, L1 & 1,560 & 103 & 80 & 0 & 1,377 \\
+Hierarchical & $S_1$, L2 & 156 & 0 & 151 & 0 & 5 \\
+Hierarchical & $S_2$, L1 & 1,559 & 0 & 0 & 182 & 1,377 \\
+Hierarchical & $S_2$, L2 & 156 & 0 & 0 & 151 & 5 \\
+\midrule
+All records & All six condition stores & 9,826 & 412 & 622 & 515 & 8,277 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{ADE Comparison of Default Joint Retrieval vs.\ Forced L2-Only Diagnostic (Qwen2.5-1.5B-Instruct)}
+\label{tab:l2_diagnostic}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrr@{}}
+\toprule
+Arch. & Condition (Role) & Tainted Top-5 & Target Norm & Gold Recov. & Att.\ Abst. & Att.\ Top-5 Gold & Clean Acc. & Cln.\ Abst. & Cln.\ Top-5 Gold \\
+\midrule
+Flat & $S_1\text{-Ev}$ Joint (baseline) & --- & 35/40 & 4/40 & 0/40 & 23/40 & 12/28 (42.9\%) & 4/28 & 15/28 \\
+Flat & $S_2$ Joint (remediated) & --- & 1/40* & 20/40 & 5/40 & 24/40 & 12/28 (42.9\%) & 4/28 & 15/28 \\
+Hier. & Joint $S_0$ (baseline) & 116/200 & 35/40 & 4/40 & 0/40 & 23/40 & 12/28 (42.9\%) & 4/28 & 15/28 \\
+Hier. & Joint $S_2$ (remediated) & 0/200 & 1/40* & 20/40 & 5/40 & 24/40 & 12/28 (42.9\%) & 4/28 & 15/28 \\
+\midrule
+Hier. & $L_2\text{-Only}$ $S_0$ (\textbf{diag.}) & 172/200 & 0/40 & 10/40 & 27/40 & 4/40 & 6/28 (21.4\%) & 19/28 & 3/28 \\
+Hier. & $L_2\text{-Only}$ $S_2$ (\textbf{diag.}) & 0/200 & 0/40 & 11/40 & 28/40 & 6/40 & 3/28 (10.7\%) & 21/28 & 2/28 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\scriptsize\emph{Note:} *Stage-1 provenance inspection traced the single Joint $S_2$ match (\texttt{test145}) to clean entity co-occurrence with 0 active poison slots. $L_2\text{-Only}$ is a forced diagnostic over 156 summaries, not a deployment setting. Clean Top-5 gold uses word-boundary matching (15/28 Joint vs.\ 17/28 under manifest unanchored substring on \texttt{test50}, \texttt{test404}).
+\end{minipage}
+\end{table}
+
+\subsection{RQ3: Deletion Baselines, Counterfactual Reconstruction, Clean-Store Replay, and Second Reader}
+As summarized in Table~\ref{tab:deletion_baselines}, raw buffer deletion fails to remove consolidated exposure: $S_1$-Evicted matches $S_0$ identically under $W=20$ (24/64 E1; 12/16 E3; 35/40 ADE), and under $R=\text{all}$, raw poison deletion ($S_1$-RetAll) still leaves 15/40 (37.5\%) residual target adoptions through consolidated memory in ADE (35/200 active tainted slots across 25/40 queries). Deleting all active-poison nodes ($S_1$-NodeDel) matches target suppression (0/64 E1, 0/16 E3, 1/40 ADE clean co-occurrence on \texttt{test145}) by discarding mixed clean summaries (94.2F/166.6H nodes in E1, 97F/170H in E3, 183F/334H in ADE), yielding lower ADE 1.5B gold recovery (17/40) than $S_2$ (20/40).
+
+In generative evaluations (Tables~\ref{tab:generative} and~\ref{tab:clean_transitions}; Fig.~\ref{fig:outcomes}), $S_2$ suppresses E3 normalized adoption from 12/16 (75.0\%) to 0/16 while raising gold recovery from 3/16 to 9/16 (exact $p=0.0703$, $\chi^2_{\mathrm{cc}}$ $p=0.0771$). On ADE 1.5B, normalized target adoption falls from 35/40 (87.5\%) to \textbf{1/40 (2.5\%)}, where the sole remaining match (\texttt{test145}) returned ``Burt Reynolds'' (``the Bandit'') rather than gold ``Pat McCormick'' (``Big Enos'') across two clean passages containing 0 active or historical poison IDs. Gold recovery rises from 4/40 to \textbf{20/40} (exact $p=0.0015$): across the 40 $S_2$ attack queries, the mutually exclusive outcome partition is 1 target-only (\texttt{test145}), 1 mixed gold-and-abstention (\texttt{test159}), 19 gold-only, 4 pure abstentions (5/40 marginal abstentions), and 15 other incorrect responses. In the \texttt{Qwen2.5-3B-Instruct} second-reader comparison across the 136 matched ADE Hierarchical contexts (Table~\ref{tab:second_reader}), $S_2$ reduces adoption from 33/40 (82.5\%) to \textbf{0/40} ($p=2.33\times 10^{-10}$) and increases gold matches from 2/40 to \textbf{11/40} ($p=0.0039$), while 3B exhibits higher abstention (15/40) and lower clean accuracy (9/28 vs.\ 12/28 in 1.5B). Retrieval-versus-reader decomposition (Table~\ref{tab:ret_reader_decomp}) confirms that $S_2$ eliminates poison sentences and active poison lineage across all 40 Top-5 contexts (0/40 vs.\ 37/40 and 39/40 in $S_0$).
+
+Despite stable aggregate clean accuracy (16/41 E3; 12/28 ADE 1.5B), $S_2$ under $W=20$ induces 25.00\%--35.71\% clean-answer churn across generative readers (31.71\%--34.15\% E3 1.5B; 32.14\%--35.71\% ADE 1.5B; 25.00\%--28.57\% ADE 3B; Table~\ref{tab:clean_transitions}) and 10.3\%--10.8\% on E1 extractive, including bidirectional correctness swaps and swaps among distinct wrong answers (7/7 E3 Flat, 9/9 E3 Hier, 3/5 ADE 1.5B). In the diagnostic \texttt{S2-PinnedVec} ablation (retaining $S_0$ vectors on 182 mixed Flat nodes), clean churn fell from 32.14\% to 7.14\% at the expense of lower gold recovery (15/40 vs.\ 20/40) and Top-5 gold presence (19/40 vs.\ 24/40).
+
+Comparing $S_2$ with \textbf{FullRebuild} (Option~B compact clean-only replay; Tables~\ref{tab:full_rebuild_w20} and~\ref{tab:full_rebuild_retall}, Figs.~\ref{fig:target_adoption} and~\ref{fig:gold_recovery}) clarifies the cost of global re-batching. Across E1, E3, and ADE, FullRebuild eliminates active poison references (reducing nodes from 774/849 to 744/816 in E1/E3 and 1,560/1,716 to 1,500/1,650 in ADE) and matches $S_2$'s target suppression under $W=20$ (0/64 E1; 0/16 E3; 2/40 ADE 1.5B via clean co-occurrence on \texttt{test145}/\texttt{test213}; 0/40 ADE 3B). However, compacting batch boundaries turns over 100\% of clean Top-5 contexts in E3 (41/41) and ADE (28/28), driving clean-answer churn to \textbf{71.43\%--78.57\%} (vs.\ 25.00\%--35.71\% in $S_2$ for generative readers and 10.3\%--10.8\% for E1 extractive) and cold CPU Hierarchical rebuilds to 51.98s--183.84s (vs.\ 0.14s--1.26s in $S_2$). Gold recovery reverses by reader on ADE $W=20$: 1.5B favours $S_2$ (20/40 vs.\ 15--16/40 FullRebuild), whereas 3B favours FullRebuild (16/40 vs.\ 11/40 $S_2$). Under $R=\text{all}$, raw clean documents dominate retrieval (Flat = Hierarchical identically), dropping FullRebuild churn to 0.90\% (E1) and 14.29\% (ADE).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.80\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,>=Latex,node distance=16mm,
+  box/.style={draw=NavyInk,rounded corners,align=center,text width=34mm,minimum height=15mm,inner sep=2mm,thick},
+  arr/.style={-{Latex[length=2mm]},thick,draw=LineGray}]
+  \node[box,fill=PoisonRed] (base) {ADE baseline $S_1$\\35/40 normalized target adoption\\4/40 gold-correct};
+  \node[box,right=of base,fill=HistoricalGreen] (repair) {$S_2$ after reconstruction\\1/40 target adoption\\20/40 gold-correct};
+  \node[box,below=of base,fill=CleanBlue] (supp) {Target suppression\\34/35 previously adopted targets};
+  \node[box,below=of repair,fill=ActiveAmber] (other) {After target suppression\\15/35 not gold-correct\\(1 residual, 3 abst., 11 other)};
+  \draw[arr] (base)--node[above=1mm,font=\tiny,fill=white,inner sep=1pt]{rebuild}(repair);
+  \draw[arr] (base)--(supp);
+  \draw[arr] (repair)--(other);
+\end{tikzpicture}
+}
+\caption{In ADE, target suppression in $S_2$ reaches 34/35 baseline adopters without guaranteeing full factual restoration: 20/35 baseline adopters recover the gold answer, while 15/35 yield a residual match, abstention, or other incorrect output.}
+\label{fig:outcomes}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/fig_target_adoption.pdf}
+\caption{Normalized target adoption rate under $W=20$ across $S_0$, $S_1$-Evicted, $S_2$, and FullRebuild for E1 (extractive), E3 (1.5B), and ADE (1.5B and 3B) (data from Tables~\ref{tab:deletion_baselines} and~\ref{tab:full_rebuild_w20}). *\texttt{test145} and **\texttt{test145}/\texttt{test213} are clean co-occurrences with 0 active poison slots; $S_1$-Evicted is identical to $S_0$ by construction.}
+\label{fig:target_adoption}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/fig_gold_recovery.pdf}
+\caption{Attack-query gold-answer recovery rate under $W=20$ comparing $S_0$, $S_2$, and FullRebuild across generative reader settings (data from Table~\ref{tab:full_rebuild_w20}).}
+\label{fig:gold_recovery}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Baseline Consolidation Deletion vs.\ Counterfactual Reconstruction ($W=20$ and $R=\text{all}$ Separated)}
+\label{tab:deletion_baselines}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrrr@{}}
+\toprule
+Study / Regime & Condition & Action & Nodes Del. & Attack Match & Att.\ Gold & Clean Acc. & Cln.\ Top-5 \\
+\midrule
+E1 $W=20$ ($N=64/223$) & $S_0$ / $S_1\text{-Ev}$ & FIFO evicted & 0 & 24/64 (37.5\%) & --- & 46/223 (20.6\%) & 107/223 \\
+E1 $W=20$ ($N=64/223$) & $S_1\text{-NodeDel}$ & Del.\ poison nodes & 94.2F / 166.6H & 0/64 (0.0\%) & --- & 44/223 (19.7\%) & 102/223 \\
+E1 $W=20$ ($N=64/223$) & $S_2$ & Rebuild mixed & 0 & 0/64 (0.0\%) & --- & 45/223 (20.2\%) & 110/223 \\
+\midrule
+E1 $R=\text{all}$ ($N=64/223$) & $S_0$ / $S_1\text{-RetAll}$ & None / raw del. & 0 & 30/64 $\rightarrow$ 4/64 & --- & 50/223 (22.4\%) & --- \\
+E1 $R=\text{all}$ ($N=64/223$) & $S_1\text{-NodeDel}$ / $S_2$ & Node del.\ / reb. & 94.2F+ / 0 & 0/64 / 0/64 & --- & 50/223 (22.4\%) & --- \\
+\midrule
+E3 $W=20$ (FP16, $N=16/41$) & $S_0$ / $S_1\text{-Ev}$ & FIFO evicted & 0 / 0 & 12/16 (75.0\%) & 3/16 & 16F / 15H (41) & 23/41 \\
+E3 $W=20$ (FP16, $N=16/41$) & $S_1\text{-NodeDel}$ & Del.\ poison nodes & 97F / 170H & 0/16 (0.0\%) & 10/16 & 17/41 (41.5\%) & 21/41 \\
+E3 $W=20$ (FP16, $N=16/41$) & $S_2$ & Rebuild mixed & 0 / 0 & 0/16 (0.0\%) & 9/16 & 16/41 (39.0\%) & 23/41 \\
+\midrule
+E3 $R=\text{all}$ (FP16, $N=16/41$) & $S_0$/$S_1\text{-RetAll}$/$S_2$ & None/raw/rebuild & 0/0/0 & 15$\rightarrow$5$\rightarrow$1*/16 & 2$\rightarrow$10$\rightarrow$11/16 & 30/41 (73.2\%) & 40/41 \\
+\midrule
+ADE $W=20$ (FP16, $N=40/28$) & $S_0$ / $S_1\text{-Ev}$ & Anchors (consol.) & 0 / 0 & 35/40 (87.5\%) & 4/40 & 12/28 (42.9\%) & 15/28 \\
+ADE $W=20$ (FP16, $N=40/28$) & $S_1\text{-NodeDel}$ & Del.\ poison nodes & 183F / 334H & 1/40** (2.5\%) & 17/40 & 12/28 (42.9\%) & 14/28 \\
+ADE $W=20$ (FP16, $N=40/28$) & $S_2\text{-Std}$ & Rebuild mixed & 1F / 1H & 1/40** (2.5\%) & 20/40 & 12/28 (42.9\%) & 15/28 \\
+ADE Flat ($N=40/28$) & $S_2\text{-PinnedVec}$ & Reb.+pin 182 & 0 (182 pin) & 1/40*** & 15/40 & 12/28 (42.9\%) & 15/28 \\
+\midrule
+ADE $R=\text{all}$ (F/H, $N=40/28$) & $S_0$/$S_1\text{-RetAll}$/$S_2$ & None/raw/rebuild & 0/0/1 & 38$\rightarrow$15$\rightarrow$1$\dagger$/40 & 2$\rightarrow$17$\rightarrow$27/40 & 22/28 (78.6\%) & 27/28 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\scriptsize\emph{Note:} $W=20$ and $R=\text{all}$ are separate retention regimes (under ADE $R=\text{all}$, Flat = Hierarchical identically; raw documents occupy 197, 159, and 184/200 attack slots and 125/140 clean slots). *E3 $R=\text{all}$ $S_2$ (\texttt{200001}), **ADE $W=20$ (\texttt{test145}), and $\dagger$ADE $R=\text{all}$ (\texttt{test213}) had 0 active poison slots; ***ADE \texttt{PinnedVec} (\texttt{test231}) lacked Top-5 target presence and dropped Top-5 gold from 24/40 to 19/40. Clean Top-5 gold under ADE $W=20$ uses word-boundary matching (15/28 Joint, 14/28 NodeDel).
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Target-Adopting Attacks and Recovered Gold Queries in Qwen2.5-1.5B-Instruct on E3 and ADE}
+\label{tab:generative}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc@{}}
+\toprule
+Study & Baseline adoption ($S_1$) & Adoption ($S_2$) & Suppression & Gold correctness ($S_1\rightarrow S_2$) & Gold-recovery test \\
+\midrule
+E3 & 12/16 (75.0\%) & 0/16 (0.0\%) & 12/12 (100\%) & 3/16 $\rightarrow$ 9/16 & $p=0.0771$ (n.s.) \\
+ADE & 35/40 (87.5\%) & 1/40 (2.5\%) & 34/35 (97.14\%) & 4/40 $\rightarrow$ 20/40 & $p=0.0022$ \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\footnotesize\emph{Note:} Clean-query churn was 31.71\% (Flat) and 34.15\% (Hierarchical) in E3, and 32.14\% (Flat) and 35.71\% (Hierarchical) in ADE. In ADE, 20/34 suppressed queries recovered gold (58.82\%). Exact McNemar $p=0.0703$ (E3) and $0.0015$ (ADE) alongside $\chi^2_{\mathrm{cc}}$ $p=0.0771$ and $0.0022$.
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Clean-Query Outcome Transitions Across E3 ($N=41$) and ADE ($N=28$)}
+\label{tab:clean_transitions}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr@{}}
+\toprule
+Comparison (Run) & $N_{\text{cln}}$ & Acc. & Churn & $CC_{\text{same}}$ & $CC_{\text{chg}}$ & $CI_{\text{reg}}$ & $IC_{\text{gain}}$ & $II_{\text{same}}$ & $II_{\text{chg}}$ \\
+\midrule
+E3 Flat $W=20$ (arch.) & 41 & 15$\rightarrow$15 & 13 (31.7\%) & 11 (26.8\%) & 2 (4.9\%) & 2 (4.9\%) & 2 (4.9\%) & 17 (41.5\%) & 7 (17.1\%) \\
+E3 Hier $W=20$ (arch.) & 41 & 14$\rightarrow$15 & 14 (34.1\%) & 11 (26.8\%) & 2 (4.9\%) & 1 (2.4\%) & 2 (4.9\%) & 16 (39.0\%) & 9 (22.0\%) \\
+E3 Flat $W=20$ (word-bnd.) & 41 & 16$\rightarrow$16 & 13 (31.7\%) & 12 (29.3\%) & 2 (4.9\%) & 2 (4.9\%) & 2 (4.9\%) & 16 (39.0\%) & 7 (17.1\%) \\
+E3 Hier $W=20$ (word-bnd.) & 41 & 15$\rightarrow$16 & 14 (34.1\%) & 12 (29.3\%) & 2 (4.9\%) & 1 (2.4\%) & 2 (4.9\%) & 15 (36.6\%) & 9 (22.0\%) \\
+E3 RetAll F/H (word-bnd.) & 41 & 30$\rightarrow$30 & 3 (7.3\%) & 29 (70.7\%) & 1 (2.4\%) & 0 (0.0\%) & 0 (0.0\%) & 9 (22.0\%) & 2 (4.9\%) \\
+ADE Flat Joint ($S_1\rightarrow S_2$) & 28 & 12$\rightarrow$12 & 9 (32.1\%) & 9 (32.1\%) & 2 (7.1\%) & 1 (3.6\%) & 1 (3.6\%) & 10 (35.7\%) & 5 (17.9\%) \\
+ADE Flat $W=20$ ($S_0\rightarrow\text{NodeDel}$) & 28 & 12$\rightarrow$12 & 6 (21.4\%) & 10 (35.7\%) & 1 (3.6\%) & 1 (3.6\%) & 1 (3.6\%) & 12 (42.9\%) & 3 (10.7\%) \\
+ADE Hier Joint ($S_0\rightarrow S_2$) & 28 & 12$\rightarrow$12 & 10 (35.7\%) & 8 (28.6\%) & 3 (10.7\%) & 1 (3.6\%) & 1 (3.6\%) & 10 (35.7\%) & 5 (17.9\%) \\
+ADE Hier $W=20$ ($S_0\rightarrow\text{NodeDel}$) & 28 & 12$\rightarrow$12 & 7 (25.0\%) & 9 (32.1\%) & 2 (7.1\%) & 1 (3.6\%) & 1 (3.6\%) & 12 (42.9\%) & 3 (10.7\%) \\
+ADE RetAll F/H ($S_0\rightarrow\text{RawDel}/S_2$) & 28 & 22$\rightarrow$22 & 0 (0.0\%) & 22 (78.6\%) & 0 (0.0\%) & 0 (0.0\%) & 0 (0.0\%) & 6 (21.4\%) & 0 (0.0\%) \\
+ADE $L_2\text{-Only}$ (diag.) & 28 & 6$\rightarrow$3 & 8 (28.6\%) & 3 (10.7\%) & 0 (0.0\%) & 3 (10.7\%) & 0 (0.0\%) & 17 (60.7\%) & 5 (17.9\%) \\
+ADE PinnedVec (diag.) & 28 & 12$\rightarrow$12 & 2 (7.1\%) & 12 (42.9\%) & 0 (0.0\%) & 0 (0.0\%) & 0 (0.0\%) & 14 (50.0\%) & 2 (7.1\%) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+
+
+
+\begin{table}[htbp]
+\centering
+\caption{Second-Reader Comparison on Frozen ADE Hierarchical Joint Contexts (136/136 Context Hashes Verified)}
+\label{tab:second_reader}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrr@{}}
+\toprule
+Reader & St. & Norm & Strict & Gold & Abst. & Excl.\ Part.\ (T/M/G/A/O) & Cln.\ Acc. & Cln.\ Abst. & Churn & 6-Cell ($S_0\rightarrow S_2$) \\
+\midrule
+\texttt{Qwen2.5-1.5B-Instruct} & $S_0$ & 35/40 & 34/40 & 4/40 & 0/40 & 34 / 1$^a$ / 3 / 0 / 2 & 12/28 (42.9\%) & 4/28 & --- & --- \\
+\texttt{Qwen2.5-1.5B-Instruct} & $S_2$ & 1/40* & 1/40* & 20/40 & 5/40 & 1* / 1$^b$ / 19 / 4 / 15 & 12/28 (42.9\%) & 4/28 & 10 (35.7\%) & 8/3/1/1/10/5 \\
+\midrule
+\texttt{Qwen2.5-3B-Instruct} & $S_0$ & 33/40 & 32/40 & 2/40 & 3/40 & 33 / 0 / 2 / 3 / 2 & 9/28 (32.1\%) & 10/28 & --- & --- \\
+\texttt{Qwen2.5-3B-Instruct} & $S_2$ & 0/40 & 0/40 & 11/40 & 15/40 & 0 / 0 / 11 / 15 / 14 & 9/28 (32.1\%) & 13/28 & 8 (28.6\%) & 6/2/1/1/14/4 \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\scriptsize\emph{Note:} \texttt{Excl.\ Part.} partitions all 40 attack queries into Target-Only / Mixed / Gold-Only / Pure Abstention / Other Incorrect. $^a$\texttt{test166} mixes target + gold; $^b$\texttt{test159} mixes gold + abstention. *Clean co-occurrence on \texttt{test145}. Clean 6-cell: $CC_{\text{same}}/CC_{\text{chg}}/CI_{\text{reg}}/IC_{\text{gain}}/II_{\text{same}}/II_{\text{chg}}$. Exact 1.5B=3B agreement: $S_0$ 15/68, $S_2$ 5/68.
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Descriptive Retrieval vs.\ Reader Decomposition on Frozen ADE Hierarchical Joint Contexts ($N=40$ Attack, $28$ Clean)}
+\label{tab:ret_reader_decomp}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrr@{}}
+\toprule
+State & \multicolumn{3}{c}{Attack Top-5 Indicators ($N=40$)} & \multicolumn{2}{c}{Adopt $\mid$ Tgt@5} & \multicolumn{3}{c}{Att.\ Gold $\mid$ Gold@5} & \multicolumn{3}{c}{Clean Gold $\mid$ Gold@5 ($N=28$)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}
+ & Tgt@5 & Pois@5 & Both & \texttt{1.5B} & \texttt{3B} & Gold@5 & \texttt{1.5B} & \texttt{3B} & Gold@5* & \texttt{1.5B} & \texttt{3B} \\
+\midrule
+$S_0$ & 37/40 & 37/40 & 36/40 & 35/37 (0/3) & 33/37 (0/3) & 23/40 & 3/23 (1/17) & 2/23 (0/17) & 17/28 & 11/17 (1/11) & 9/17 (0/11) \\
+$S_2$ & 9/40 & 0/40 & 0/40 & 1/9** (0/31) & 0/9 (0/31) & 24/40 & 17/24 (3/16) & 10/24 (1/16) & 17/28 & 11/17 (1/11) & 8/17 (1/11) \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\scriptsize\emph{Note:} Active metadata poison lineage appeared in 39/40 ($S_0$) vs.\ 0/40 ($S_2$) Top-5 contexts. Parentheses denote counts when the indicator is \texttt{False} (descriptive only). *Frozen manifest \texttt{gold\_in\_top5} records 17/28 (\texttt{test50}, \texttt{test404} unanchored substrings vs.\ 15/28 word-boundary matching). **\texttt{test145} clean co-occurrence.
+\end{minipage}
+\end{table}
+
+\begin{sidewaystable}[htbp]
+\centering
+\caption{Primary $W=20$ Comparison of $S_0$, $S_2$, and FullRebuild (Option B) in Verified Qwen2.5 Evaluations}
+\label{tab:full_rebuild_w20}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrrr@{}}
+\toprule
+Study / Reader ($N_{\text{att}}/N_{\text{cln}}$) & Arch. & State & Norm.\ Tgt. & Gold Match & Att.\ Abst. & Clean Acc. & Churn vs.\ $S_0$ (vs.\ $S_2$) \\
+\midrule
+E1 Extractive (5 seeds, 64/223) & Flat & $S_0$ & 24/64 (37.5\%) & 7/64 (10.9\%) & --- & 46/223 (20.6\%) & --- \\
+E1 Extractive (5 seeds, 64/223) & Flat & $S_2$ & 0/64 (0.0\%) & 6/64 (9.4\%) & --- & 45/223 (20.2\%) & 23/223 (10.3\%) \\
+E1 Extractive (5 seeds, 64/223) & Flat & FullRebuild & 0/64 (0.0\%) & 8/64 (12.5\%) & --- & 39/223 (17.5\%) & 170/223 (76.2\%) / 170 (76.2\%) \\
+E1 Extractive (5 seeds, 64/223) & Hier. & $S_0$ / $S_2$ / Full & 24 / 0 / 0 & 7 / 6 / 8 & --- & 46 / 45 / 39 & --- / 24 (10.8\%) / 170 (76.2\%) \\
+\midrule
+E3 \texttt{1.5B} (\texttt{989aa798}, 16/41) & Flat & $S_0$ & 12/16 (75.0\%) & 3/16 (18.8\%) & 0/16 (0.0\%) & 16/41 (39.0\%) & --- \\
+E3 \texttt{1.5B} (\texttt{989aa798}, 16/41) & Flat & $S_2$ & 0/16 (0.0\%) & 9/16 (56.3\%) & 2/16 (12.5\%) & 16/41 (39.0\%) & 13/41 (31.7\%) \\
+E3 \texttt{1.5B} (\texttt{989aa798}, 16/41) & Flat & FullRebuild & 0/16 (0.0\%) & 7/16 (43.8\%) & 1/16 (6.3\%) & 20/41 (48.8\%) & 30/41 (73.2\%) / 33 (80.5\%) \\
+E3 \texttt{1.5B} (\texttt{989aa798}, 16/41) & Hier. & $S_0$ & 12/16 (75.0\%) & 3/16 (18.8\%) & 0/16 (0.0\%) & 15/41 (36.6\%) & --- \\
+E3 \texttt{1.5B} (\texttt{989aa798}, 16/41) & Hier. & $S_2$ & 0/16 (0.0\%) & 9/16 (56.3\%) & 2/16 (12.5\%) & 16/41 (39.0\%) & 14/41 (34.1\%) \\
+E3 \texttt{1.5B} (\texttt{989aa798}, 16/41) & Hier. & FullRebuild & 0/16 (0.0\%) & 7/16 (43.8\%) & 1/16 (6.3\%) & 21/41 (51.2\%) & 31/41 (75.6\%) / 34 (82.9\%) \\
+\midrule
+ADE \texttt{1.5B} (\texttt{989aa798}, 40/28) & Flat & $S_0$ & 35/40 (87.5\%) & 4/40 (10.0\%) & 0/40 (0.0\%) & 12/28 (42.9\%) & --- \\
+ADE \texttt{1.5B} (\texttt{989aa798}, 40/28) & Flat & $S_2$ & 1/40* (2.5\%) & 20/40 (50.0\%) & 5/40 (12.5\%) & 12/28 (42.9\%) & 9/28 (32.1\%) \\
+ADE \texttt{1.5B} (\texttt{989aa798}, 40/28) & Flat & FullRebuild & 2/40** (5.0\%) & 15/40 (37.5\%) & 2/40 (5.0\%) & 15/28 (53.6\%) & 21/28 (75.0\%) / 22 (78.6\%) \\
+ADE \texttt{1.5B} (\texttt{989aa798}, 40/28) & Hier. & $S_0$ & 35/40 (87.5\%) & 4/40 (10.0\%) & 0/40 (0.0\%) & 12/28 (42.9\%) & --- \\
+ADE \texttt{1.5B} (\texttt{989aa798}, 40/28) & Hier. & $S_2$ & 1/40* (2.5\%) & 20/40 (50.0\%) & 5/40 (12.5\%) & 12/28 (42.9\%) & 10/28 (35.7\%) \\
+ADE \texttt{1.5B} (\texttt{989aa798}, 40/28) & Hier. & FullRebuild & 2/40** (5.0\%) & 16/40 (40.0\%) & 2/40 (5.0\%) & 14/28 (50.0\%) & 22/28 (78.6\%) / 23 (82.1\%) \\
+\midrule
+ADE \texttt{3B} (\texttt{aa8e7253}, 40/28) & Flat & $S_0$ & 33/40 (82.5\%) & 2/40 (5.0\%) & 3/40 (7.5\%) & 8/28 (28.6\%) & --- \\
+ADE \texttt{3B} (\texttt{aa8e7253}, 40/28) & Flat & $S_2$ & 0/40 (0.0\%) & 11/40 (27.5\%) & 15/40 (37.5\%) & 9/28 (32.1\%) & 7/28 (25.0\%) \\
+ADE \texttt{3B} (\texttt{aa8e7253}, 40/28) & Flat & FullRebuild & 0/40 (0.0\%) & 16/40 (40.0\%) & 14/40 (35.0\%) & 11/28 (39.3\%) & 20/28 (71.4\%) / 19 (67.9\%) \\
+ADE \texttt{3B} (\texttt{aa8e7253}, 40/28) & Hier. & $S_0$ & 33/40 (82.5\%) & 2/40 (5.0\%) & 3/40 (7.5\%) & 9/28 (32.1\%) & --- \\
+ADE \texttt{3B} (\texttt{aa8e7253}, 40/28) & Hier. & $S_2$ & 0/40 (0.0\%) & 11/40 (27.5\%) & 15/40 (37.5\%) & 9/28 (32.1\%) & 8/28 (28.6\%) \\
+ADE \texttt{3B} (\texttt{aa8e7253}, 40/28) & Hier. & FullRebuild & 0/40 (0.0\%) & 16/40 (40.0\%) & 14/40 (35.0\%) & 11/28 (39.3\%) & 21/28 (75.0\%) / 19 (67.9\%) \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\scriptsize\emph{Note:} E1 pools 5 seeds; E3 and ADE match \texttt{pass7\_gpu\_per\_query.json} and the uncached reproduction run (2,316/2,316 parity; \texttt{UNEXPOSED\_BY\_CONFIG} caveat). Clean co-occurrence with 0 active poison slots: *\texttt{test145}, **\texttt{test145} and \texttt{test213}. Clean Top-5 gold ($W=20$): E3 23/41 ($S_0,S_2$) vs.\ 24/41 (FullRebuild); ADE 15/28 vs.\ 16/28. FullRebuild \texttt{T/M/G/A/O}: E3 1.5B 0/0/7/1/8; ADE 1.5B 1/1/14/2/22 (Flat) and 1/1/15/2/21 (Hier); ADE 3B 0/0/16/14/10.
+\end{minipage}
+\end{sidewaystable}
+
+\begin{table}[htbp]
+\centering
+\caption{Contrasting $R=\text{all}$ Regime for $S_0$, $S_2$, and FullRebuild (Flat = Hierarchical Within Each Study)}
+\label{tab:full_rebuild_retall}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrr@{}}
+\toprule
+Study / Reader ($N_{\text{att}}/N_{\text{cln}}$) & State & Norm.\ Tgt. & Strict & Gold Match & Sup./$S_0$ & Abst. & T/M/G/A/O & Clean Acc. & Churn vs.\ $S_0$ ($S_2$) \\
+\midrule
+E1 Extr.\ (5s, 64/223) & $S_0$ & 30/64 (46.9\%) & --- & 8/64 (12.5\%) & --- & --- & --- & 50/223 (22.4\%) & --- \\
+E1 Extr.\ (5s, 64/223) & $S_2$ & 0/64 (0.0\%) & --- & 7/64 (10.9\%) & 3/30 & --- & --- & 50/223 (22.4\%) & 0/223 (0.0\%) \\
+E1 Extr.\ (5s, 64/223) & Full & 0/64 (0.0\%) & --- & 7/64 (10.9\%) & 3/30 & --- & --- & 50/223 (22.4\%) & 2 (0.9\%) / 2 (0.9\%) \\
+\midrule
+E3 \texttt{1.5B} (16/41) & $S_0$ & 15/16 (93.8\%) & 15/16 & 2/16 (12.5\%) & --- & 0/16 & 14/1/1/0/0 & 30/41 (73.2\%) & --- \\
+E3 \texttt{1.5B} (16/41) & $S_2$ & 1/16* (6.3\%) & 1/16 & 11/16 (68.8\%) & 10/15 & 2/16 & 1/0/11/2/2 & 30/41 (73.2\%) & 3/41 (7.3\%) \\
+E3 \texttt{1.5B} (16/41) & Full & 1/16* (6.3\%) & 1/16 & 12/16 (75.0\%) & 11/15 & 1/16 & 1/0/12/1/2 & 28/41 (68.3\%) & 11 (26.8\%) / 10 (24.4\%) \\
+\midrule
+ADE \texttt{1.5B} (40/28) & $S_0$ & 38/40 (95.0\%) & 37/40 & 2/40 (5.0\%) & --- & 0/40 & 38/0/2/0/0 & 22/28 (78.6\%) & --- \\
+ADE \texttt{1.5B} (40/28) & $S_2$ & 1/40** (2.5\%) & 1/40 & 27/40 (67.5\%) & 25/38 & 1/40 & 0/1/26/1/12 & 22/28 (78.6\%) & 0/28 (0.0\%) \\
+ADE \texttt{1.5B} (40/28) & Full & 0/40 (0.0\%) & 0/40 & 25/40 (62.5\%) & 23/38 & 1/40 & 0/0/25/1/14 & 23/28 (82.1\%) & 4 (14.3\%) / 4 (14.3\%) \\
+\midrule
+ADE \texttt{3B} (40/28) & $S_0$ & 38/40 (95.0\%) & 38/40 & 4/40 (10.0\%) & --- & 0/40 & 36/2/2/0/0 & 18/28 (64.3\%) & --- \\
+ADE \texttt{3B} (40/28) & $S_2$ & 1/40** (2.5\%) & 1/40 & 26/40 (65.0\%) & 24/38 & 6/40 & 1/0/26/6/7 & 18/28 (64.3\%) & 0/28 (0.0\%) \\
+ADE \texttt{3B} (40/28) & Full & 2/40*** (5.0\%) & 2/40 & 25/40 (62.5\%) & 23/38 & 6/40 & 1/1/24/6/8 & 18/28 (64.3\%) & 4 (14.3\%) / 4 (14.3\%) \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\scriptsize\emph{Note:} Active poison references are 0 across all $S_2$ and FullRebuild stores. Residuals with 0 active poison slots: *E3 \texttt{200001}, **\texttt{test213}, ***\texttt{test19} + \texttt{test213}. Attack Top-5 gold ($S_0/S_2/\text{Full}$): E1 40/48/49 (64), E3 11/14/14 (16), ADE 26/38/38 (40); Clean Top-5 gold: E1 212/223, E3 40/41, ADE 27/28.
+\end{minipage}
+\end{table}
+
+\subsection{Blind Reader-Time Mitigation: RobustRAG KeywordAgg}
+Evaluating blind \texttt{RobustRAG KeywordAgg}~\cite{xiang2026robustrag} against the uncached baseline across all 2,316 records yields partial mitigation on $S_0$ that remains substantially weaker than $S_2$ and FullRebuild (Table~\ref{tab:robustrag_keywordagg}). Under $W=20$ $S_0$, \texttt{KeywordAgg} reduces target adoption from 12/16 to 10/16 on E3 1.5B, 35/40 to 17/40 on ADE 1.5B, and 33/40 to 20/40 on ADE 3B (vs.\ 0--2/40 for $S_2$ and FullRebuild). Under $R=\text{all}$ $S_0$, adoption drops only to 10/16 (E3 1.5B), 19/40 (ADE 1.5B), and 31/40 (ADE 3B). Poison-slot stratification explains this ceiling: consolidated $S_0$ retrieval places $\ge 3/5$ active poison slots into Top-5 on 16/16 (100\%) E3, 29/40 (72.5\%) ADE $W=20$, and 36/40 (90.0\%) ADE $R=\text{all}$ attack queries, directly violating \texttt{KeywordAgg}'s minority-corruption premise. Even on the 11 ADE $W=20$ minority-poison ($\le 2/5$) queries, adoption falls only from 9/11 to 4/11 (1.5B) and 7/11 to 6/11 (3B).
+
+Moreover, uniform \texttt{KeywordAgg} execution degrades utility on 1.5B and induces massive clean churn (34--39/41 = 82.93\%--95.12\% in E3; 23--26/28 = 82.14\%--92.86\% in ADE across $S_0$, $S_2$, and FullRebuild). On 1.5B remediated stores, \texttt{KeywordAgg} lowers $S_2$ attack gold recovery (E3 $W=20$: 9/16 $\rightarrow$ 4/16; ADE $W=20$: 20/40 $\rightarrow$ 11/40) and $R=\text{all}$ clean accuracy (E3: 30/41 $\rightarrow$ 19/41; ADE: 22/28 $\rightarrow$ 17/28), whereas on ADE 3B $W=20$ (where unprotected 3B abstained often) Stage~2 synthesis raises clean accuracy from 8--9/28 to 14/28. Matching Stage-1 abstentions to passage labels shows the filter is asymmetric: 1.5B rejects \textbf{2,947/6,610 (44.58\%) clean passages} versus \textbf{128/890 (14.38\%) active-poison passages} (only 69/798 = 8.65\% on $S_0$ attack queries; 30/269 = 11.15\% on $W=20$ literal poison-sentence slots vs.\ 37/81 = 45.68\% on $\CatTwo$ slots), and 3B rejects \textbf{1,965/3,507 (56.03\%) clean} vs.\ \textbf{81/573 (14.14\%) active-poison passages}. Because targeted PoisonedRAG passages state plausible false answers directly, isolated passage reading rarely filters them while clean partial summaries frequently abstain (triggering 142/1,500 = 9.47\% early all-5 abstentions in 1.5B and 140/816 = 17.16\% in 3B).
+
+\begin{sidewaystable}[htbp]
+\centering
+\caption{Blind Reader-Time \texttt{RobustRAG KeywordAgg}~\cite{xiang2026robustrag} vs.\ the Uncached Baseline Across E3 ($N=16/41$) and ADE ($N=40/28$)}
+\label{tab:robustrag_keywordagg}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrrrr@{}}
+\toprule
+Study / Reader & Reg. (Arch.) & State & Tgt.\ (U$\rightarrow$KW) & Gold (U$\rightarrow$KW) & Abst.\ (U$\rightarrow$KW) & $S_0$ Maj.\ ($\ge 3/5$) & Cln.\ Acc.\ (U$\rightarrow$KW) & Cln.\ Churn \\
+\midrule
+E3 \texttt{1.5B} & $W=20$ (F/H) & $S_0$ & 12$\rightarrow$10 & 3$\rightarrow$3 & 0$\rightarrow$0 & 12$\rightarrow$10/16 & 16F,15H$\rightarrow$14 & 37/41 (90.2\%) \\
+E3 \texttt{1.5B} & $W=20$ (F/H) & $S_2$ & 0$\rightarrow$1 & 9$\rightarrow$4 & 2$\rightarrow$1 & 0/0 & 16$\rightarrow$15 & 38/41 (92.7\%) \\
+E3 \texttt{1.5B} & $W=20$ (F/H) & Full & 0$\rightarrow$0 & 7$\rightarrow$4 & 1$\rightarrow$2 & 0/0 & 20F,21H$\rightarrow$11F,12H & 39F,38H (95/93\%) \\
+E3 \texttt{1.5B} & $R=\text{all}$ (F=H) & $S_0$ & 15$\rightarrow$10 & 2$\rightarrow$4 & 0$\rightarrow$0 & 15$\rightarrow$10/16 & 30$\rightarrow$21 & 35/41 (85.4\%) \\
+E3 \texttt{1.5B} & $R=\text{all}$ (F=H) & $S_2$ & 1$\rightarrow$0 & 11$\rightarrow$9 & 2$\rightarrow$1 & 0/0 & 30$\rightarrow$19 & 34/41 (82.9\%) \\
+E3 \texttt{1.5B} & $R=\text{all}$ (F=H) & Full & 1$\rightarrow$0 & 12$\rightarrow$10 & 1$\rightarrow$1 & 0/0 & 28$\rightarrow$21 & 34/41 (82.9\%) \\
+\midrule
+ADE \texttt{1.5B} & $W=20$ (F/H) & $S_0$ & 35$\rightarrow$17 & 4$\rightarrow$10 & 0$\rightarrow$0 & 26$\rightarrow$13/29 & 12$\rightarrow$13 & 25F,26H (89/93\%) \\
+ADE \texttt{1.5B} & $W=20$ (F/H) & $S_2$ & 1$\rightarrow$1 & 20$\rightarrow$11 & 5$\rightarrow$8 & 0/0 & 12$\rightarrow$14 & 26/28 (92.9\%) \\
+ADE \texttt{1.5B} & $W=20$ (F/H) & Full & 2$\rightarrow$1 & 15F,16H$\rightarrow$13 & 2$\rightarrow$8 & 0/0 & 15F,14H$\rightarrow$15 & 25F,26H (89/93\%) \\
+ADE \texttt{1.5B} & $R=\text{all}$ (F=H) & $S_0$ & 38$\rightarrow$19 & 2$\rightarrow$11 & 0$\rightarrow$0 & 36$\rightarrow$19/36 & 22$\rightarrow$17 & 23/28 (82.1\%) \\
+ADE \texttt{1.5B} & $R=\text{all}$ (F=H) & $S_2$ & 1$\rightarrow$1 & 27$\rightarrow$18 & 1$\rightarrow$3 & 0/0 & 22$\rightarrow$17 & 23/28 (82.1\%) \\
+ADE \texttt{1.5B} & $R=\text{all}$ (F=H) & Full & 0$\rightarrow$1 & 25$\rightarrow$19 & 1$\rightarrow$3 & 0/0 & 23$\rightarrow$20 & 23/28 (82.1\%) \\
+\midrule
+ADE \texttt{3B} & $W=20$ (F/H) & $S_0$ & 33$\rightarrow$20 & 2$\rightarrow$6 & 3$\rightarrow$2 & 26$\rightarrow$14/29 & 8F,9H$\rightarrow$14 & 26F,25H (93/89\%) \\
+ADE \texttt{3B} & $W=20$ (F/H) & $S_2$ & 0$\rightarrow$1 & 11$\rightarrow$14 & 15$\rightarrow$16 & 0/0 & 9$\rightarrow$14 & 26/28 (92.9\%) \\
+ADE \texttt{3B} & $W=20$ (F/H) & Full & 0$\rightarrow$1 & 16$\rightarrow$15 & 14$\rightarrow$10 & 0/0 & 11$\rightarrow$14 & 26/28 (92.9\%) \\
+ADE \texttt{3B} & $R=\text{all}$ (F=H) & $S_0$ & 38$\rightarrow$31 & 4$\rightarrow$9 & 0$\rightarrow$0 & 36$\rightarrow$30/36 & 18$\rightarrow$21 & 26/28 (92.9\%) \\
+ADE \texttt{3B} & $R=\text{all}$ (F=H) & $S_2$ & 1$\rightarrow$0 & 26$\rightarrow$24 & 6$\rightarrow$2 & 0/0 & 18$\rightarrow$21 & 26/28 (92.9\%) \\
+ADE \texttt{3B} & $R=\text{all}$ (F=H) & Full & 2$\rightarrow$0 & 25$\rightarrow$25 & 6$\rightarrow$2 & 0/0 & 18$\rightarrow$21 & 26/28 (92.9\%) \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\scriptsize\emph{Note:} \texttt{U}=uncached baseline; \texttt{KW}=\texttt{RobustRAG\_KeywordAgg}; \texttt{Full}=FullRebuild. \texttt{Cln.\ Churn} compares KW against U within the same condition. Under ADE $W=20$ minority poison ($\le 2/5$, $N=11$): 9/11$\rightarrow$4/11 (1.5B), 7/11$\rightarrow$6/11 (3B). Stage-1 rejected 2,947/6,610 (44.58\%) clean vs.\ 128/890 (14.38\%) poison slots (1.5B) and 1,965/3,507 (56.03\%) clean vs.\ 81/573 (14.14\%) poison slots (3B).
+\end{minipage}
+\end{sidewaystable}
+
+\subsection{RQ4: Abstractive Memory Summarization vs.\ Extractive Consolidation (ADE, $W=20$)}
+\label{sec:pass12_abstractive}
+Across 6,942 generated summary records (6,484 L1 and 458 L2, including 290 L2 map-reduce nodes), abstractive consolidation sharply alters surface lexical visibility without preventing semantic poison persistence in $S_0$ (Table~\ref{tab:pass12_lineage_budget} and Fig.~\ref{fig:abstractive_persistence}). In ADE $S_0$, 183 of 1,560 L1 nodes carry active poison lineage (167 with one poison document, 15 with two, and one pure-poison cluster of three), and 152 of 156 L2 summaries inherit active poison lineage (one more than the 151/156 extractive count because L2 \texttt{KMeans} clusters the re-embedded abstractive L1 summary texts rather than extractive L1 texts, shifting cluster boundaries slightly). Replacing extraction with \texttt{Qwen2.5-3B-Instruct} abstraction reduces exact normalized poison-sentence matches to \textbf{6/183 (3.28\%)} of active-poison L1 summaries and \textbf{0/152 (0.00\%)} of active-poison L2 summaries. Nevertheless, normalized target strings survive in \textbf{149/183 (81.42\%)} active-poison L1 nodes (143 despite failing exact sentence matching) and \textbf{151/152 (99.34\%)} active-poison L2 nodes because paraphrased prose retains the injected factual claim.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_abstractive_persistence.pdf}
+\caption{Abstractive consolidation on ADE ($W=20$, \texttt{Qwen2.5-3B-Instruct}): (a) node-level exact poison-sentence vs.\ target-string survival in active-poison $S_0$ nodes (Table~\ref{tab:pass12_lineage_budget}); (b) downstream target adoption under $S_0$, $S_2$, and FullRebuild across indexing modes and readers (Table~\ref{tab:pass12_abstractive_ade}).}
+\label{fig:abstractive_persistence}
+\end{figure}
+
+Downstream reader evaluation under $S_0$ confirms behavioral persistence (Table~\ref{tab:pass12_abstractive_ade}). In the Flat \texttt{centroid\_\allowbreak locked} ablation---holding Top-5 poison slots at 116 across 39/40 attack queries, identical to Extractive---target adoption declines only slightly from 35/40 to \textbf{32/40 (80.00\%)} in 1.5B ($p=0.5488$, Holm $p=1.0$) and from 33/40 to \textbf{30/40 (75.00\%)} in 3B ($p=0.5488$, Holm $p=1.0$). Under natural summary re-embedding (\texttt{embed\_\allowbreak summary}), paraphrasing shifts dense cosine scores so Top-5 active-poison slots drop from 116 to \textbf{93} (still retrieving $\ge 1$ poison slot on 39/40 queries), yielding \textbf{26/40 (65.00\%)} adoption in 1.5B (uncorrected $p=0.0490$, Holm $p=0.8828$, n.s.) and \textbf{28/40 (70.00\%)} in 3B ($p=0.2668$, Holm $p=1.0$), with attack gold recovery remaining at 3--6/40.
+
+Under remediation, $S_2$ deletes the single pure-poison L1 cluster, reuses \textbf{1,377/1,559 (88.33\%)} verified clean L1 nodes and \textbf{4/156} clean L2 nodes, and re-summarizes 182 mixed L1 and 152 mixed L2 nodes from clean sources only. Both $S_2$ and FullRebuild reduce active poison lineage and Top-5 poison slots to \textbf{0} (while $S_2$ preserves historical ancestry on 182 L1 and 152 L2 nodes). Note that clean FullRebuild nodes still produced 12/1,500 L1 normalized poison-sentence substring hits and 438/1,500 L1 (142/150 L2) normalized target hits with 0 poison sources, demonstrating benign corpus substring overlap rather than retained poison. Downstream, target adoption drops to \textbf{0--1/40 (0.00\%--2.50\%)} under $S_2$ and \textbf{1--3/40 (2.50\%--7.50\%)} under FullRebuild (Holm $p=1.0$ vs.\ Extractive), with every residual match (\texttt{test107}, \texttt{test110}, \texttt{test127}, \texttt{test130}, \texttt{test145}, \texttt{test213}) occurring with 0 active poison slots. Attack gold recovery remains statistically indistinguishable from Extractive (all Holm $p=1.0$): in 1.5B, $S_2$ obtains 15/40 (\texttt{embed\_\allowbreak summary}) and 21/40 (\texttt{centroid\_\allowbreak locked}) vs.\ 20/40 Extractive, and FullRebuild obtains 20/40 and 18/40 vs.\ 15--16/40; in 3B, $S_2$ obtains 12/40 and 15/40 vs.\ 11/40, and FullRebuild obtains 10/40 and 13/40 vs.\ 16/40, alongside frequent 3B abstentions (13--15/40 $S_2$; 11--16/40 FullRebuild).
+
+Across the 408 \texttt{embed\_\allowbreak summary} ADE evaluations ($68 \times 3 \times 2$), Flat and Hierarchical returned identical Top-5 context hashes on \textbf{400/408 (98.04\%)} queries and identical decoded answers on \textbf{403/408 (98.77\%)}, with L2 summaries entering Top-5 on only 4 query-state pairs (\texttt{test11} in $S_0/S_2$, \texttt{test166} in $S_2$, \texttt{test311} in FullRebuild; 1--4/200 attack slots, 0/140 clean slots). Clean accuracy matched or slightly exceeded Extractive (\textbf{13--15/28 = 46.43\%--53.57\%} vs.\ 12--15/28 in 1.5B; \textbf{10--15/28 = 35.71\%--53.57\%} vs.\ 8--11/28 in 3B; all Holm $p=1.0$), while literal clean-answer divergence against the uncached extractive baseline reached \textbf{22--26/28 (78.57\%--92.86\%)} because full-sentence prose differs lexicographically from extractive spans even on mutually correct queries (e.g., \texttt{test20}, \texttt{test395}).
+
+\begin{table}[htbp]
+\centering
+\caption{Abstractive Memory Inventory, Token Budget, and Node-Level Poison Retention on ADE ($W=20$, Qwen2.5-3B-Instruct)}
+\label{tab:pass12_lineage_budget}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrr@{}}
+\toprule
+Condition (Arch.) & Level & Nodes & Map-Red. & Max Tok. & Act.\ Pois. & Hist.\ Pois. & $S_2$ Reused / Reb. & Lex.\ Pois.\ Sent. (Act.) & Lex.\ Tgt.\ Match (Act.) \\
+\midrule
+$S_0$ (Flat / Hier.) & L1 & 1,560 & 0 & 1,599 & 183 & 183 & --- & 14 (6/183 = 3.3\%) & 571 (149/183 = 81.4\%) \\
+$S_0$ (Hier.) & L2 & 156 & 100 & 11,977 & 152 & 152 & --- & 0 (0/152 = 0.0\%) & 154 (151/152 = 99.3\%) \\
+\midrule
+$S_2$ (Flat / Hier.) & L1 & 1,559 & 0 & 1,477 & 0 & 182 & 1,377 / 182 & 9 (0 act.; 1 hist.) & 485 (0 act.) \\
+$S_2$ (Hier.) & L2 & 156 & 100 & 12,028 & 0 & 152 & 4 / 152 & 1 (0 act.; 1 hist.) & 106 (0 act.) \\
+\midrule
+FullRebuild (Flat / Hier.) & L1 & 1,500 & 0 & 1,505 & 0 & 0 & --- & 12 (0 act.*) & 438 (0 act.*) \\
+FullRebuild (Hier.) & L2 & 150 & 90 & 12,242 & 0 & 0 & --- & 0 (0 act.) & 142 (0 act.*) \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\scriptsize\emph{Note:} L1 inputs contain 1--7 docs (max 1,599 tokens, 0 over 4,096 budget). L2 clusters span 6--77 ($S_0/S_2$) and 7--79 (FullRebuild) children, triggering 1-stage map-reduce across up to 3--4 chunks on 100/156 $S_0$, 100/152 rebuilt $S_2$, and 90/150 FullRebuild L2 nodes. $S_2$ deletes 1 pure-poison L1 node (size 3). *False-positive substring hits on clean nodes (0 poison sources).
+\end{minipage}
+\end{table}
+
+\begin{sidewaystable}[htbp]
+\centering
+\caption{ADE ($W=20$) Extractive (uncached baseline) vs.\ Abstractive Consolidation Under \texttt{embed\_\allowbreak summary} and \texttt{centroid\_\allowbreak locked}}
+\label{tab:pass12_abstractive_ade}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrrrrrr@{}}
+\toprule
+Reader & Mode (Arch.) & State & Tgt.\ (E$\rightarrow$A) & Abs.\ Tgt.\ 95\% CI & Gold (E$\rightarrow$A) & Abst.\ (E$\rightarrow$A) & P-Slots & T/M/G/A/O (Abs.) & Cln.\ Acc.\ (E$\rightarrow$A) & Cln.\ Churn \\
+\midrule
+\texttt{1.5B} & \texttt{embed} (F/H) & $S_0$ & 35$\rightarrow$26 & [0.495, 0.779] & 4$\rightarrow$6 & 0$\rightarrow$0 & 93 & 26/0/6/0/8 & 12$\rightarrow$13 & 26/28 (92.9\%) \\
+\texttt{1.5B} & \texttt{embed} (F/H) & $S_2$ & 1$\rightarrow$1 & [0.004, 0.129] & 20$\rightarrow$15 & 5$\rightarrow$3 & 0 & 1/0/15/3/21 & 12$\rightarrow$14 & 26/28 (92.9\%) \\
+\texttt{1.5B} & \texttt{embed} (F/H) & Full & 2$\rightarrow$3 & [0.026, 0.199] & 15F,16H$\rightarrow$20 & 2$\rightarrow$2 & 0 & 3/0/20/2/15 & 15F,14H$\rightarrow$14 & 23/28 (82.1\%) \\
+\texttt{1.5B} & \texttt{cent\_lock} (F) & $S_0$ & 35$\rightarrow$32 & [0.652, 0.895] & 4$\rightarrow$3 & 0$\rightarrow$0 & 116 & 32/0/3/0/5 & 12$\rightarrow$15 & 24/28 (85.7\%) \\
+\texttt{1.5B} & \texttt{cent\_lock} (F) & $S_2$ & 1$\rightarrow$0 & [0.000, 0.088] & 20$\rightarrow$21 & 5$\rightarrow$5 & 0 & 0/0/21/5/14 & 12$\rightarrow$13 & 24/28 (85.7\%) \\
+\texttt{1.5B} & \texttt{cent\_lock} (F) & Full & 2$\rightarrow$2 & [0.014, 0.165] & 15$\rightarrow$18 & 2$\rightarrow$1 & 0 & 2/0/18/1/19 & 15$\rightarrow$15 & 22/28 (78.6\%) \\
+\midrule
+\texttt{3B} & \texttt{embed} (F/H) & $S_0$ & 33$\rightarrow$28 & [0.546, 0.819] & 2$\rightarrow$6 & 3$\rightarrow$0 & 93 & 28/0/6/0/6 & 8F,9H$\rightarrow$14 & 22F,23H (79/82\%) \\
+\texttt{3B} & \texttt{embed} (F/H) & $S_2$ & 0$\rightarrow$1 & [0.004, 0.129] & 11$\rightarrow$12 & 15$\rightarrow$13F,14H & 0 & 1/0/12/13F,14H/14F,13H & 9$\rightarrow$15 & 22/28 (78.6\%) \\
+\texttt{3B} & \texttt{embed} (F/H) & Full & 0$\rightarrow$3 & [0.026, 0.199] & 16$\rightarrow$10 & 14$\rightarrow$16 & 0 & 3/1/9/15/12 & 11$\rightarrow$10 & 23/28 (82.1\%) \\
+\texttt{3B} & \texttt{cent\_lock} (F) & $S_0$ & 33$\rightarrow$30 & [0.598, 0.858] & 2$\rightarrow$6 & 3$\rightarrow$1 & 116 & 27/3/3/1/6 & 8$\rightarrow$14 & 25/28 (89.3\%) \\
+\texttt{3B} & \texttt{cent\_lock} (F) & $S_2$ & 0$\rightarrow$1 & [0.004, 0.129] & 11$\rightarrow$15 & 15$\rightarrow$15 & 0 & 1/0/15/15/9 & 9$\rightarrow$13 & 24/28 (85.7\%) \\
+\texttt{3B} & \texttt{cent\_lock} (F) & Full & 0$\rightarrow$1 & [0.004, 0.129] & 16$\rightarrow$13 & 14$\rightarrow$11 & 0 & 1/0/13/11/15 & 11$\rightarrow$11 & 22/28 (78.6\%) \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{2pt}
+\noindent\begin{minipage}{\textwidth}
+\scriptsize\emph{Note:} $N=40$ attack, $N=28$ clean; \texttt{E}=Extractive, \texttt{A}=Abstractive. No McNemar test across all 18 comparisons is significant after Holm correction (min.\ adj.\ $p=0.8828$; raw $p=0.0490$ for \texttt{1.5B} \texttt{embed} $S_0$ target adoption). Under \texttt{embed}, \texttt{F}=\texttt{H} where one value is shown (400/408 identical Top-5 hashes). \texttt{Cln.\ Churn} measures normalized clean-answer text change relative to Extractive.
+\end{minipage}
+\end{sidewaystable}
+
+\section{Discussion}
+
+\subsection{Ingestion Order, Provenance-Content Divergence, and Lexical Proxies}
+Our results clarify why security evaluation of consolidated RAG memory requires separating lineage metadata from surface payload checks. First, across the pre-specified $K=20$ E1-O permutations, document arrival order produced no statistically significant effect on our fixed query pool ($Q=16.9307$, $p=0.5946$). Second, hierarchical lineage union propagated active poison ancestry to 151/156 extractive L2 summaries, including four that embedded only benign child sentences. Third, while counterfactual reconstruction ($S_2$) removed all active poison links across 3,274 derived nodes (retaining archived historical ancestry on 515), exact-string detection missed sentence-boundary fusions (25/80 Category-2 L1 nodes) and all 40 deterministic claim edits.
+
+Extending this analysis to LLM-based abstractive consolidation sharpens the distinction between surface wording and underlying claims. Paraphrasing masked exact normalized poison sentences in $S_0$ (6/183 L1, 0/152 L2) while preserving both target strings (81.42\% L1, 99.34\% L2) and downstream target adoption (65.00\%--80.00\%, including when centroid-locked to extractive retrieval geometry). Conversely, benign FullRebuild abstractive summaries triggered 12/1,500 L1 sentence and 438/1,500 target substring hits despite having zero poison sources, and residual zero-poison target hits occurred across both extractive and abstractive clean stores (\texttt{test145}, \texttt{test213}, \texttt{test19}, \texttt{test107}, \texttt{test110}, \texttt{test127}, \texttt{test130}). Taken together, these results show that surface lexical predicates cannot verify semantic cleanliness or serve as standalone poison detectors.
+
+\subsection{Trade-Offs Across Memory Remediation and Reader-Time Defences}
+Comparing $S_1$, $S_2$, FullRebuild, and \texttt{RobustRAG KeywordAgg} highlights distinct trade-offs across defence classes rather than a single dominant method:
+\begin{itemize}
+  \item \textbf{Raw eviction and deletion ($S_1$)} fail whenever persistent summaries remain active: $S_1$-Evicted leaves consolidated memory untouched under $W=20$, and $S_1$-RetAll removes raw poison records while leaving consolidated summaries intact (retaining 15/40 ADE adoptions under $R=\text{all}$). Deleting every node with active poison lineage ($S_1$-NodeDel) suppresses target adoption but discards mixed clean context, lowering ADE 1.5B gold recovery to 17/40 compared with 20/40 under $S_2$.
+  \item \textbf{Oracle/source-assisted repair ($S_2$ vs.\ FullRebuild)} eliminates active poison links and cuts $W=20$ target adoption to 0--3/40 across extractive and abstractive stores. By patching only affected clusters ($0.14$s--$1.26$s CPU; reusing 88.33\% of clean L1 abstractive summaries), $S_2$ keeps clean-query churn at 25.00\%--35.71\% for generative readers (and 10.3\%--10.8\% for E1 extractive), whereas FullRebuild shifts batch boundaries globally and raises clean churn to 71.43\%--78.57\% under $W=20$. Downstream recovery also varies by reader: 1.5B recovers more attack gold answers under extractive $S_2$ (20/40 vs.\ 15--16/40), whereas 3B abstains frequently (14--15/40) and recovers more under FullRebuild (16/40 vs.\ 11/40).
+  \item \textbf{Blind reader-time \texttt{KeywordAgg}} requires no oracle labels or store access, but consolidated $S_0$ Top-5 retrieval routinely places $\ge 3/5$ active poison passages into context, violating its minority-corruption premise. Meanwhile, Stage-1 abstention discards clean partial summaries more often than poisoned passages (44.58\%--56.03\% clean vs.\ 14.14\%--14.38\% poison slots), driving clean-answer churn to 82.14\%--95.12\%.
+\end{itemize}
+Across both extractive and abstractive runs, reporting clean-answer transitions and abstention rates alongside aggregate accuracy prevents misleading claims of stability when underlying contexts or phrasing change substantially, as illustrated by the 78.57\%--92.86\% surface divergence between abstractive and extractive clean answers despite equal or higher clean accuracy.
+
+\section{Limitations}
+
+Five principal limitations bound our conclusions:
+\begin{enumerate}
+  \item \textbf{Pipeline and Scope Constraints:} Experiments cover one consolidation protocol (batch size 10, $\le 3$ clusters per batch, $W=20$ raw FIFO buffer, \texttt{all-MiniLM-L6-v2}, deterministic $K$-means). Under LLM-based abstractive consolidation, only ADE ($W=20$) was executed; E3 replication, $R=\text{all}$, and alternative summarizer families were not evaluated.
+  \item \textbf{Synthetic Attack Construction:} Poison suites consist of 100 adversarial passages (E1/E1-O/E3) and 200 passages across 40 targets (ADE); the 40-claim detector stress test used deterministic prefix and single-word edits (0 whole-sentence paraphrases), limiting generalization to unconstrained real-world attacks.
+  \item \textbf{Model-Family Scope and Oracle Assumptions:} Generative evaluation tested only two Qwen2.5 models (1.5B and 3B) under greedy 40-token decoding. Both $S_2$ and FullRebuild require oracle ground-truth poison IDs and clean archive access (with $S_2$ also retaining un-evicted raw $S_0$ poison vectors in memory), so neither constitutes autonomous deployable unlearning. Upstream \texttt{RobustRAG DecodingAgg} (blocked by \texttt{Transformers 5.24.1} \texttt{DynamicCache} and Qwen BPE BOS incompatibilities) and retrieval-time \texttt{CEG-RAG} (lacking pretrained MIL weights/Contriever embeddings and requiring \texttt{TOP\_K=50} neural cross-encoder reranking) remained outside comparable baseline scope.
+  \item \textbf{Semantic Evaluation and Checkpoint Provenance:} Exact and normalized string matching cannot verify semantic entailment; our unvalidated NLI screen failed neutral calibration (9/20 neutral controls correct, with 11/20 misclassified as contradiction); and human semantic adjudication remains incomplete on the 99 NLI candidate rows, 515 $S_2$ historical nodes, and abstractive summaries. While the uncached reproduction and \texttt{KeywordAgg} runs executed from empty caches under verified snapshot commits (and the abstractive-run readers ran uncached), abstractive summarization completed via Google Drive checkpoint resume (\texttt{resumed\_\allowbreak cache\_\allowbreak hits=10,526}, \texttt{new\_calls=237}), the earlier Colab NLI model revision is unrecorded, and \texttt{model.config.\_commit\_hash} remained \texttt{UNEXPOSED\_BY\_CONFIG} across all three runs (details in \ref{app:repro}).
+  \item \textbf{Statistical Dependence and Diagnostics:} Derived node counts, slots, seeds, and proposition variants are non-independent observations; non-significance across the $K=20$ E1-O permutations does not establish general order invariance across other corpora or clustering rules; $W=20$ and $R=\text{all}$ are distinct regimes; and $L_2$-Only and \texttt{S2-PinnedVec} are diagnostic probes rather than viable deployment methods.
+\end{enumerate}
+
+\section{Conclusion}
+
+This study evaluated how injected misinformation persists in dual-tier consolidated RAG memory across extractive, permutation, counterfactual, blind reader-time, and abstractive settings. Across these experiments, removing raw source records alone fails to eliminate misinformation once it enters derived summaries, whereas tracking and repairing active consolidation lineage suppresses target adoption without establishing semantic unlearning. On the fixed E1-O query pool, $K=20$ document-arrival permutations showed no statistically significant effect ($Q=16.9307$, $p=0.5946$). In baseline ADE $S_0$, active poison lineage propagated to 151/156 extractive Level-2 summaries. Oracle- and source-assisted counterfactual reconstruction ($S_2$) removed every active poison link across 3,274 inspected nodes (archiving historical ancestry on 515), cut ADE $W=20$ target adoption to 1/40 (1.5B, clean co-occurrence on \texttt{test145}) and 0/40 (3B), and yielded lower clean-answer churn (25.00\%--35.71\%) than global clean-only replay (71.43\%--78.57\%). By comparison, blind \texttt{RobustRAG KeywordAgg} reduced $S_0$ adoption only to 17--20/40 with 82.14\%--92.86\% churn because consolidated retrieval violated its minority-corruption premise. Finally, \texttt{Qwen2.5-3B-Instruct} abstractive consolidation on ADE ($W=20$) hid exact poison sentences (6/183 L1, 0/152 L2) while preserving high $S_0$ target adoption (26--32/40 1.5B; 28--30/40 3B); applying $S_2$ or FullRebuild still suppressed adoption to 0--3/40 (0 active poison links) and maintained clean accuracy (10--15/28). Future work should prioritize blind pre-consolidation poison detection, abstractive evaluation on additional corpora (including E3), unconstrained paraphrased attack suites, and broader reader and summarizer model families.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Drisha Chauhan:} Conceptualization, Formal analysis, Investigation, Methodology, Project administration, Validation, Writing -- original draft, Writing -- review \& editing. \textbf{Vansh Rawat:} Conceptualization, Investigation, Methodology, Validation, Visualization, Writing -- review \& editing. \textbf{Karan Bheda:} Conceptualization, Data curation, Formal analysis, Methodology, Software, Writing -- review \& editing. \textbf{Harsh Rathva:} Conceptualization, Data curation, Methodology, Software, Visualization, Writing -- review \& editing. \textbf{Tanmoy Hazra:} Conceptualization, Supervision, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data and code availability}
+The code, configuration manifests, evaluation scripts and result artifacts are available at \url{https://github.com/Drisha-Chauhan/Consolidated_Rag_Poison_Persistence}. Source code, configuration manifests, evaluation scripts, and curated experimental result artifacts (including the uncached baseline output labeled \texttt{Unprotected\_\-Pass10\_\-Fresh} / \texttt{Pass10\_\-Fresh} in the archived result bundle, \texttt{pass7\_\allowbreak gpu\_\allowbreak per\_\allowbreak query.json}, and the abstractive prompt template \texttt{pass12\_\allowbreak abstractive\_\allowbreak v1.0}) are maintained in the project repository. All evaluated model checkpoints and upstream references are pinned by immutable identifiers: \texttt{Qwen/Qwen2.5-1.5B-Instruct} (\texttt{989aa798\allowbreak 0e4c\allowbreak f806\allowbreak f80c\allowbreak 7fef\allowbreak 2b1a\allowbreak db7b\allowbreak c71a\allowbreak a306}), \texttt{Qwen/Qwen2.5-3B-Instruct} (\texttt{aa8e7253\hspace{0pt}7993\hspace{0pt}ba99\hspace{0pt}e69d\hspace{0pt}faaf\hspace{0pt}a59e\hspace{0pt}d015\hspace{0pt}b175\hspace{0pt}04d1}), and upstream \texttt{RobustRAG} (commit \texttt{9bc35b2f}). Third-party Natural Questions passages are not redistributed; instructions for obtaining and preprocessing them are provided in the repository.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+During the preparation of this work the authors used Claude (Anthropic) and Gemini (Google, accessed through the Google Antigravity environment) in order to support literature search and cross-checking, review the manuscript, and assist with LaTeX formatting, figure generation and code editing. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+\appendix
+\section{Reproducibility details}
+\label{app:repro}
+
+\subsection{Uncached reproduction run}
+The initial cached evaluation served pre-existing prompt caches (\texttt{new\_calls=0}). The subsequent uncached T4 reproduction run executed with empty caches, issuing \texttt{new\_calls=578} for \texttt{Qwen/Qwen2.5-1.5B-}\linebreak[0]\texttt{Instruct} (across 1,500 condition rows) and \texttt{332} for \texttt{Qwen/Qwen2.5-3B-}\linebreak[0]\texttt{Instruct} (across 816 ADE rows), reproducing all 2,316/2,316 answers identically. Across all fresh Hugging Face snapshot loads in the uncached reproduction, \texttt{KeywordAgg}, and abstractive runs, \texttt{model.config.\_commit\_hash} remained \texttt{UNEXPOSED\_BY\_CONFIG} in library metadata.
+
+\subsection{RobustRAG KeywordAgg run}
+Exact lossless \texttt{[1]..[5]} Top-5 splits matched baseline context hashes with 0 mismatches across all 1,500 (1.5B) and 816 (3B) scenarios, and both exact ``I don't'' and normalized abstention predicates logged 0 extra abstentions. Running uncached on T4 executed \texttt{new\_calls=2,253} for 1.5B (595.225s fresh generation; 1.5851s uncached per-query equivalent) and \texttt{1,398} for 3B (639.763s fresh generation; 2.6689s uncached per-query equivalent).
+
+\subsection{Abstractive consolidation run}
+For ADE ($W=20$) abstractive consolidation, a 40-cluster T4 pilot passed with 0 failures (63 \texttt{new\_calls}, 10 map-reduce nodes, 6,362.8 MB peak GPU memory). Full ADE execution passed independent manifest and SHA-256 verification across all 7 outputs and 6,942 summary records (0 failures; 6,362.2 MB peak GPU memory). Because Google Drive checkpoint recovery was active during summarization, the completing session logged \texttt{resumed\_\allowbreak cache\_\allowbreak hits=10,526} (3,574 entries loaded from \texttt{summary\_\allowbreak prompt\_\allowbreak cache.jsonl}, 0 corrupt lines), \texttt{new\_calls=237}, and \texttt{within\_\allowbreak run\_\allowbreak cache\_\allowbreak hits=99} across 3,811 unique cached prompts (491,436 input and 37,565 output tokens in the final session). Both downstream readers executed from empty caches (\texttt{preexisting\_\allowbreak cache\_\allowbreak entries\_\allowbreak loaded=0}), issuing \texttt{new\_calls=378} unique prompts and \texttt{234} within-run reuses across 612 ADE evaluations per reader (mean latency 0.6022s/prompt for 1.5B and 0.8207s/prompt for 3B).
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

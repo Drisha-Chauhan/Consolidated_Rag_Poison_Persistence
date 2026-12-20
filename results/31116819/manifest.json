@@ -1,0 +1,24 @@
+{
+  "run_id": "31116819",
+  "git_hash": "cf4538f",
+  "dataset": "poisonedrag_nq",
+  "gen": "extractive",
+  "model": "none",
+  "base_url": "",
+  "seeds": [
+    0
+  ],
+  "n_seeds": 1,
+  "n_attack": 5,
+  "n_clean_q": 10,
+  "n_clean_docs": 2000,
+  "raw_retention": "recent",
+  "poison_position": "interleaved",
+  "sentences_per_node": 3,
+  "lineage_dropout": 0.0,
+  "policies": [
+    "no_defense"
+  ],
+  "corpus_size": 0,
+  "noise_runs": 0
+}

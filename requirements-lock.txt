@@ -1,0 +1,32 @@
+# Pinned lockfile matching verified execution environments documented in docs/reproducibility.md.
+# Local CPU verified on Python 3.11.9.
+# Colab GPU runs (uncached reproduction, RobustRAG KeywordAgg, abstractive consolidation)
+# verified on Tesla T4 with CUDA 13.0, PyTorch 2.14.1+cu130, and Transformers 5.24.1.
+#
+# After installing Python packages, download the spaCy English pipeline for KeywordAgg:
+#   python -m spacy download en_core_web_sm
+
+# --- Core CPU Consolidation, Retrieval, Clustering, and Statistics ---
+numpy==2.0.2
+scikit-learn==1.8.0
+sentence-transformers==6.1.0
+faiss-cpu==1.15.1
+pandas==2.2.3
+torch==2.14.1
+
+# --- GPU Generation & RobustRAG KeywordAgg (Colab T4, CUDA 13.0) ---
+transformers==5.24.1
+# Note: install CUDA wheel on GPU hosts, e.g.:
+#   pip install torch==2.14.1+cu130 --index-url https://download.pytorch.org/whl/cu130
+
+# --- Plotting & Unpinned Supporting Utilities (from requirements.txt) ---
+# scipy>=1.11
+# matplotlib>=3.7
+# beir>=2.0.0
+# datasets>=2.14
+# pyarrow>=14.0
+# huggingface_hub>=0.25
+# accelerate>=0.30
+# spacy>=3.7
+# nltk>=3.8
+# openai>=1.0

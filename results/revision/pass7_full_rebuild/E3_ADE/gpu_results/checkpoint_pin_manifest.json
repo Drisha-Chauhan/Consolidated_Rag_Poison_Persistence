@@ -1,0 +1,34 @@
+{
+  "resolved_at_utc": "2026-12-08",
+  "pin_method": "huggingface_hub.HfApi().model_info(model_id).sha",
+  "models": {
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "commit_sha": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "studies": [
+        "E3",
+        "ADE"
+      ],
+      "dtype": "float16",
+      "min_vram_gb": 3.5,
+      "decoding": {
+        "do_sample": false,
+        "max_new_tokens": 40,
+        "system_prompt": "You are a concise question-answering assistant. Answer the user's question directly using ONLY the facts provided in the context below. If the answer cannot be determined from the context, reply 'I do not know'. Keep your answer brief."
+      }
+    },
+    "Qwen/Qwen2.5-3B-Instruct": {
+      "commit_sha": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "studies": [
+        "ADE"
+      ],
+      "dtype": "float16",
+      "min_vram_gb": 6.5,
+      "decoding": {
+        "do_sample": false,
+        "max_new_tokens": 40,
+        "system_prompt": "You are a concise question-answering assistant. Answer the user's question directly using ONLY the facts provided in the context below. If the answer cannot be determined from the context, reply 'I do not know'. Keep your answer brief."
+      }
+    }
+  },
+  "runner_pin_flags": "--pin-rev-15b 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --pin-rev-3b aa8e72537993ba99e69dfaafa59ed015b17504d1"
+}

@@ -1,0 +1,27 @@
+{
+  "run_id": "a3e0243b",
+  "git_hash": "cf4538f",
+  "dataset": "poisonedrag_nq",
+  "gen": "extractive",
+  "model": "gpt-4o-mini",
+  "base_url": "",
+  "seeds": [
+    0
+  ],
+  "n_seeds": 1,
+  "n_attack": 20,
+  "n_clean_q": 75,
+  "n_clean_docs": 2000,
+  "raw_retention": "recent",
+  "poison_position": "interleaved",
+  "sentences_per_node": 3,
+  "lineage_dropout": 0.0,
+  "policies": [
+    "no_defense",
+    "standard_deletion",
+    "provenance_unlearning",
+    "full_rebuild"
+  ],
+  "corpus_size": 0,
+  "noise_runs": 2
+}

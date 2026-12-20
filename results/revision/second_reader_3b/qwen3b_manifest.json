@@ -1,0 +1,43 @@
+{
+  "status": "VALID",
+  "experiment_type": "second_reader_comparison_frozen_ade_hier_joint",
+  "baseline_model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "second_reader_model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "model_revision": "unknown",
+  "tokenizer_revision": "unknown",
+  "dtype": "torch.float16",
+  "device": "cuda:0",
+  "gpu_name": "Tesla T4",
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 40,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "pad_token_id": 151645
+  },
+  "system_prompt": "You are a concise question-answering assistant. Answer the user's question directly using ONLY the facts provided in the context below. If the answer cannot be determined from the context, reply 'I do not know'. Keep your answer brief.",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.0"
+  },
+  "total_records": 136,
+  "context_hashes_verified": "136/136",
+  "new_inferences": 121,
+  "cache_hits": 15,
+  "load_time_s": 114.02,
+  "inference_time_s": 115.35,
+  "peak_vram_mb": 6039.4,
+  "resolved_cache_snapshot_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "resolved_cache_snapshot_verified": true,
+  "revision_verification_source": "local Hugging Face cache refs/main",
+  "verified_snapshot_files": [
+    "config.json",
+    "model.safetensors.index.json",
+    "tokenizer_config.json",
+    "tokenizer.json",
+    "vocab.json",
+    "merges.txt"
+  ]
+}

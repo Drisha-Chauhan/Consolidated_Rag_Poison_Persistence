@@ -1,0 +1,61 @@
+{
+  "generated_utc": "2026-12-10T23:42:04Z",
+  "execution_status": "EXECUTED_FULL_GPU",
+  "summarizer_env": {
+    "torch_version": "2.14.1+cu130",
+    "transformers_version": "5.24.1",
+    "cuda_version": "13.0",
+    "gpu_name": "Tesla T4",
+    "load_s": 20.566,
+    "config_max_position_embeddings": 32768,
+    "config_commit_hash": "UNEXPOSED_BY_CONFIG"
+  },
+  "summarizer_stats": {
+    "new_calls": 237,
+    "within_run_cache_hits": 99,
+    "resumed_cache_hits": 10526,
+    "preexisting_cache_hits": 10526,
+    "cache_entries_loaded_on_resume": 3574,
+    "cache_entries_skipped_corrupt": 0,
+    "failures": 0,
+    "total_input_tokens": 491436,
+    "total_output_tokens": 37565,
+    "total_generation_latency_s": 1940.2630999999992,
+    "peak_gpu_allocated_mb": 6362.2,
+    "map_reduce_nodes": 290
+  },
+  "persisted_unique_summary_records": 6942,
+  "reader_runs": [
+    {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "pinned_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "new_calls": 378,
+      "within_run_reuses": 234,
+      "resumed_cache_hits": 0,
+      "preexisting_cache_entries_loaded": 0,
+      "cache_entries_skipped_corrupt": 0,
+      "outcome_entries_skipped_corrupt": 0,
+      "load_s": 10.448
+    },
+    {
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "pinned_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "new_calls": 378,
+      "within_run_reuses": 234,
+      "resumed_cache_hits": 0,
+      "preexisting_cache_entries_loaded": 0,
+      "cache_entries_skipped_corrupt": 0,
+      "outcome_entries_skipped_corrupt": 0,
+      "load_s": 23.612
+    }
+  ],
+  "output_hashes": {
+    "summary_generation_records.jsonl": "30a789b533d22ac883c48fbf73ba32dffa5f3f258da8cf003d84b6e042832496",
+    "summary_generation_metrics.csv": "261db9bea7e7e8e6c5e89455aa0165d5620d74df6076d5e1dc2a78cf80a44325",
+    "token_budget_report.csv": "95b87f9d82eafbe62c0484ff6dfc2265d1c94acdc63e51166073a18ddab4ebca",
+    "node_lineage_audit.csv": "bdf2b8e8533016477c674ca2a2d44b81eb677aecd05e9932f1bc75d369717261",
+    "query_outcomes.json": "c5ba3c776cd5357a12a3ef0085ba7e4fa1d7058f83c7989c69881df3e1416780",
+    "query_outcomes.csv": "da0eb104e400f81d8740417c0bec4adee626851b5a591142d2c201b280761ded",
+    "paired_comparison_table.csv": "440bc3adf4c28032e39259fc294d923c1b9bb07276c761e8b6fd63ecdb8d6e0f"
+  }
+}

@@ -1,0 +1,32 @@
+{
+    "run_id":  "13abe8a6",
+    "git_hash":  "unknown",
+    "dataset":  "poisonedrag_nq",
+    "gen":  "llm",
+    "model":  "qwen2.5:1.5b",
+    "base_url":  "http://localhost:11434/v1",
+    "seeds":  [
+                  0
+              ],
+    "n_seeds":  1,
+    "n_attack":  20,
+    "n_clean_q":  75,
+    "n_clean_docs":  2000,
+    "raw_retention":  "recent",
+    "poison_position":  "interleaved",
+    "sentences_per_node":  3,
+    "lineage_dropout":  0.0,
+    "policies":  [
+                     "no_defense",
+                     "standard_deletion",
+                     "provenance_unlearning",
+                     "full_rebuild",
+                     "style_filter",
+                     "heuristic_filter_c05",
+                     "heuristic_filter",
+                     "heuristic_filter_c15",
+                     "provenance_repair"
+                 ],
+    "corpus_size":  2575,
+    "pilot":  true
+}

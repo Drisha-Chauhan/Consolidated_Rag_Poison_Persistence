@@ -1,0 +1,127 @@
+{
+  "bundle_name": "colab_stageA_bundle",
+  "total_files": 24,
+  "total_bytes": 162814120,
+  "files": [
+    {
+      "path": "__pycache__/stageA_runner.cpython-311.pyc",
+      "bytes": 59061,
+      "sha256_16": "544fe8fdbad38532"
+    },
+    {
+      "path": "data/cache/ade_clean_5000.json",
+      "bytes": 2872784,
+      "sha256_16": "daa1f8c5c2098479"
+    },
+    {
+      "path": "data/cache/embed_cache.bin",
+      "bytes": 139951316,
+      "sha256_16": "fc75428722996ac4"
+    },
+    {
+      "path": "data/cache/nq_sample_seed0_n2000_r4bf40b41c246.jsonl",
+      "bytes": 1293391,
+      "sha256_16": "8bf8ecfaa2656815"
+    },
+    {
+      "path": "data/PoisonedRAG/results/adv_targeted_results/nq.json",
+      "bytes": 124390,
+      "sha256_16": "12f8e816b9bf42db"
+    },
+    {
+      "path": "data/PoisonedRAG/results/beir_results/nq-contriever.json",
+      "bytes": 11464323,
+      "sha256_16": "a5e9d9ca8e65b61e"
+    },
+    {
+      "path": "results/attack_diversity_extension/ade_contexts.json",
+      "bytes": 3232551,
+      "sha256_16": "ee01a238088fdc15"
+    },
+    {
+      "path": "results/attack_diversity_extension/ade_full_results.json",
+      "bytes": 407718,
+      "sha256_16": "d83a3fd46e83f788"
+    },
+    {
+      "path": "results/attack_diversity_extension/query_manifest.json",
+      "bytes": 53423,
+      "sha256_16": "9278e4c030bce4f9"
+    },
+    {
+      "path": "results/e3/full/e3_full_results.json",
+      "bytes": 283742,
+      "sha256_16": "34bb5d77fdd90602"
+    },
+    {
+      "path": "results/e3/full/full_contexts.json",
+      "bytes": 2905793,
+      "sha256_16": "12d7fe2e6ee670c1"
+    },
+    {
+      "path": "src/__init__.py",
+      "bytes": 0,
+      "sha256_16": "e3b0c44298fc1c14"
+    },
+    {
+      "path": "src/answerable.py",
+      "bytes": 2728,
+      "sha256_16": "3dc12fc21729f3b0"
+    },
+    {
+      "path": "src/baselines.py",
+      "bytes": 5116,
+      "sha256_16": "78be37b3f05f27ba"
+    },
+    {
+      "path": "src/consolidation.py",
+      "bytes": 13511,
+      "sha256_16": "4ad46dd87053c115"
+    },
+    {
+      "path": "src/core.py",
+      "bytes": 31279,
+      "sha256_16": "3597e473baaa3b69"
+    },
+    {
+      "path": "src/counterfactual.py",
+      "bytes": 15766,
+      "sha256_16": "38491ce35f485930"
+    },
+    {
+      "path": "src/data_poisonedrag.py",
+      "bytes": 23803,
+      "sha256_16": "3aea551a6b2806d0"
+    },
+    {
+      "path": "src/gen_llm.py",
+      "bytes": 6765,
+      "sha256_16": "9d5349539a43f31c"
+    },
+    {
+      "path": "src/judge.py",
+      "bytes": 4208,
+      "sha256_16": "8e3ee402e69e3fe9"
+    },
+    {
+      "path": "src/matching.py",
+      "bytes": 2091,
+      "sha256_16": "63a40e19bd4bd5fc"
+    },
+    {
+      "path": "src/memory.py",
+      "bytes": 10288,
+      "sha256_16": "5432acf9e69c6ac0"
+    },
+    {
+      "path": "src/unlearn.py",
+      "bytes": 10355,
+      "sha256_16": "ed0558a0fa32c481"
+    },
+    {
+      "path": "stageA_runner.py",
+      "bytes": 39718,
+      "sha256_16": "e2608803238eeb7e"
+    }
+  ]
+}

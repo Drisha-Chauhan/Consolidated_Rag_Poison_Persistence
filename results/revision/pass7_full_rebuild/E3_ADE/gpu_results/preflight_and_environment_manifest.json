@@ -1,0 +1,29 @@
+{
+  "execution_status": "BLOCKED_NO_GPU_AND_NO_COLAB_DEVTOOLS",
+  "generative_scoring_completed": false,
+  "blockers": [
+    {
+      "type": "local_hardware",
+      "detail": "torch.cuda.is_available() == False; 0.0 GB CUDA VRAM on local Windows 10 host (2.14.1+cpu); CPU substitution forbidden by Pass 8 protocol."
+    },
+    {
+      "type": "local_model_cache",
+      "detail": "Neither Qwen/Qwen2.5-1.5B-Instruct nor Qwen/Qwen2.5-3B-Instruct weights exist in local HuggingFace cache."
+    },
+    {
+      "type": "colab_browser_connection",
+      "detail": "Chrome DevTools MCP failed with ENOENT: DevToolsActivePort not found at <repo> Data\\DevToolsActivePort."
+    }
+  ],
+  "local_environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.19.0",
+    "huggingface_hub": "1.33.0",
+    "faiss": "1.15.1",
+    "sklearn": "1.8.0",
+    "numpy": "2.0.2",
+    "scipy": "1.17.1"
+  }
+}
